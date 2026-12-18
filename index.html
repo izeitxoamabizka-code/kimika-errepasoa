@@ -350,12 +350,7 @@ th{font-family:Sora,sans-serif;font-size:15px}
 <p>Atomo zentralaren inguruko elektroi bikote ez-lotzaileek (askeek) geometria aldatzen dute.</p>
 <div class="geo" id="geo"></div>
 
-<h3>Polaritatea</h3>
-<div class="grid">
-<div class="card"><b>Diatomiko homonuklearra</b> (H₂, N₂, O₂): bi atomo berdinak → lotura apolarra → molekula apolarra.</div>
-<div class="card"><b>Diatomiko heteronuklearra</b> (HCl): atomo desberdinak → lotura polarra → dipoloa → molekula polarra.</div>
-<div class="card"><b>Poliatomikoa</b>: lotura polarrak izan arren, geometriaren arabera μ<sub>r</sub> = 0 (apolarra: CO₂, CCl₄) edo μ<sub>r</sub> ≠ 0 (polarra: H₂O, NH₃).</div>
-</div>
+
 
 </div></section>
 
@@ -418,7 +413,7 @@ th{font-family:Sora,sans-serif;font-size:15px}
 </div>
 <div class="model" id="ibil"><b>Bilatzailea · Molekulen arteko indarrak → irakite eta fusio puntuak</b>
 <p class="enun">Idatzi substantziak komaz bereizita eta ordenatu egingo dira, eredu-erantzun osoarekin.</p>
-<form class="qform" id="iform" autocomplete="off"><label for="iin" class="hint" style="flex-basis:100%">Substantziak (adib. CH4, H2O, PH3)</label><input id="iin" type="text" value="CH4, H2O, PH3" spellcheck="false" style="font-size:18px"><select id="imode" style="flex:0 1 210px;min-height:56px;border-radius:16px"><option value="I">Irakite-tenperatura (I.T)</option><option value="F">Fusio-tenperatura (F.T)</option></select><button type="submit">Aztertu</button></form>
+<form class="qform" id="iform" autocomplete="off"><label for="iin" class="hint" style="flex-basis:100%">Substantziak (adib. CH4, H2O, PH3)</label><input id="iin" type="text" value="CH4, H2O, PH3" spellcheck="false" style="font-size:18px"><select id="imode" style="flex:0 1 210px;min-height:56px;border-radius:16px"><option value="I">Irakite-tenperatura (I.T)</option><option value="F">Fusio-tenperatura (F.T)</option><option value="V">Van der Waals-en indarrak bakarrik</option></select><button type="submit">Aztertu</button></form>
 <div class="qchips"><span class="hint" style="align-self:center">Probatu:</span><button class="ichip qchip" type="button">CH4, H2O, PH3</button><button class="ichip qchip" type="button">CO2, PCl3, H2O</button><button class="ichip qchip" type="button">NH3, HCl</button><button class="ichip qchip" type="button">HF, NH3, PBr3</button><button class="ichip qchip" type="button">N2, HF, NaCl</button></div>
 <div id="iout" aria-live="polite"></div>
 </div>
@@ -825,7 +820,7 @@ function pAnalyze(){
   const per={};el.forEach(x=>(per[x.i.per]=per[x.i.per]||[]).push(x));
   const pers=Object.keys(per).map(Number).sort((a,b)=>b-a),maxP=pers[0];
   const tend=x=>{const v=val(x.Z);return isMetal(x.Z)||v<=3?`${v} ē galtzeko joera`:`${8-v} ē irabazteko joera`};
-  let h=`<h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs">${el.map(x=>cfH(x.Z,`<b>Z* = ${x.Z} − ${x.i.a} = ${x.i.zs}</b>`).replace(`<b>${S[x.Z-1]} (Z=${x.Z})</b>`,`<b>${L(x)}${L(x)!==S[x.Z-1]?" ("+S[x.Z-1]+")":""} (Z=${x.Z})</b>`)).join("")}</div>`;
+  let h=`<h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs">${el.map(x=>cfH(x.Z,`<b>${(()=>{const v=val(x.Z);return x.Z===1?"1 ē partekatzeko joera":isMetal(x.Z)||v<=3?v+" ē galtzeko joera":(8-v)+" ē bereganatzeko/partekatzeko joera"})()}</b>`).replace(`<b>${S[x.Z-1]} (Z=${x.Z})</b>`,`<b>${L(x)}${L(x)!==S[x.Z-1]?" ("+S[x.Z-1]+")":""} (Z=${x.Z})</b>`)).join("")}</div>`;
   // a) E.A
   const pAsc=[...pers].reverse(),multi=pers.length>1;
   const nmJ=nm=>nm.length>1?nm.slice(0,-1).join(", ")+" eta "+nm.at(-1):nm[0];
@@ -888,21 +883,26 @@ function mInfo(t){
   const sA=Math.abs((CHI[A.sym]??2)-(CHI[B.sym]??2))>=.005,sym=l===0||key==="5,3"||key==="6,2";
   return{f,M,polar:sA&&!sym,geo:GEOM[key][0],hb,hasH,X:o.sym,bonds:sA}}
 function iAnalyze(){
-  const toks=iin.value.split(/[,;\s]+/).filter(Boolean),md=imode.value,TT=md==="I"?"I.T":"F.T",TN=md==="I"?"irakite-tenperatura":"fusio-tenperatura";
+  const toks=iin.value.split(/[,;\s]+/).filter(Boolean),md=imode.value,V=md==="V",TT=md==="I"?"I.T":"F.T",TN=md==="I"?"irakite-tenperatura":"fusio-tenperatura";
   if(toks.length<2){iout.innerHTML='<p class="qerr">Gutxienez bi substantzia idatzi.</p>';return}
   const L=[];for(const t of toks){const r=mInfo(t);if(!r||r.err){iout.innerHTML=`<p class="qerr">${r?r.err:"Formula ez da zuzena."}</p>`;return}L.push(r)}
-  const rank=x=>x.ion?4:x.hb?3:x.polar?2:1;
-  let h=`<div class="subb" style="padding-left:46px"><h4 class="st">Arrazoibidea</h4><p>Kontuan izanik molekulen arteko indarrak geroz eta sendoagoak izan, lotura horiek apurtzeko eman beharreko energia ere handiagoa izango dela, ondoriozta daiteke molekulen arteko indarrak ${TN}rekin erlazionaturik daudela. Beraz, dipolo-dipolo induzitu indarrak eratuko dituzten molekulen ${TN} baxuenak izango dira, eta hidrogeno-loturak eratzen dituzten molekulenak, aldiz, altuenak. Hortaz:</p><ul>`;
+  if(V&&L.some(x=>x.ion)){iout.innerHTML=`<p class="qerr">${L.filter(x=>x.ion).map(x=>x.f).join(", ")}: konposatu ionikoa da; ez du Van der Waals-en indarrik (indar elektrostatikoak ditu). Kendu modu honetan.</p>`;return}
+  const rank=x=>V?(x.polar?2:1):x.ion?4:x.hb?3:x.polar?2:1;
+  const fname2=r=>V?(r===2?"dipolo-dipolo indarrak":"dipolo-dipolo induzituak"):(r===4?"lotura ionikoa":r===3?"hidrogeno-loturak":r===2?"dipolo-dipolo indarrak":"dipolo-dipolo induzituak");
+  let h=`<div class="subb" style="padding-left:46px"><h4 class="st">Arrazoibidea</h4>`;
+  if(V)h+=`<p>Van der Waals-en indarrak bi motatakoak dira: <b>dipolo-dipolo indarrak</b> (molekula polarren artean) eta <b>dipolo-dipolo induzituak</b> (molekula apolarren artean). Dipolo-dipolo indarrak sendoagoak dira; dipolo-dipolo induzituak, aldiz, ahulenak. Hortaz:</p><ul>`;
+  else h+=`<p>Kontuan izanik molekulen arteko indarrak geroz eta sendoagoak izan, lotura horiek apurtzeko eman beharreko energia ere handiagoa izango dela, ondoriozta daiteke molekulen arteko indarrak ${TN}rekin erlazionaturik daudela. Beraz, dipolo-dipolo induzitu indarrak eratuko dituzten molekulen ${TN} baxuenak izango dira, eta hidrogeno-loturak eratzen dituzten molekulenak, aldiz, altuenak. Hortaz:</p><ul>`;
   for(const x of L){
     if(x.ion){h+=`<li><b>${x.f}</b>: konposatu ionikoa da (metala + ez-metala). Ioi positibo eta negatiboen arteko indar elektrostatikoak oso sendoak direnez (sare kristalinoa), giro-tenperaturan solidoa da eta ${TN} oso altua du.</li>`;continue}
     const pol=x.polar?`molekula polarra da (${x.geo}, μ<sub>r</sub> ≠ 0). Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo</b> indarrak eratuko ditu.`:`molekula apolarra da (${x.geo}, μ<sub>r</sub> = 0). Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo induzitua</b> eratuko da.`;
-    h+=`<li><b>${x.f}</b>: ${pol} ${x.hb?HBY(x.X):x.hasH?HBH:HBN}</li>`}
+    h+=`<li><b>${x.f}</b>: ${pol}${V?"":" "+(x.hb?HBY(x.X):x.hasH?HBH:HBN)}</li>`}
   h+=`</ul>`;
-  const ord=[...L].sort((p,q)=>rank(p)-rank(q)||p.M-q.M);
-  const ties=ord.some((x,i)=>i&&rank(x)===rank(ord[i-1]));
-  h+=`<p>Beraz, kontuan izanik ${L.some(x=>x.ion)?"lotura ionikoak sendoenak direla, ":""}hidrogeno-loturak molekulen arteko indarretan sendoenak direla eta dipolo-dipolo induzituak ahulenak, honako ordena ondoriozta daiteke:</p>`;
-  if(ties)h+=`<p class="hint">Indar mota bera duten substantzien artean, masa molekular handiagoa duenak (molekula handiagoa) ${TT} handiagoa izan ohi du.</p>`;
-  h+=`<p class="concl"><b>${ord.map(x=>`${TT}(${x.f})`).join(" &lt; ")}</b></p></div>`;
+  const ord=[...L].sort((p,q)=>rank(p)-rank(q)||p.M-q.M),ties=ord.some((x,i)=>i&&rank(x)===rank(ord[i-1]));
+  const top=ord.filter(x=>rank(x)===rank(ord.at(-1))),bot=ord.filter(x=>rank(x)===rank(ord[0]));
+  h+=`<h4 class="st">Indar sendoenak eta ahulenak</h4><ul><li><b>Sendoenak</b>: ${top.map(x=>x.f).join(", ")} → ${fname2(rank(top[0]))}.</li>${rank(top[0])!==rank(bot[0])?`<li><b>Ahulenak</b>: ${bot.map(x=>x.f).join(", ")} → ${fname2(rank(bot[0]))}.</li>`:""}</ul>`;
+  if(ties)h+=`<p class="hint">Indar mota bera duten substantzien artean, masa molekular handiagoa duenak (molekula handiagoa) indar ${V?"sendoagoak":"sendoagoak eta "+TT+" handiagoa"} izan ohi ditu.</p>`;
+  if(V)h+=`<p class="concl">Van der Waals-en indarren sendotasuna: <b>${ord.map(x=>x.f).join(" &lt; ")}</b></p></div>`;
+  else h+=`<p>Beraz, kontuan izanik ${L.some(x=>x.ion)?"lotura ionikoak sendoenak direla, ":""}hidrogeno-loturak molekulen arteko indarretan sendoenak direla eta dipolo-dipolo induzituak ahulenak, honako ordena ondoriozta daiteke:</p><p class="concl"><b>${ord.map(x=>`${TT}(${x.f})`).join(" &lt; ")}</b></p></div>`;
   iout.innerHTML=h}
 iin.addEventListener("input",()=>{clearTimeout(iT);iT=setTimeout(iAnalyze,300)});imode.addEventListener("change",iAnalyze);
 document.getElementById("iform").addEventListener("submit",e=>{e.preventDefault();iAnalyze()});
