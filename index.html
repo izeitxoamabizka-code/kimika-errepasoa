@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimika errepasoa</title>
+<meta name="claude:search" content="Batxilergoko kimikaren errepaso-web bat euskaraz: sistema periodikoa, karga nuklear eraginkorra, propietate periodikoak, zenbaki kuantikoak, lotura kimikoak, geometria molekularra eta molekulen arteko indarrak eta substantzien propietateak. Lewis-en egituren, geometrien, poloen eta sareen marrazkiak, taula periodiko interaktibo bat, konfigurazio elektronikoen kalkulagailua, edozein formula aztertzen duen molekula-bilatzailea (Lewis, geometria, polaritatea), atal bakoitzean azterketa-ereduko erantzun osoak ditu. Magenta eta zuri koloreko diseinu modernoa, ikasteko fitxa interaktibo baten antzekoa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1b0a14;--mut:#6d5563;--mag:#de0086;--mag2:#ffe3f2;--card:#fdf2f8;--line:#f1cfe2;--ok:#0f9d6b;--bad:#d7263d;--sun:#ffe14d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(30px,4.5vw,46px)}h3{font-size:20px;margin-top:1.2em}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:12px;border:2px solid var(--mag);background:var(--mag);color:#fff;padding:0 18px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--mag)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
+sup{font-size:.72em}
+.card{background:var(--card);border-radius:20px;padding:20px 22px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.hint{color:var(--mut);font-size:14px}
+.sep{display:inline-block;margin:0 10px;color:var(--mag);font-size:22px;line-height:0;vertical-align:-3px}
+.key{background:var(--mag);color:#fff;border-radius:6px;padding:0 6px;font-weight:600}
+.model{border:2px solid var(--mag);border-radius:20px;padding:20px 22px;margin:24px 0;background:var(--bg);color:var(--ink)}
+.model>b:first-child{display:inline-block;background:var(--mag);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:8px}
+.model .enun{font-weight:600;margin:4px 0 10px}
+.model ul{padding-left:20px;margin:6px 0}.model li{margin:4px 0}
+.model .fig{color:var(--mut);font-style:italic}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:10px 0 14px}
+.fig2{background:var(--card);border-radius:16px;padding:10px 10px 8px;text-align:center;margin:0}
+.fig2 svg{width:100%;height:auto;max-height:190px;display:block;color:var(--ink)}
+.fig2 figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+.dp{fill:#2a6fdb}.dn{fill:var(--mag)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 18px -14px rgba(120,0,70,.5)}
+nav .in{display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav a,nav button.nb{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:9px 13px;border-radius:999px;font-size:15px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+nav a:hover{background:var(--mag2)}
+nav a.on{background:var(--mag);color:#fff}
+nav b.logo{font-family:Sora,sans-serif;color:var(--mag);margin-right:8px;flex:none;font-size:18px}
+nav button.nb{margin-left:auto;background:var(--mag);color:#fff;border:0;font:700 15px Inter,sans-serif;cursor:pointer}
+nav button.nb[aria-expanded=true]{background:#1b0a14}
+nav button.nb svg{width:16px;height:16px}
+.npanel{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:2px solid var(--mag);box-shadow:0 18px 30px -20px rgba(120,0,70,.6);padding:14px max(5vw,16px) 18px}
+.npanel[hidden]{display:none}
+.npanel .g{max-width:1240px;margin:0 auto;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.npanel a{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--card);border:2px solid var(--line);color:var(--ink);text-decoration:none}
+.npanel a:hover{border-color:var(--mag)}
+.npanel a i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--mag);color:#fff;display:grid;place-items:center;font:800 15px Sora,sans-serif;font-style:normal}
+.npanel a b{display:block;font-family:Sora,sans-serif;font-size:15px}.npanel a small{color:var(--mut);font-size:13px}
+</style>
+<nav><div class="in"><b class="logo">Kimika</b><a href="#taula">Taula</a><a href="#periodikoa">Sistema periodikoa</a><a href="#kuantikoak">Zenbaki kuantikoak</a><a href="#loturak">Loturak</a><a href="#indarrak">Indarrak</a><a href="#propietateak">Propietateak</a><button class="nb" type="button" id="nbtn" aria-expanded="false" aria-controls="npanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Bilatzaileak</button></div>
+<div class="npanel" id="npanel" hidden><div class="g">
+<a href="#bilatzailea"><i>AB</i><span><b>Molekulak</b><small>Lewis, geometria, polaritatea</small></span></a>
+<a href="#qtools"><i>n,l</i><span><b>Zenbaki kuantikoak</b><small>Z → (n,l,mₗ,mₛ) eta alderantziz</small></span></a>
+<a href="#pbil"><i>E.A</i><span><b>Propietate periodikoak</b><small>E.A, I.E eta A.E ordenak</small></span></a>
+<a href="#sbil"><i>Pr</i><span><b>Substantzien propietateak</b><small>Lotura mota eta propietateak</small></span></a>
+<a href="#ibil"><i>I.T</i><span><b>Molekulen arteko indarrak</b><small>Irakite eta fusio puntuak</small></span></a>
+</div></div></nav>
+
+<style>
+#taula{background:var(--mag);color:#fff}
+#taula h1{font-size:clamp(36px,6vw,60px)}
+#taula p.lead{max-width:60ch;font-size:17px;opacity:.95;margin-top:0}
+.hero{display:grid;gap:24px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(30px,1fr));gap:4px;min-width:620px}
+.el{aspect-ratio:1;border:0;padding:2px;min-height:0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b0a14;font-family:Sora,sans-serif;font-weight:800;font-size:clamp(12px,1.4vw,17px);line-height:1;transition:transform .15s}
+.el small{font:600 10px Inter,sans-serif;opacity:.7}
+.el:hover{transform:translateY(-2px)}
+.el[aria-pressed=true]{outline:3px solid var(--sun);outline-offset:1px;transform:scale(1.08)}
+.c-alk{background:#ffb3d9}.c-lur{background:#ffd3a6}.c-tr{background:#d9e6ff}.c-p{background:#fff}.c-13{background:#e3dcff}.c-14{background:#d3eef7}.c-15{background:#ffd6d6}.c-16{background:#e6efc4}.c-hal{background:#fff3a3}.c-gas{background:#c8f5e3}.c-h{background:#f3d9ff}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.det{background:#fff;color:#1b0a14;border-radius:22px;padding:22px}
+.det .big{display:flex;gap:16px;align-items:center}
+.det .sym{font:800 64px/1 Sora,sans-serif;color:var(--mag)}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0}
+.det dt{color:#6d5563;font-size:14px}.det dd{margin:0;font-weight:600}
+</style>
+<section id="taula" class="band"><div class="in">
+<h1>Kimika errepasoa</h1>
+<p class="lead">Sakatu elementu bat: konfigurazio elektronikoa, taldea, periodoa, pantailatzailea (a), karga nuklear eraginkorra (Z*) eta ioi-joera ikusiko dituzu. Gaiak: sistema periodikoa eta lotura kimikoak.</p>
+<div class="hero">
+<div class="scroll"><div class="pt" id="pt"></div>
+<div class="leg"><span style="--c:#ffb3d9">Alkalinoak</span><span style="--c:#ffd3a6">Lurralkalinoak</span><span style="--c:#d9e6ff">Trantsizio metalak</span><span style="--c:#e3dcff">13: boroaren taldea (lurrak)</span><span style="--c:#d3eef7">14: karbonoideak</span><span style="--c:#ffd6d6">15: nitrogenoideak</span><span style="--c:#e6efc4">16: kalkogenoak (anfigenoak)</span><span style="--c:#fff3a3">Halogenoak</span><span style="--c:#c8f5e3">Gas nobleak</span></div></div>
+<div class="det" id="det"></div>
+</div>
+</div></section>
+
+<style>
+.steps{display:grid;gap:10px}
+.trend{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px;align-items:center}
+.bar{height:30px;border-radius:8px;background:linear-gradient(90deg,var(--mag2),var(--mag));display:flex;align-items:center;justify-content:space-between;padding:0 10px;color:#fff;font-size:13px;font-weight:600}
+.bar.rev{background:linear-gradient(90deg,var(--mag),var(--mag2))}
+.bar span:first-child{color:var(--ink)}.bar.rev span:first-child{color:#fff}.bar.rev span:last-child{color:var(--ink)}
+@media(max-width:600px){.trend{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Sora,sans-serif;font-size:15px}
+.note{border-left:4px solid var(--mag);padding:10px 14px;background:var(--mag2);border-radius:0 12px 12px 0}
+</style>
+<section id="periodikoa" class="band"><div class="in">
+<h2>Sistema periodikoa: dena Z*-tik justifikatzen da</h2>
+<p>Gakoa: <b>periodoan</b> zehar pantailatzailea (a) konstante da eta Z handitzen da → Z* handitzen da. Periodo ezberdinetako elementuetan, berriz, geruza kopurua da gakoa.</p>
+<div class="grid">
+<div class="card"><h3>Pantailatzailea (a)</h3><p>Elektroien arteko aldarapena. Azken geruza kenduta geratzen diren elektroiak.</p><p>Al (Z=13): 1s²2s²2p⁶ <b>3s²3p¹</b> → a = 10</p></div>
+<div class="card"><h3>Karga nuklear eraginkorra</h3><p><span class="key">Z* = Z − a</span> Nukleoak azken geruzako elektroiengan egiten duen erakarpena.</p><p>Li 1<span class="sep">•</span>B 3<span class="sep">•</span>F 7 (periodoan ↑)<br>Li 1<span class="sep">•</span>Na 1<span class="sep">•</span>K 1 (taldean =)</p></div>
+<div class="card"><h3>Erradio atomikoa (E.A)</h3><p>Elkarri lotutako bi atomo berdinen nukleoen arteko distantziaren erdia.</p><figure class="fig2" style="background:var(--bg)"><svg viewBox="0 0 220 136" role="img" aria-label="Bi atomo lotuta: nukleoen arteko distantzia d eta erradioa r = d/2"><circle cx="75" cy="70" r="42" fill="var(--mag2)" stroke="var(--mag)" stroke-width="2"/><circle cx="145" cy="70" r="42" fill="var(--mag2)" stroke="var(--mag)" stroke-width="2" fill-opacity=".7"/><circle cx="75" cy="70" r="4" fill="currentColor"/><circle cx="145" cy="70" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.5"><line x1="75" y1="18" x2="145" y2="18"/><line x1="75" y1="12" x2="75" y2="24"/><line x1="145" y1="12" x2="145" y2="24"/></g><text x="110" y="13" text-anchor="middle" font-size="13" fill="currentColor">d</text><line x1="75" y1="70" x2="110" y2="70" stroke="#2a6fdb" stroke-width="3"/><text x="92" y="62" text-anchor="middle" font-size="13" fill="#2a6fdb" font-weight="700">r</text><text x="110" y="128" text-anchor="middle" font-size="13" fill="#2a6fdb" font-weight="700">r = d/2</text></svg></figure><p>Periodoan: Z*↑ → erakarpena↑ → E.A↓<br>Periodo ezberdinetakoak: geruza gutxiago → E.A txikiagoa</p><p class="note" style="font-size:15px">Txantiloia: «Kontuan izanik X elementuak N. periodoko elementuak direla, hau da, geruza kopuru txikiagoa dutenez, erradio atomiko txikiagoa izango dutela ondoriozta daiteke.»</p></div>
+<div class="card"><h3>Ionizazio-energia (I.E)</h3><p>Funtsezko egoerako atomo neutro bati elektroi bat kentzeko energia (ioi monopositiboa).</p><p>E.A txikiagoa → elektroia hurbilago → I.E handiagoa. I.E₁ &lt; I.E₂ &lt; I.E₃.</p></div>
+<div class="card"><h3>Afinitate elektronikoa (A.E)</h3><p>Funtsezko egoerako atomo batek elektroi bat irabazteko joera (ioi mononegatiboa). Anioiak eratzen dituztenek: exotermikoa (energia askatu).</p><p>Li &lt; C &lt; F<span class="sep">•</span>K &lt; Na &lt; Li</p></div>
+
+</div>
+
+<div class="proc"><h3>Konfigurazio elektronikoa: oinarriak</h3><ol>
+<li><b class="t">Z = p = e</b>Zenbaki atomikoak (Z) protoi kopurua adierazten du; elementu neutroan protoi eta elektroi kopurua berdina da.</li>
+<li><b class="t">Ioiak</b>Elektroiak galdu dituzten elementuak → <b>katioiak</b> (A⁺²). Elektroiak bereganatu dituztenak → <b>anioiak</b> (B⁻).</li>
+<li><b class="t">Periodoa eta taldea</b>Periodoa = energia-maila handiena. Taldea azken geruzako elektroietatik: 1 → alkalinoak, 2 → lurralkalinoak, 14 → karbonoideak, 15 → nitrogenoideak, 16 → kalkogenoak, 17 → halogenoak, 18 → gas nobleak.<span class="ph">Adib.: Ca (Z=20): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² → 4. periodoa, 2. taldea (lurralkalinoak) → 2 ē azken geruzan, 2 ē galtzeko joera.</span></li>
+</ol></div>
+<h3>Joerak laburbilduta</h3>
+<div class="steps">
+<div class="trend"><b>Erradio atomikoa (E.A)</b><div class="bar rev"><span>Periodoan ← handiagoa</span><span>txikiagoa →</span></div></div>
+<div class="trend"><b>Ionizazio-energia (I.E)</b><div class="bar"><span>Periodoan ← txikiagoa</span><span>handiagoa →</span></div></div>
+<div class="trend"><b>Afinitate elektronikoa (A.E)</b><div class="bar"><span>Periodoan ← txikiagoa</span><span>handiagoa →</span></div></div>
+</div>
+<p class="hint">Periodo handiagoa (geruza gehiago): E.A handiagoa; I.E eta A.E txikiagoak.</p>
+
+<div class="model" id="pbil"><b>Bilatzailea · Erradio atomikoa (E.A), ionizazio-energia (I.E) eta afinitate elektronikoa (A.E)</b>
+<p class="enun">Idatzi elementuak (Z edo ikurra) eta eredu-erantzun osoa egingo da: konfigurazioak, a) E.A ordena, b) I.E ordena eta c) A.E ordena.</p>
+<form class="qform" id="pform" autocomplete="off"><label for="pin" class="hint" style="flex-basis:100%">Elementuak, komaz bereizita (letrak jar ditzakezu: A=19, B=33…)</label><input id="pin" type="text" value="A=19, B=33, C=9, D=35" spellcheck="false" style="font-size:18px"><button type="submit">Aztertu</button></form>
+<div class="qchips"><span class="hint" style="align-self:center">Probatu:</span><button class="pchip qchip" type="button">A=19, B=33, C=9, D=35</button><button class="pchip qchip" type="button">Na, Mg, S</button><button class="pchip qchip" type="button">Li, Na, K</button><button class="pchip qchip" type="button">Na, Al, Cl</button><button class="pchip qchip" type="button">Be, Mg, Ca</button><button class="pchip qchip" type="button">Li, C, F</button></div>
+<div id="pout" class="subb" style="padding-left:46px" aria-live="polite"></div>
+</div>
+
+
+
+</div></section>
+
+<style>
+#kuantikoak{background:var(--card)}
+.qtools{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.tool .out ul{padding-left:20px;margin:6px 0}.tool .out li{margin:5px 0}.tool .out .lab2{display:flex;gap:4px;font-size:12px;color:var(--mut)}.tool .out .lab2 span{width:40px;text-align:center}
+.tool{background:var(--bg);border-radius:20px;padding:22px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.row label,.lab{font-size:14px;color:var(--mut);display:block}
+.out{margin-top:14px;min-height:60px}
+.boxes{display:flex;gap:4px;margin:8px 0;flex-wrap:wrap}
+.box{width:40px;height:40px;border:2px solid var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+.box.hit{background:var(--mag);color:#fff;border-color:var(--mag)}
+.cfg{font:600 18px/1.6 Inter,sans-serif;overflow-wrap:anywhere}
+.qk{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:22px}
+.qk .card{background:var(--bg);position:relative}.qk .card h3{margin:0 0 8px;padding-right:44px}.qk p{margin:6px 0}
+.qk-i{grid-column:1/-1}
+.qk-l{position:absolute;top:14px;right:14px;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:var(--mag);color:#fff;font:800 14px/30px Sora,sans-serif;text-align:center}
+.qk-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.qk-t td{border:0;padding:2px 10px 2px 0;font-size:15px}
+.qk-z{border-left:3px solid var(--mag);padding:4px 10px;font-weight:700;font-size:13px;color:var(--mag);max-width:160px}
+.kb{display:flex;gap:3px}.kbc{display:grid;justify-items:center;gap:2px}.kbc small{font-size:12px;color:var(--mut)}
+.kbrow{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.kbg{display:grid;justify-items:center;gap:3px}.kbg>small{font-size:13px;font-weight:700}
+.qk-na{display:grid;gap:4px}
+.qk-s{display:grid;gap:10px;margin-top:8px}.qk-s>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.qk-list{display:flex;flex-wrap:wrap;gap:6px}.qk-list span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px}
+.proc{background:var(--bg);border:2px solid var(--mag);border-radius:20px;padding:18px 20px;margin:20px 0}
+.proc>h3{margin:0 0 10px;color:var(--mag)}
+.proc ol{margin:0;padding:0;list-style:none;counter-reset:pr;display:grid;gap:10px}
+.proc li{counter-increment:pr;position:relative;padding-left:40px}
+.proc li::before{content:counter(pr);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--mag);color:#fff;font:800 14px/28px Sora,sans-serif;text-align:center}
+.proc li b.t{display:block;font-family:Sora,sans-serif}
+.proc .ph{display:block;font-style:italic;color:var(--mut);font-size:15px;margin-top:2px}
+.sch{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:16px 0}
+.sch .card{background:var(--bg);position:relative;padding-top:18px}
+.sch .n{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--mag);color:#fff;font:800 15px/30px Sora,sans-serif;text-align:center}
+.sch h3{margin:0 0 6px;padding-right:36px;font-size:18px}.sch small{color:var(--mut)}
+.tree{width:100%;max-width:560px;height:auto;display:block;margin:8px 0}
+.fz{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:18px 0}
+.fzc{background:var(--bg);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;border-top:6px solid var(--c)}
+.fzc.s1{--c:var(--mag)}.fzc.s2{--c:#e85aa8}.fzc.s3{--c:#f3a6cf}
+.fzt{display:flex;gap:12px;align-items:flex-start}.fzt>div{flex:1}
+.fzt .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font:800 16px/34px Sora,sans-serif;text-align:center}
+.fzt h3{margin:2px 0 6px;font-size:18px}.fzt small{color:var(--mut);font-size:13px}
+.fzb{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-bottom:4px}.fzb i{display:block;height:100%;background:var(--c)}
+.fzc p{margin:0;font-size:15px}
+.fzx{display:flex;flex-wrap:wrap;gap:6px}.fzx span{font-weight:700;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 10px}
+.fzc .fig2{margin-top:auto;background:var(--card)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+</style>
+<section id="kuantikoak" class="band"><div class="in">
+<h2>Zenbaki kuantikoak eta konfigurazioa</h2>
+<div class="qk">
+<div class="card qk-i"><h3>4. Mekanika kuantikoa atomoari aplikatua</h3><div class="qk-na"><div><b>Z = 11</b> → protoi kopurua (atomo neutroa: 11 ē)</div><div><b>Na</b> → 1s² 2s² 2p⁶ 3s¹</div><div class="kbrow"><div class="kbg"><div class="kb"><div class="kbc"><div class="box">↑↓</div></div></div><small>1s²</small></div><div class="kbg"><div class="kb"><div class="kbc"><div class="box">↑↓</div></div></div><small>2s²</small></div><div class="kbg"><div class="kb"><div class="kbc"><div class="box">↑↓</div></div><div class="kbc"><div class="box">↑↓</div></div><div class="kbc"><div class="box">↑↓</div></div></div><small>2p⁶</small></div><div class="kbg"><div class="kb"><div class="kbc"><div class="box hit">↑</div></div></div><small>3s¹</small></div></div><div>Azken elektroia (magentaz) → <b>(3, 0, 0, +½)</b></div></div></div>
+<div class="card"><span class="qk-l">a</span><h3>Zenbaki kuantiko nagusia</h3><p><b>n</b>: energia-maila ⟹ geruza kopurua / periodoa</p><p>n = 1, 2, 3, 4, 5, 6, 7 &nbsp;|&nbsp; <b>n = [1, 7]</b></p></div>
+<div class="card"><span class="qk-l">b</span><h3>Momentu angeluarra</h3><div class="qk-row"><table class="qk-t"><tr><td>s orbital mota</td><td><b>l = 0</b></td></tr><tr><td>p orbital mota</td><td><b>l = 1</b></td></tr><tr><td>d orbital mota</td><td><b>l = 2</b></td></tr><tr><td>f orbital mota</td><td><b>l = 3</b></td></tr></table><span class="qk-z">ORBITALAREN FORMA zehazten du</span></div><p>Balio posibleak: <b>l = [0, n−1]</b></p></div>
+<div class="card"><span class="qk-l">c</span><h3>Zenbaki kuantiko magnetikoa</h3><div class="qk-row"><div><p><b>m<sub>l</sub> = [−l, l]</b></p><div class="kb"><div class="kbc"><div class="box"></div><small>−1</small></div><div class="kbc"><div class="box"></div><small>0</small></div><div class="kbc"><div class="box"></div><small>1</small></div></div></div><span class="qk-z">ORBITALAREN ORIENTAZIOA zehazten du</span></div></div>
+<div class="card"><span class="qk-l">d</span><h3>Spina</h3><p><b>m<sub>s</sub> = ±½</b> → kutxa-diagraman azken elektroiaren norabidea:</p>
+<div class="qk-s"><div><div class="kb"><div class="kbc"><div class="box hit">↑↓</div></div><div class="kbc"><div class="box">↑</div></div><div class="kbc"><div class="box">↑</div></div></div><span>azken gezia behera → <b>m<sub>s</sub> = −½</b></span></div><div><div class="kb"><div class="kbc"><div class="box">↑</div></div><div class="kbc"><div class="box hit">↑</div></div><div class="kbc"><div class="box"></div></div></div><span>azken gezia gora → <b>m<sub>s</sub> = +½</b></span></div></div></div>
+<div class="card qk-i"><span class="qk-l">Adb.</span><h3>n = 2 energia-mailan dauden ē-en zenbaki kuantikoak</h3>
+<p>Kontuan izanik zenbaki kuantikoen honako segida dela (n, l, m<sub>l</sub>, m<sub>s</sub>), non:</p>
+<ul><li><b>n</b>: zenbaki kuantiko nagusia eta energia-maila zehazten duena. Kasu honetan <b>n = 2</b>.</li>
+<li><b>l</b>: momentu angeluarra da eta orbitalaren forma zehazten duena. Bere balio posibleak l = [0, n−1] izanik, n = 2 denez, l = [0, 1], hau da, <b>l = 0</b> eta <b>l = 1</b>.</li>
+<li><b>m<sub>l</sub></b>: zenbaki kuantiko magnetikoa da eta orbitalaren orientazioa zehazten du. Bere balio posibleak m<sub>l</sub> = [−l, l]:<br>l = 0 denean, <b>m<sub>l</sub> = 0</b> · l = 1 denean, m<sub>l</sub> = [−1, 1], hau da, <b>m<sub>l</sub> = −1, 0, 1</b>.</li>
+<li><b>m<sub>s</sub></b>: spina; orbital bakoitzean <b>+½</b> eta <b>−½</b>.</li></ul>
+<p>Zuhaitz moduan:</p><svg class="tree" viewBox="0 0 560 270" role="img" aria-label="n=2 mailaren zuhaitza: l, ml eta ms">
+<g font-family="Inter,sans-serif" font-size="14" fill="currentColor" font-weight="600">
+<text x="10" y="125">n = 2</text>
+<text x="110" y="45">l = 0</text><text x="110" y="185">l = 1</text>
+<text x="215" y="45">m<tspan font-size="10" dy="3">l</tspan><tspan dy="-3"> = 0</tspan></text>
+<text x="215" y="125">m<tspan font-size="10" dy="3">l</tspan><tspan dy="-3"> = −1</tspan></text>
+<text x="215" y="185">m<tspan font-size="10" dy="3">l</tspan><tspan dy="-3"> = 0</tspan></text>
+<text x="215" y="245">m<tspan font-size="10" dy="3">l</tspan><tspan dy="-3"> = 1</tspan></text>
+</g>
+<g stroke="var(--mag)" stroke-width="2" fill="none">
+<path d="M58 120 L100 45 M58 130 L100 182"/><path d="M158 41 L205 41"/><path d="M158 180 L205 122 M158 181 L205 181 M158 182 L205 240"/>
+<path d="M290 41 L330 25 M290 41 L330 57"/><path d="M300 121 L330 107 M300 121 L330 135"/><path d="M290 181 L330 167 M290 181 L330 195"/><path d="M290 241 L330 227 M290 241 L330 258"/>
+</g>
+<g font-family="Inter,sans-serif" font-size="13" fill="currentColor">
+<text x="336" y="29">(2, 0, 0, +½)</text><text x="336" y="61">(2, 0, 0, −½)</text>
+<text x="336" y="111">(2, 1, −1, +½)</text><text x="336" y="139">(2, 1, −1, −½)</text>
+<text x="336" y="171">(2, 1, 0, +½)</text><text x="336" y="199">(2, 1, 0, −½)</text>
+<text x="336" y="231">(2, 1, 1, +½)</text><text x="336" y="262">(2, 1, 1, −½)</text>
+</g>
+<text x="470" y="140" font-family="Sora,sans-serif" font-size="15" font-weight="800" fill="var(--mag)">8 ē</text>
+</svg><p>Beraz, n = 2 mailan <b>8 elektroi</b> sartzen dira:</p>
+<div class="qk-list"><span>(2, 0, 0, +½)</span><span>(2, 0, 0, −½)</span><span>(2, 1, −1, +½)</span><span>(2, 1, −1, −½)</span><span>(2, 1, 0, +½)</span><span>(2, 1, 0, −½)</span><span>(2, 1, 1, +½)</span><span>(2, 1, 1, −½)</span></div></div>
+</div>
+<p>Ordena: 1s 2s 2p 3s 3p <b>4s 3d</b> 4p 5s 4d 5p. Kutxetan: lehenik gezi bat gora (+½) kutxa bakoitzean ezkerretik eskuinera (m<sub>l</sub> = [−l, +l]), gero beherakoak (−½).</p>
+<div class="qtools" id="qtools">
+<div class="tool">
+<h3 style="margin-top:0">Z edo elementua → zenbaki kuantikoak</h3>
+<label class="lab" for="zin">Zenbaki atomikoa (1–54) edo ikurra</label>
+<input id="zin" type="text" value="16" placeholder="Adib.: 16 edo S" autocomplete="off" spellcheck="false">
+<div class="out" id="zout"></div>
+</div>
+<div class="tool">
+<h3 style="margin-top:0">(n, l, m<sub>l</sub>, m<sub>s</sub>) → existitzen al da? zein elementu?</h3>
+<div class="row">
+<div><label for="qn">n</label><input id="qn" type="number" value="4"></div>
+<div><label for="ql">l</label><input id="ql" type="number" value="1"></div>
+<div><label for="qm">m<sub>l</sub></label><input id="qm" type="number" value="0"></div>
+<div><label for="qs">m<sub>s</sub></label><select id="qs"><option value="0.5">+½</option><option value="-0.5" selected>−½</option></select></div>
+</div>
+<div class="out" id="qout"></div>
+<p class="hint">Azken elektroiaren zenbaki kuantikoak direla suposatzen da. Cr eta Cu bezalako salbuespenak ez dira kontuan hartzen.</p>
+</div>
+</div>
+
+</div></section>
+
+<style>
+.geo{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.geo .card{text-align:center}
+.geo svg{width:100%;max-width:170px;height:110px;display:block;margin:0 auto 6px}
+.geo b{font-family:Sora,sans-serif;font-size:18px;display:block}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;margin-top:6px}
+.pol{background:var(--mag);color:#fff}.apol{background:var(--line);color:var(--ink)}
+.types{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.types .card h3{margin-top:0;color:var(--mag)}
+
+
+
+.abp{display:grid;gap:8px;margin-top:4px;animation:op .25s}.abp[hidden]{display:none}
+@keyframes op{from{opacity:0;transform:translateY(-6px)}to{opacity:1}}
+
+
+
+.sub summary::-webkit-details-marker{display:none}
+
+
+
+
+
+.cfs{display:grid;gap:10px}
+.cf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:var(--card);border-radius:14px;padding:8px 14px}
+.cf-l{display:flex;flex-direction:column;max-width:190px;flex:none}.cf-l span{font-size:15px}
+
+.abbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:8px;margin:14px 0;padding:6px;background:var(--card);border-radius:20px}
+.abt{display:flex;align-items:center;gap:10px;text-align:left;background:var(--bg);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:8px 12px;min-height:64px;font-weight:500;box-shadow:0 1px 0 var(--line);transition:background .15s,border-color .15s}
+.abt:hover{border-color:var(--mag)}
+.abt .ico{width:38px;height:38px;flex:none;color:var(--ink)}
+.abt span{display:grid;line-height:1.15}.abt b{font:800 22px Sora,sans-serif;color:var(--mag)}.abt small{font-size:12px;color:var(--mut)}
+.abt[aria-expanded=true]{background:var(--mag);border-color:var(--mag);box-shadow:0 6px 18px -8px var(--mag)}
+.abt[aria-expanded=true] b,.abt[aria-expanded=true] small,.abt[aria-expanded=true] .ico{color:#fff}
+.abt[aria-expanded=true] .ico circle[fill="var(--mag)"]{fill:#fff}
+.sub{border:2px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden;transition:border-color .15s}
+.sub:hover{border-color:color-mix(in srgb,var(--mag) 50%,var(--line))}
+.sub[open]{border-color:var(--mag);box-shadow:0 8px 24px -14px var(--mag)}
+.sub summary{cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 14px;list-style:none;min-height:60px}
+.sub[open] summary{background:var(--mag2)}
+.sub summary .ico{width:40px;height:40px;flex:none;background:var(--card);border-radius:10px;padding:3px;color:var(--ink)}
+.sm{display:grid;gap:2px;flex:1}.sm1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.sm b{font:700 17px Sora,sans-serif}.sm small{font-size:13px;color:var(--mut)}
+.frm{font:700 14px Inter,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1px 8px}
+.ang{font:700 14px Inter,sans-serif;color:#2a6fdb;white-space:nowrap}
+.tg{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tg.apo{background:var(--line);color:var(--ink)}.tg.pol2{background:var(--mag);color:#fff}.tg.ioni{background:#2a6fdb;color:#fff}
+.chev{width:10px;height:10px;border-right:2.5px solid var(--mag);border-bottom:2.5px solid var(--mag);transform:rotate(-45deg);flex:none;margin:0 4px;transition:transform .2s}
+.sub[open] .chev{transform:rotate(45deg)}
+@media(max-width:560px){.ang{display:none}.sub summary{gap:8px;padding:10px}.abt{padding:6px 8px;gap:6px}.abt .ico{width:30px;height:30px}.abt small{display:none}}
+.subb{padding:6px 16px 16px 46px;position:relative;counter-reset:st}
+.subb::before{content:"";position:absolute;left:27px;top:22px;bottom:24px;width:2px;background:var(--line)}
+.st{font:700 16px Sora,sans-serif;color:var(--ink);margin:20px 0 8px;position:relative;counter-increment:st}
+.st::before{content:counter(st);position:absolute;left:-32px;top:-3px;width:24px;height:24px;border-radius:50%;background:var(--mag);color:#fff;font-size:13px;display:grid;place-items:center}
+@media(max-width:560px){.subb{padding:6px 12px 14px 38px}.subb::before{left:21px}.st::before{left:-28px}}
+.cf-f{width:26px;height:58px;flex:none;color:var(--mag)}@media(min-width:560px){.cf,.cf-t{flex-wrap:nowrap!important}.cf-r{flex:1}}
+.cf-r{display:grid;gap:6px;font-size:15px}.cf-t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.cf-f.s{height:48px;width:22px}.cf-o{display:grid;gap:8px}.cf-r i{font-style:normal;color:var(--mag);margin:0 4px}
+.figs.one{grid-template-columns:minmax(0,340px)}
+.concl{border-left:4px solid var(--mag);background:var(--mag2);padding:10px 14px;border-radius:0 12px 12px 0}
+.abh{font-size:18px;border-top:2px solid var(--line);padding-top:14px;margin-top:18px}.abp .abh:first-child{border-top:0}
+</style>
+<section id="loturak" class="band"><div class="in">
+<h2>Lotura kimikoak: zortzikotea lortzeko</h2>
+<p>Atomoek elektroiak eman, irabazi edo partekatzen dituzte balentzia-mailan 8 elektroi izan arte (gas noblearen konfigurazioa).</p>
+<div class="types">
+<div class="card"><h3>Ionikoa</h3><p>Katioi eta anioien arteko indar elektrostatikoak. Metala + ez-metala (Ca²⁺ + 2 Cl⁻ → CaCl₂). Sare kristalino ionikoa.</p><figure class="fig2" style="background:var(--bg)"><svg viewBox="0 0 220 136" role="img" aria-label="Sare kristalino ionikoa: katioiak eta anioiak txandakatuta"><circle cx="25" cy="22" r="10" fill="#2a6fdb"/><text x="25" y="26" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text><circle cx="59" cy="22" r="15" fill="var(--mag)" opacity=".85"/><text x="59" y="27" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="93" cy="22" r="10" fill="#2a6fdb"/><text x="93" y="26" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text><circle cx="127" cy="22" r="15" fill="var(--mag)" opacity=".85"/><text x="127" y="27" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="161" cy="22" r="10" fill="#2a6fdb"/><text x="161" y="26" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text><circle cx="195" cy="22" r="15" fill="var(--mag)" opacity=".85"/><text x="195" y="27" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="25" cy="54" r="15" fill="var(--mag)" opacity=".85"/><text x="25" y="59" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="59" cy="54" r="10" fill="#2a6fdb"/><text x="59" y="58" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text><circle cx="93" cy="54" r="15" fill="var(--mag)" opacity=".85"/><text x="93" y="59" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="127" cy="54" r="10" fill="#2a6fdb"/><text x="127" y="58" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text><circle cx="161" cy="54" r="15" fill="var(--mag)" opacity=".85"/><text x="161" y="59" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="195" cy="54" r="10" fill="#2a6fdb"/><text x="195" y="58" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text><circle cx="25" cy="86" r="10" fill="#2a6fdb"/><text x="25" y="90" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text><circle cx="59" cy="86" r="15" fill="var(--mag)" opacity=".85"/><text x="59" y="91" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="93" cy="86" r="10" fill="#2a6fdb"/><text x="93" y="90" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text><circle cx="127" cy="86" r="15" fill="var(--mag)" opacity=".85"/><text x="127" y="91" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="161" cy="86" r="10" fill="#2a6fdb"/><text x="161" y="90" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text><circle cx="195" cy="86" r="15" fill="var(--mag)" opacity=".85"/><text x="195" y="91" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="25" cy="118" r="15" fill="var(--mag)" opacity=".85"/><text x="25" y="123" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="59" cy="118" r="10" fill="#2a6fdb"/><text x="59" y="122" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text><circle cx="93" cy="118" r="15" fill="var(--mag)" opacity=".85"/><text x="93" y="123" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="127" cy="118" r="10" fill="#2a6fdb"/><text x="127" y="122" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text><circle cx="161" cy="118" r="15" fill="var(--mag)" opacity=".85"/><text x="161" y="123" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">−</text><circle cx="195" cy="118" r="10" fill="#2a6fdb"/><text x="195" y="122" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">+</text></svg><figcaption>Sare kristalino ionikoa: katioiak (+) eta anioiak (−) txandakatuta</figcaption></figure></div>
+<div class="card"><h3>Kobalentea</h3><p>Bi atomok elektroi bikote bat edo gehiago partekatzen dituzte. Ez-metala + ez-metala. Molekulak eratzen dira.</p><figure class="fig2" style="background:var(--bg)"><svg data-mol="cl2" data-mode="L"></svg><figcaption>Cl₂: elektroi bikote bat partekatuta (lotura bakuna)</figcaption></figure></div>
+<div class="card"><h3>Metalikoa</h3><p>Metal-atomoen artean. <b>Hodei elektronikoaren eredua</b>: ioi positiboen sarea elektroi-hodei batean murgilduta.</p><figure class="fig2" style="background:var(--bg)"><svg viewBox="0 0 220 136" role="img" aria-label="Hodei elektronikoaren eredua: ioi positiboak elektroi askeen artean"><rect x="4" y="4" width="212" height="128" rx="16" fill="var(--mag2)"/><circle cx="30" cy="30" r="14" fill="#2a6fdb"/><text x="30" y="35" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="70" cy="30" r="14" fill="#2a6fdb"/><text x="70" y="35" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="110" cy="30" r="14" fill="#2a6fdb"/><text x="110" y="35" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="150" cy="30" r="14" fill="#2a6fdb"/><text x="150" y="35" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="190" cy="30" r="14" fill="#2a6fdb"/><text x="190" y="35" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="30" cy="68" r="14" fill="#2a6fdb"/><text x="30" y="73" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="70" cy="68" r="14" fill="#2a6fdb"/><text x="70" y="73" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="110" cy="68" r="14" fill="#2a6fdb"/><text x="110" y="73" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="150" cy="68" r="14" fill="#2a6fdb"/><text x="150" y="73" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="190" cy="68" r="14" fill="#2a6fdb"/><text x="190" y="73" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="30" cy="106" r="14" fill="#2a6fdb"/><text x="30" y="111" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="70" cy="106" r="14" fill="#2a6fdb"/><text x="70" y="111" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="110" cy="106" r="14" fill="#2a6fdb"/><text x="110" y="111" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="150" cy="106" r="14" fill="#2a6fdb"/><text x="150" y="111" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="190" cy="106" r="14" fill="#2a6fdb"/><text x="190" y="111" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">+</text><circle cx="72" cy="50" r="3" fill="var(--mag)"/><circle cx="38" cy="104" r="3" fill="var(--mag)"/><circle cx="113" cy="73" r="3" fill="var(--mag)"/><circle cx="51" cy="23" r="3" fill="var(--mag)"/><circle cx="29" cy="14" r="3" fill="var(--mag)"/><circle cx="114" cy="82" r="3" fill="var(--mag)"/><circle cx="86" cy="114" r="3" fill="var(--mag)"/><circle cx="207" cy="19" r="3" fill="var(--mag)"/><circle cx="68" cy="78" r="3" fill="var(--mag)"/><circle cx="149" cy="58" r="3" fill="var(--mag)"/><circle cx="82" cy="111" r="3" fill="var(--mag)"/><circle cx="56" cy="117" r="3" fill="var(--mag)"/><circle cx="39" cy="45" r="3" fill="var(--mag)"/><circle cx="66" cy="15" r="3" fill="var(--mag)"/><circle cx="176" cy="115" r="3" fill="var(--mag)"/><circle cx="78" cy="114" r="3" fill="var(--mag)"/><circle cx="81" cy="36" r="3" fill="var(--mag)"/><circle cx="54" cy="51" r="3" fill="var(--mag)"/><circle cx="86" cy="92" r="3" fill="var(--mag)"/><circle cx="199" cy="121" r="3" fill="var(--mag)"/><circle cx="107" cy="23" r="3" fill="var(--mag)"/><circle cx="167" cy="55" r="3" fill="var(--mag)"/><circle cx="183" cy="61" r="3" fill="var(--mag)"/><circle cx="141" cy="43" r="3" fill="var(--mag)"/><circle cx="57" cy="43" r="3" fill="var(--mag)"/><circle cx="133" cy="47" r="3" fill="var(--mag)"/></svg><figcaption>Ioi positiboak (+) elektroi-hodeian (ē, magentaz)</figcaption></figure></div>
+</div>
+
+
+
+<div class="model"><b>Eredu-erantzuna · Lotura ionikoa</b><p class="enun">Zein konposatu eratuko dute bi elementu hauek? Lotura mota, Lewis-en egitura, geometria, polaritatea eta propietateak.</p><p class="hint" style="margin-top:-4px">Sakatu adibide bat azalpena zabaltzeko.</p><div class="abp"><details class="sub"><summary><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="20" r="7" fill="#2a6fdb"/><text x="13" y="20.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text><circle cx="28" cy="20" r="9" fill="var(--mag)"/><text x="28" y="20.5" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#fff" font-weight="700">−</text></svg><span class="sm"><span class="sm1"><b>A²⁺ + 2 D⁻ → AD₂</b><span class="frm">A (Z=4) · D (Z=9)</span></span><small>metala + ez-metala</small></span><span class="tg ioni">Ionikoa</span><span class="chev" aria-hidden="true"></span></summary><div class="subb"><h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs"><div class="cf"><div class="cf-l"><b>A (Z=4)</b><span>1s² 2s²</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>2. periodoko elementua</div><div class="cf-t"><span>2. taldea (lurralkalinoak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>2 ē azken geruzan</div><div><b>2 ē galtzeko joera</b> <i>⟶</i> <b>A²⁺ katioia</b> <i>⟶</i> metala</div></div></div></div></div><div class="cf"><div class="cf-l"><b>D (Z=9)</b><span>1s² 2s² 2p⁵</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>2. periodoko elementua</div><div class="cf-t"><span>17. taldea (halogenoak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>7 ē azken geruzan</div><div><b>1 ē irabazteko joera</b> <i>⟶</i> <b>D⁻ anioia</b> <i>⟶</i> ez-metala</div></div></div></div></div></div><p>Kontuan izanik A elementuak (metala) elektroiak galtzeko joera duela eta D elementuak (ez-metala) elektroiak irabazteko joera duela, A²⁺ katioia eta D⁻ anioiak eratuko dira. Ioi positibo (katioi) eta negatiboen (anioi) arteko indar elektrostatikoen ondorioz, <b>lotura ionikoa</b> eratuko da. Kargak orekatzeko A atomo bakoitzeko bi D behar direnez, <b>AD₂</b> konposatu ionikoa eratuko dute.</p><h4 class="st">Lewis-en egitura</h4><div class="figs"><figure class="fig2"><svg viewBox="0 0 240 170" role="img" aria-label="Elektroi-transferentzia: A atomoak elektroiak ematen dizkie D atomoei"><defs><marker id="trA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a6fdb"/></marker></defs><text x="40" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><text x="120" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">A</text><text x="200" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><circle cx="35.5" cy="33.0" r="2.4" fill="var(--mag)"/><circle cx="44.5" cy="33.0" r="2.4" fill="var(--mag)"/><circle cx="23.0" cy="54.5" r="2.4" fill="var(--mag)"/><circle cx="23.0" cy="45.5" r="2.4" fill="var(--mag)"/><circle cx="44.5" cy="67.0" r="2.4" fill="var(--mag)"/><circle cx="35.5" cy="67.0" r="2.4" fill="var(--mag)"/><circle cx="57.0" cy="50.0" r="2.4" fill="var(--mag)"/><circle cx="195.5" cy="33.0" r="2.4" fill="var(--mag)"/><circle cx="204.5" cy="33.0" r="2.4" fill="var(--mag)"/><circle cx="217.0" cy="45.5" r="2.4" fill="var(--mag)"/><circle cx="217.0" cy="54.5" r="2.4" fill="var(--mag)"/><circle cx="204.5" cy="67.0" r="2.4" fill="var(--mag)"/><circle cx="195.5" cy="67.0" r="2.4" fill="var(--mag)"/><circle cx="183.0" cy="50.0" r="2.4" fill="var(--mag)"/><text x="103" y="50" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">×</text><text x="137" y="50" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">×</text><path d="M103,38 Q91.5,14 61,38" fill="none" stroke="#2a6fdb" stroke-width="2" marker-end="url(#trA)"/><path d="M137,38 Q148.5,14 179,38" fill="none" stroke="#2a6fdb" stroke-width="2" marker-end="url(#trA)"/><text x="120" y="92" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400" fill="var(--mut)" font-family="Sora,sans-serif">⇩</text><text x="10" y="140" font-size="44" fill="currentColor" dominant-baseline="central" font-weight="300">[</text><text x="61" y="140" font-size="44" fill="currentColor" dominant-baseline="central" font-weight="300">]</text><text x="40" y="140" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><circle cx="35.5" cy="123.0" r="2.4" fill="var(--mag)"/><circle cx="44.5" cy="123.0" r="2.4" fill="var(--mag)"/><circle cx="23.0" cy="144.5" r="2.4" fill="var(--mag)"/><circle cx="23.0" cy="135.5" r="2.4" fill="var(--mag)"/><circle cx="44.5" cy="157.0" r="2.4" fill="var(--mag)"/><circle cx="35.5" cy="157.0" r="2.4" fill="var(--mag)"/><circle cx="57.0" cy="136.0" r="2.4" fill="var(--mag)"/><text x="57" y="145" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">×</text><text x="76" y="116" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="var(--mag)" font-family="Sora,sans-serif">−</text><text x="120" y="140" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">A</text><text x="138" y="124" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">2+</text><text x="170" y="140" font-size="44" fill="currentColor" dominant-baseline="central" font-weight="300">[</text><text x="221" y="140" font-size="44" fill="currentColor" dominant-baseline="central" font-weight="300">]</text><text x="200" y="140" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><circle cx="195.5" cy="123.0" r="2.4" fill="var(--mag)"/><circle cx="204.5" cy="123.0" r="2.4" fill="var(--mag)"/><circle cx="217.0" cy="135.5" r="2.4" fill="var(--mag)"/><circle cx="217.0" cy="144.5" r="2.4" fill="var(--mag)"/><circle cx="204.5" cy="157.0" r="2.4" fill="var(--mag)"/><circle cx="195.5" cy="157.0" r="2.4" fill="var(--mag)"/><circle cx="183.0" cy="136.0" r="2.4" fill="var(--mag)"/><text x="183" y="145" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">×</text><text x="236" y="116" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="var(--mag)" font-family="Sora,sans-serif">−</text></svg><figcaption>Garatua: A-ren elektroiak (×) D-ra pasatzen dira</figcaption></figure><figure class="fig2"><svg viewBox="0 0 240 110" role="img" aria-label="Lewis-en egitura laburtua"><text x="40" y="60" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><text x="120" y="60" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">A</text><text x="200" y="60" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><line x1="33.5" y1="43.0" x2="46.5" y2="43.0" stroke="currentColor" stroke-width="2.5"/><line x1="23.0" y1="66.5" x2="23.0" y2="53.5" stroke="currentColor" stroke-width="2.5"/><line x1="46.5" y1="77.0" x2="33.5" y2="77.0" stroke="currentColor" stroke-width="2.5"/><line x1="193.5" y1="43.0" x2="206.5" y2="43.0" stroke="currentColor" stroke-width="2.5"/><line x1="217.0" y1="53.5" x2="217.0" y2="66.5" stroke="currentColor" stroke-width="2.5"/><line x1="206.5" y1="77.0" x2="193.5" y2="77.0" stroke="currentColor" stroke-width="2.5"/><line x1="53" y1="60" x2="107" y2="60" stroke="currentColor" stroke-width="2.5"/><line x1="133" y1="60" x2="187" y2="60" stroke="currentColor" stroke-width="2.5"/></svg><figcaption>Laburtua</figcaption></figure><figure class="fig2"><svg viewBox="0 0 240 100" role="img" aria-label="Egitura"><text x="40" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><text x="120" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">A</text><text x="200" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><line x1="56" y1="55" x2="104" y2="55" stroke="currentColor" stroke-width="2.5"/><line x1="136" y1="55" x2="184" y2="55" stroke="currentColor" stroke-width="2.5"/></svg><figcaption>Egitura</figcaption></figure></div><h4 class="st">Geometria</h4><p>Beraz, geometria <b>lineala</b> da (180°), hau da:</p><div class="figs one"><figure class="fig2"><svg viewBox="0 0 240 110" role="img" aria-label="Geometria lineala, 180 gradu"><text x="40" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><text x="120" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">A</text><text x="200" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><line x1="56" y1="50" x2="104" y2="50" stroke="currentColor" stroke-width="2.5"/><line x1="136" y1="50" x2="184" y2="50" stroke="currentColor" stroke-width="2.5"/><path d="M96,60 A26,26 0 0 0 144,60" fill="none" stroke="#2a6fdb" stroke-width="2"/><text x="120" y="92" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">180°</text></svg><figcaption>Geometria eta angelua</figcaption></figure></div><h4 class="st">Polaritatea</h4><p>D atomoak elektroiak bereganatzen ditu (D<sup>δ−</sup>) eta A atomoak galdu (A<sup>δ+</sup>). Beraz:</p><div class="figs one"><figure class="fig2"><svg viewBox="0 0 240 120" role="img" aria-label="Poloak eta momentu dipolarrak"><defs><marker id="paA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--mag)"/></marker></defs><text x="40" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><text x="120" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">A</text><text x="200" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">D</text><line x1="56" y1="55" x2="104" y2="55" stroke="currentColor" stroke-width="2.5"/><line x1="136" y1="55" x2="184" y2="55" stroke="currentColor" stroke-width="2.5"/><text x="40" y="30" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="var(--mag)" font-family="Sora,sans-serif">δ−</text><text x="120" y="30" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">δ+</text><text x="200" y="30" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="var(--mag)" font-family="Sora,sans-serif">δ−</text><line x1="98" y1="72" x2="62" y2="72" stroke="var(--mag)" stroke-width="2" marker-end="url(#paA)"/><line x1="93" y1="67" x2="93" y2="77" stroke="var(--mag)" stroke-width="2"/><line x1="142" y1="72" x2="178" y2="72" stroke="var(--mag)" stroke-width="2" marker-end="url(#paA)"/><line x1="147" y1="67" x2="147" y2="77" stroke="var(--mag)" stroke-width="2"/><text x="120" y="102" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">μᵣ = 0 (elkar ezeztatu)</text></svg><figcaption>Poloak eta momentu dipolarrak</figcaption></figure></div><p class="concl">Beraz, momentu dipolar erresultantea nulua denez (μ<sub>r</sub> = 0), <b>apolarra</b> da.</p><h4 class="st">Sare kristalinoa eta propietateak</h4><p>Konposatu ionikoek ez dute molekula bakarrik eratzen: ioiak sare kristalino batean antolatzen dira.</p><div class="figs one"><figure class="fig2"><svg viewBox="0 0 200 175" role="img" aria-label="Sare kristalino ionikoa kubo batean"><line x1="85" y1="25" x2="185" y2="25" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="185" y1="25" x2="185" y2="125" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="185" y1="125" x2="85" y2="125" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="85" y1="125" x2="85" y2="25" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="60" x2="140" y2="60" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="140" y1="60" x2="140" y2="160" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="140" y1="160" x2="40" y2="160" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="160" x2="40" y2="60" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="60" x2="85" y2="25" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="140" y1="60" x2="185" y2="25" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="140" y1="160" x2="185" y2="125" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="160" x2="85" y2="125" stroke="currentColor" stroke-width="1.5" opacity=".5"/><g opacity=".55"><circle cx="85.0" cy="25.0" r="11" fill="var(--mag)"/><text x="85.0" y="25.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="135.0" cy="25.0" r="7" fill="#2a6fdb"/><text x="135.0" y="25.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="185.0" cy="25.0" r="11" fill="var(--mag)"/><text x="185.0" y="25.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="85.0" cy="75.0" r="7" fill="#2a6fdb"/><text x="85.0" y="75.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="135.0" cy="75.0" r="11" fill="var(--mag)"/><text x="135.0" y="75.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="185.0" cy="75.0" r="7" fill="#2a6fdb"/><text x="185.0" y="75.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="85.0" cy="125.0" r="11" fill="var(--mag)"/><text x="85.0" y="125.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="135.0" cy="125.0" r="7" fill="#2a6fdb"/><text x="135.0" y="125.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="185.0" cy="125.0" r="11" fill="var(--mag)"/><text x="185.0" y="125.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="62.5" cy="42.5" r="7" fill="#2a6fdb"/><text x="62.5" y="42.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="112.5" cy="42.5" r="11" fill="var(--mag)"/><text x="112.5" y="42.5" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="162.5" cy="42.5" r="7" fill="#2a6fdb"/><text x="162.5" y="42.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="62.5" cy="92.5" r="11" fill="var(--mag)"/><text x="62.5" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="112.5" cy="92.5" r="7" fill="#2a6fdb"/><text x="112.5" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="162.5" cy="92.5" r="11" fill="var(--mag)"/><text x="162.5" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="62.5" cy="142.5" r="7" fill="#2a6fdb"/><text x="62.5" y="142.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="112.5" cy="142.5" r="11" fill="var(--mag)"/><text x="112.5" y="142.5" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="162.5" cy="142.5" r="7" fill="#2a6fdb"/><text x="162.5" y="142.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g><circle cx="40.0" cy="60.0" r="11" fill="var(--mag)"/><text x="40.0" y="60.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g><circle cx="90.0" cy="60.0" r="7" fill="#2a6fdb"/><text x="90.0" y="60.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g><circle cx="140.0" cy="60.0" r="11" fill="var(--mag)"/><text x="140.0" y="60.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g><circle cx="40.0" cy="110.0" r="7" fill="#2a6fdb"/><text x="40.0" y="110.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g><circle cx="90.0" cy="110.0" r="11" fill="var(--mag)"/><text x="90.0" y="110.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g><circle cx="140.0" cy="110.0" r="7" fill="#2a6fdb"/><text x="140.0" y="110.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g><circle cx="40.0" cy="160.0" r="11" fill="var(--mag)"/><text x="40.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g><circle cx="90.0" cy="160.0" r="7" fill="#2a6fdb"/><text x="90.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g><circle cx="140.0" cy="160.0" r="11" fill="var(--mag)"/><text x="140.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g></svg><figcaption>Sare kristalinoa: katioiak (+) eta anioiak (−) txandakatuta</figcaption></figure></div><ul><li>Ioi positibo eta negatiboek lotura sendoak eratzen dituztenez (sare kristalinoa), <b>solidoak</b> dira giro-tenperaturan, fusio- eta irakite-puntu altuekin.</li><li>Disolbatzaile polarretan (uretan, adibidez) <b>disolbagarriak</b> dira.</li><li>Solido egoeran <b>ez dira eroaleak</b>, baina fundituta edo disolbaturik daudenean bai.</li></ul></div></details><details class="sub"><summary><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="20" r="7" fill="#2a6fdb"/><text x="13" y="20.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text><circle cx="28" cy="20" r="9" fill="var(--mag)"/><text x="28" y="20.5" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#fff" font-weight="700">−</text></svg><span class="sm"><span class="sm1"><b>Ca²⁺ + 2 Cl⁻ → CaCl₂</b><span class="frm">Ca (Z=20) · Cl (Z=17)</span></span><small>globaleko ariketa</small></span><span class="tg ioni">Ionikoa</span><span class="chev" aria-hidden="true"></span></summary><div class="subb"><h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs"><div class="cf"><div class="cf-l"><b>Ca (Z=20)</b><span>1s² 2s² 2p⁶ 3s² 3p⁶ 4s²</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>4. periodoko elementua</div><div class="cf-t"><span>2. taldea (lurralkalinoak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>2 ē azken geruzan</div><div><b>2 ē galtzeko joera</b> <i>⟶</i> <b>Ca²⁺ katioia</b> <i>⟶</i> metala</div></div></div></div></div><div class="cf"><div class="cf-l"><b>Cl (Z=17)</b><span>1s² 2s² 2p⁶ 3s² 3p⁵</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>3. periodoko elementua</div><div class="cf-t"><span>17. taldea (halogenoak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>7 ē azken geruzan</div><div><b>1 ē irabazteko joera</b> <i>⟶</i> <b>Cl⁻ anioia</b> <i>⟶</i> ez-metala</div></div></div></div></div></div><p>Kontuan izanik Ca elementuak (metala) elektroiak galtzeko joera duela eta Cl elementuak (ez-metala) elektroiak irabazteko joera duela, Ca²⁺ katioia eta Cl⁻ anioiak eratuko dira. Ioi positibo (katioi) eta negatiboen (anioi) arteko indar elektrostatikoen ondorioz, <b>lotura ionikoa</b> eratuko da. Kargak orekatzeko Ca atomo bakoitzeko bi Cl behar direnez, <b>CaCl₂</b> konposatu ionikoa eratuko dute.</p><h4 class="st">Lewis-en egitura</h4><div class="figs"><figure class="fig2"><svg viewBox="0 0 240 170" role="img" aria-label="Elektroi-transferentzia: Ca atomoak elektroiak ematen dizkie Cl atomoei"><defs><marker id="trCa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a6fdb"/></marker></defs><text x="40" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><text x="120" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Ca</text><text x="200" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><circle cx="35.5" cy="29.0" r="2.4" fill="var(--mag)"/><circle cx="44.5" cy="29.0" r="2.4" fill="var(--mag)"/><circle cx="19.0" cy="54.5" r="2.4" fill="var(--mag)"/><circle cx="19.0" cy="45.5" r="2.4" fill="var(--mag)"/><circle cx="44.5" cy="71.0" r="2.4" fill="var(--mag)"/><circle cx="35.5" cy="71.0" r="2.4" fill="var(--mag)"/><circle cx="61.0" cy="50.0" r="2.4" fill="var(--mag)"/><circle cx="195.5" cy="29.0" r="2.4" fill="var(--mag)"/><circle cx="204.5" cy="29.0" r="2.4" fill="var(--mag)"/><circle cx="221.0" cy="45.5" r="2.4" fill="var(--mag)"/><circle cx="221.0" cy="54.5" r="2.4" fill="var(--mag)"/><circle cx="204.5" cy="71.0" r="2.4" fill="var(--mag)"/><circle cx="195.5" cy="71.0" r="2.4" fill="var(--mag)"/><circle cx="179.0" cy="50.0" r="2.4" fill="var(--mag)"/><text x="99" y="50" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">×</text><text x="141" y="50" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">×</text><path d="M99,38 Q89.5,14 65,38" fill="none" stroke="#2a6fdb" stroke-width="2" marker-end="url(#trCa)"/><path d="M141,38 Q150.5,14 175,38" fill="none" stroke="#2a6fdb" stroke-width="2" marker-end="url(#trCa)"/><text x="120" y="92" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="400" fill="var(--mut)" font-family="Sora,sans-serif">⇩</text><text x="10" y="140" font-size="44" fill="currentColor" dominant-baseline="central" font-weight="300">[</text><text x="61" y="140" font-size="44" fill="currentColor" dominant-baseline="central" font-weight="300">]</text><text x="40" y="140" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><circle cx="35.5" cy="119.0" r="2.4" fill="var(--mag)"/><circle cx="44.5" cy="119.0" r="2.4" fill="var(--mag)"/><circle cx="19.0" cy="144.5" r="2.4" fill="var(--mag)"/><circle cx="19.0" cy="135.5" r="2.4" fill="var(--mag)"/><circle cx="44.5" cy="161.0" r="2.4" fill="var(--mag)"/><circle cx="35.5" cy="161.0" r="2.4" fill="var(--mag)"/><circle cx="61.0" cy="136.0" r="2.4" fill="var(--mag)"/><text x="61" y="145" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">×</text><text x="76" y="116" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="var(--mag)" font-family="Sora,sans-serif">−</text><text x="120" y="140" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Ca</text><text x="138" y="124" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">2+</text><text x="170" y="140" font-size="44" fill="currentColor" dominant-baseline="central" font-weight="300">[</text><text x="221" y="140" font-size="44" fill="currentColor" dominant-baseline="central" font-weight="300">]</text><text x="200" y="140" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><circle cx="195.5" cy="119.0" r="2.4" fill="var(--mag)"/><circle cx="204.5" cy="119.0" r="2.4" fill="var(--mag)"/><circle cx="221.0" cy="135.5" r="2.4" fill="var(--mag)"/><circle cx="221.0" cy="144.5" r="2.4" fill="var(--mag)"/><circle cx="204.5" cy="161.0" r="2.4" fill="var(--mag)"/><circle cx="195.5" cy="161.0" r="2.4" fill="var(--mag)"/><circle cx="179.0" cy="136.0" r="2.4" fill="var(--mag)"/><text x="179" y="145" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">×</text><text x="236" y="116" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="var(--mag)" font-family="Sora,sans-serif">−</text></svg><figcaption>Garatua: Ca-ren elektroiak (×) Cl-ra pasatzen dira</figcaption></figure><figure class="fig2"><svg viewBox="0 0 240 110" role="img" aria-label="Lewis-en egitura laburtua"><text x="40" y="60" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><text x="120" y="60" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Ca</text><text x="200" y="60" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><line x1="33.5" y1="39.0" x2="46.5" y2="39.0" stroke="currentColor" stroke-width="2.5"/><line x1="19.0" y1="66.5" x2="19.0" y2="53.5" stroke="currentColor" stroke-width="2.5"/><line x1="46.5" y1="81.0" x2="33.5" y2="81.0" stroke="currentColor" stroke-width="2.5"/><line x1="193.5" y1="39.0" x2="206.5" y2="39.0" stroke="currentColor" stroke-width="2.5"/><line x1="221.0" y1="53.5" x2="221.0" y2="66.5" stroke="currentColor" stroke-width="2.5"/><line x1="206.5" y1="81.0" x2="193.5" y2="81.0" stroke="currentColor" stroke-width="2.5"/><line x1="57" y1="60" x2="103" y2="60" stroke="currentColor" stroke-width="2.5"/><line x1="137" y1="60" x2="183" y2="60" stroke="currentColor" stroke-width="2.5"/></svg><figcaption>Laburtua</figcaption></figure><figure class="fig2"><svg viewBox="0 0 240 100" role="img" aria-label="Egitura"><text x="40" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><text x="120" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Ca</text><text x="200" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><line x1="56" y1="55" x2="104" y2="55" stroke="currentColor" stroke-width="2.5"/><line x1="136" y1="55" x2="184" y2="55" stroke="currentColor" stroke-width="2.5"/></svg><figcaption>Egitura</figcaption></figure></div><h4 class="st">Geometria</h4><p>Beraz, geometria <b>lineala</b> da (180°), hau da:</p><div class="figs one"><figure class="fig2"><svg viewBox="0 0 240 110" role="img" aria-label="Geometria lineala, 180 gradu"><text x="40" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><text x="120" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Ca</text><text x="200" y="50" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><line x1="56" y1="50" x2="104" y2="50" stroke="currentColor" stroke-width="2.5"/><line x1="136" y1="50" x2="184" y2="50" stroke="currentColor" stroke-width="2.5"/><path d="M96,60 A26,26 0 0 0 144,60" fill="none" stroke="#2a6fdb" stroke-width="2"/><text x="120" y="92" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">180°</text></svg><figcaption>Geometria eta angelua</figcaption></figure></div><h4 class="st">Polaritatea</h4><p>Cl atomoak elektroiak bereganatzen ditu (Cl<sup>δ−</sup>) eta Ca atomoak galdu (Ca<sup>δ+</sup>). Beraz:</p><div class="figs one"><figure class="fig2"><svg viewBox="0 0 240 120" role="img" aria-label="Poloak eta momentu dipolarrak"><defs><marker id="paCa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--mag)"/></marker></defs><text x="40" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><text x="120" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Ca</text><text x="200" y="55" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">Cl</text><line x1="56" y1="55" x2="104" y2="55" stroke="currentColor" stroke-width="2.5"/><line x1="136" y1="55" x2="184" y2="55" stroke="currentColor" stroke-width="2.5"/><text x="40" y="30" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="var(--mag)" font-family="Sora,sans-serif">δ−</text><text x="120" y="30" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">δ+</text><text x="200" y="30" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="var(--mag)" font-family="Sora,sans-serif">δ−</text><line x1="98" y1="72" x2="62" y2="72" stroke="var(--mag)" stroke-width="2" marker-end="url(#paCa)"/><line x1="93" y1="67" x2="93" y2="77" stroke="var(--mag)" stroke-width="2"/><line x1="142" y1="72" x2="178" y2="72" stroke="var(--mag)" stroke-width="2" marker-end="url(#paCa)"/><line x1="147" y1="67" x2="147" y2="77" stroke="var(--mag)" stroke-width="2"/><text x="120" y="102" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#2a6fdb" font-family="Sora,sans-serif">μᵣ = 0 (elkar ezeztatu)</text></svg><figcaption>Poloak eta momentu dipolarrak</figcaption></figure></div><p class="concl">Beraz, momentu dipolar erresultantea nulua denez (μ<sub>r</sub> = 0), <b>apolarra</b> da.</p><h4 class="st">Sare kristalinoa eta propietateak</h4><p>Konposatu ionikoek ez dute molekula bakarrik eratzen: ioiak sare kristalino batean antolatzen dira.</p><div class="figs one"><figure class="fig2"><svg viewBox="0 0 200 175" role="img" aria-label="Sare kristalino ionikoa kubo batean"><line x1="85" y1="25" x2="185" y2="25" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="185" y1="25" x2="185" y2="125" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="185" y1="125" x2="85" y2="125" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="85" y1="125" x2="85" y2="25" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="60" x2="140" y2="60" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="140" y1="60" x2="140" y2="160" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="140" y1="160" x2="40" y2="160" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="160" x2="40" y2="60" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="60" x2="85" y2="25" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="140" y1="60" x2="185" y2="25" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="140" y1="160" x2="185" y2="125" stroke="currentColor" stroke-width="1.5" opacity=".5"/><line x1="40" y1="160" x2="85" y2="125" stroke="currentColor" stroke-width="1.5" opacity=".5"/><g opacity=".55"><circle cx="85.0" cy="25.0" r="11" fill="var(--mag)"/><text x="85.0" y="25.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="135.0" cy="25.0" r="7" fill="#2a6fdb"/><text x="135.0" y="25.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="185.0" cy="25.0" r="11" fill="var(--mag)"/><text x="185.0" y="25.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="85.0" cy="75.0" r="7" fill="#2a6fdb"/><text x="85.0" y="75.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="135.0" cy="75.0" r="11" fill="var(--mag)"/><text x="135.0" y="75.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="185.0" cy="75.0" r="7" fill="#2a6fdb"/><text x="185.0" y="75.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="85.0" cy="125.0" r="11" fill="var(--mag)"/><text x="85.0" y="125.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="135.0" cy="125.0" r="7" fill="#2a6fdb"/><text x="135.0" y="125.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="185.0" cy="125.0" r="11" fill="var(--mag)"/><text x="185.0" y="125.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="62.5" cy="42.5" r="7" fill="#2a6fdb"/><text x="62.5" y="42.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="112.5" cy="42.5" r="11" fill="var(--mag)"/><text x="112.5" y="42.5" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="162.5" cy="42.5" r="7" fill="#2a6fdb"/><text x="162.5" y="42.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="62.5" cy="92.5" r="11" fill="var(--mag)"/><text x="62.5" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="112.5" cy="92.5" r="7" fill="#2a6fdb"/><text x="112.5" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="162.5" cy="92.5" r="11" fill="var(--mag)"/><text x="162.5" y="92.5" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="62.5" cy="142.5" r="7" fill="#2a6fdb"/><text x="62.5" y="142.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g opacity=".55"><circle cx="112.5" cy="142.5" r="11" fill="var(--mag)"/><text x="112.5" y="142.5" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g opacity=".55"><circle cx="162.5" cy="142.5" r="7" fill="#2a6fdb"/><text x="162.5" y="142.5" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g><circle cx="40.0" cy="60.0" r="11" fill="var(--mag)"/><text x="40.0" y="60.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g><circle cx="90.0" cy="60.0" r="7" fill="#2a6fdb"/><text x="90.0" y="60.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g><circle cx="140.0" cy="60.0" r="11" fill="var(--mag)"/><text x="140.0" y="60.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g><circle cx="40.0" cy="110.0" r="7" fill="#2a6fdb"/><text x="40.0" y="110.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g><circle cx="90.0" cy="110.0" r="11" fill="var(--mag)"/><text x="90.0" y="110.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g><circle cx="140.0" cy="110.0" r="7" fill="#2a6fdb"/><text x="140.0" y="110.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g><circle cx="40.0" cy="160.0" r="11" fill="var(--mag)"/><text x="40.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g><g><circle cx="90.0" cy="160.0" r="7" fill="#2a6fdb"/><text x="90.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#fff" font-weight="700">+</text></g><g><circle cx="140.0" cy="160.0" r="11" fill="var(--mag)"/><text x="140.0" y="160.0" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#fff" font-weight="700">−</text></g></svg><figcaption>Sare kristalinoa: katioiak (+) eta anioiak (−) txandakatuta</figcaption></figure></div><ul><li>Ioi positibo eta negatiboek lotura sendoak eratzen dituztenez (sare kristalinoa), <b>solidoak</b> dira giro-tenperaturan, fusio- eta irakite-puntu altuekin.</li><li>Disolbatzaile polarretan (uretan, adibidez) <b>disolbagarriak</b> dira.</li><li>Solido egoeran <b>ez dira eroaleak</b>, baina fundituta edo disolbaturik daudenean bai.</li></ul></div></details></div></div>
+
+<div class="proc"><h3>Prozedura: molekula kobalente bat aztertzeko pausoak</h3><ol>
+<li><b class="t">Konfigurazio elektronikoa</b>Elementu bakoitzaren konfigurazioa, periodoa eta taldea; taldetik: zenbat ē dituen azken geruzan eta zenbat ē partekatzeko joera duen.</li>
+<li><b class="t">Lewis-en egitura</b>Garatua (× eta •), laburtua (barrak) eta egitura. Elektroiak partekatzen direnez, lotura kobalentea.</li>
+<li><b class="t">Atomo zentrala → geometria</b>Atomo zentralaren lotura eta bikote ez-lotzaileak kontatu → AB<sub>n</sub> → geometria eta angelua.<span class="ph">«Atomo zentralak … elektroi bikote ez-lotzaile dituenez, bere geometria AB₄ motakoa da, hau da, …»</span></li>
+<li><b class="t">Polaritatea</b>χ alderatu → δ+ / δ− → μ<sub>r</sub>.<span class="ph">«Horretaz gain, χ<sub>O</sub> &gt; χ<sub>H</sub> denez, O atomoak indar handiagoz bereganatuko ditu partekatzen dituzten elektroiak. Hortaz, lotura polarrez osaturik dago eta μ<sub>r</sub> ≠ 0 denez, molekula polarra da.»</span></li>
+<li><b class="t">Molekulen arteko indarrak</b>Polarra → dipolo-dipolo; apolarra → dipolo-dipolo induzitua; H + F/O/N → hidrogeno-loturak. Hortik irakite-tenperaturen ordena.<span class="ph">«Beraz, Van der Waals-en indarrei erreparatuz, … indarrak eratuko ditu, izan ere, molekula … da.»</span></li>
+</ol></div>
+<h3>Geometria: bikote lotzaileak eta askeak</h3>
+<div class="model" id="abnav"><b>Eredu-erantzuna · Lotura kobalente molekularra</b>
+<p class="enun">Lotura kobalente molekularra: Lewis-en egitura, geometria eta polaritatea, AB motaren arabera.</p><p class="hint" style="margin-top:-4px"><b>A</b> = atomo zentrala. <b>B</b> = atomo zentralaren inguruko lotura eta bikote ez-lotzaile bakoitza (adibidez, H₂O-k 2 lotura + 2 bikote ditu → AB₄). Aukeratu mota bat, eta gero molekula bat bere ebazpena ikusteko.</p>
+<div class="abbar"><button class="abt" type="button" aria-expanded="false" aria-controls="p-ab2" data-p="p-ab2"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><line x1="6" y1="20" x2="34" y2="20" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="20" r="3.6" fill="currentColor"/><circle cx="34" cy="20" r="3.6" fill="currentColor"/><circle cx="20" cy="20" r="5.5" fill="var(--mag)"/></svg><span><b>AB₂</b><small>Lineala</small></span></button><button class="abt" type="button" aria-expanded="false" aria-controls="p-ab3" data-p="p-ab3"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><line x1="20" y1="22" x2="20" y2="7" stroke="currentColor" stroke-width="2"/><line x1="20" y1="22" x2="7" y2="31" stroke="currentColor" stroke-width="2"/><line x1="20" y1="22" x2="33" y2="31" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="7" r="3.6" fill="currentColor"/><circle cx="7" cy="31" r="3.6" fill="currentColor"/><circle cx="33" cy="31" r="3.6" fill="currentColor"/><circle cx="20" cy="22" r="5.5" fill="var(--mag)"/></svg><span><b>AB₃</b><small>Triangeluar laua</small></span></button><button class="abt" type="button" aria-expanded="false" aria-controls="p-ab4" data-p="p-ab4"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><line x1="20" y1="21" x2="20" y2="5" stroke="currentColor" stroke-width="2"/><line x1="20" y1="21" x2="6" y2="28" stroke="currentColor" stroke-width="2"/><line x1="20" y1="21" x2="34" y2="28" stroke="currentColor" stroke-width="2"/><line x1="20" y1="21" x2="22" y2="36" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/><circle cx="20" cy="5" r="3.6" fill="currentColor"/><circle cx="6" cy="28" r="3.6" fill="currentColor"/><circle cx="34" cy="28" r="3.6" fill="currentColor"/><circle cx="22" cy="36" r="3" fill="currentColor"/><circle cx="20" cy="21" r="5.5" fill="var(--mag)"/></svg><span><b>AB₄</b><small>Tetraedrikoa · piramidala · angeluarra</small></span></button><button class="abt" type="button" aria-expanded="false" aria-controls="p-ab" data-p="p-ab"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><line x1="10" y1="20" x2="30" y2="20" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="20" r="5" fill="currentColor"/><circle cx="30" cy="20" r="6" fill="var(--mag)"/></svg><span><b>AB</b><small>Diatomikoa</small></span></button></div>
+<div class="abp" id="p-ab2" hidden><details class="sub"><summary><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><line x1="6" y1="20" x2="34" y2="20" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="20" r="3.6" fill="currentColor"/><circle cx="34" cy="20" r="3.6" fill="currentColor"/><circle cx="20" cy="20" r="5.5" fill="var(--mag)"/></svg><span class="sm"><span class="sm1"><b>Lineala</b><span class="frm">CO₂</span></span><small>bikote askerik gabe</small></span><span class="ang">180°</span><span class="tg apo">Apolarra</span><span class="chev" aria-hidden="true"></span></summary><div class="subb"><h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs"><div class="cf"><div class="cf-l"><b>C (Z=6)</b><span>1s² 2s² 2p²</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>2. periodoko elementua</div><div class="cf-t"><span>14. taldea (karbonoideak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>4 ē azken geruzan</div><div><b>4 ē partekatzeko joera</b></div></div></div></div></div><div class="cf"><div class="cf-l"><b>O (Z=8)</b><span>1s² 2s² 2p⁴</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>2. periodoko elementua</div><div class="cf-t"><span>16. taldea (kalkogenoak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>6 ē azken geruzan</div><div><b>2 ē partekatzeko joera</b></div></div></div></div></div></div><h4 class="st">Lewis-en egitura</h4><div class="figs"><figure class="fig2"><svg data-mol="co2" data-mode="LG"></svg><figcaption>Garatua (× atomo zentralarenak, • besteenak)</figcaption></figure><figure class="fig2"><svg data-mol="co2" data-mode="L"></svg><figcaption>Laburtua</figcaption></figure><figure class="fig2"><svg data-mol="co2" data-mode="S"></svg><figcaption>Egitura</figcaption></figure></div><h4 class="st">Geometria</h4><p>Atomo zentralak ez duenez elektroi bikote ez-lotzailerik eta bi atomorekin lotzen denez (lotura bikoitzak), <b>AB₂</b> motakoa da. Beraz, geometria <b>lineala</b> da (180°).</p><div class="figs one"><figure class="fig2"><svg data-mol="co2" data-mode="T"></svg><figcaption>Geometria eta angelua</figcaption></figure></div><h4 class="st">Polaritatea</h4><p>χ<sub>O</sub> &gt; χ<sub>C</sub> denez, oxigeno atomoak indar handiagoz bereganatuko ditu partekatzen dituzten elektroiak. Beraz:</p><div class="figs one"><figure class="fig2"><svg data-mol="co2" data-mode="G"></svg><figcaption>Poloak (δ+ / δ−) eta momentu dipolarrak</figcaption></figure></div><p class="concl">Hortaz, lotura polarrez osaturiko molekula izango da, baina momentu dipolar erresultantea nulua denez (μ<sub>r</sub> = 0), <b>molekula apolarra</b> izango da.</p><h4 class="st">Molekulen arteko indarrak</h4><p>Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo induzitua</b> eratuko da, izan ere, molekula apolarra da. Baina H atomoz osatua ez dagoenez, ez dira hidrogeno-loturak eratuko.</p></div></details></div><div class="abp" id="p-ab3" hidden><details class="sub"><summary><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><line x1="20" y1="22" x2="20" y2="7" stroke="currentColor" stroke-width="2"/><line x1="20" y1="22" x2="7" y2="31" stroke="currentColor" stroke-width="2"/><line x1="20" y1="22" x2="33" y2="31" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="7" r="3.6" fill="currentColor"/><circle cx="7" cy="31" r="3.6" fill="currentColor"/><circle cx="33" cy="31" r="3.6" fill="currentColor"/><circle cx="20" cy="22" r="5.5" fill="var(--mag)"/></svg><span class="sm"><span class="sm1"><b>Triangeluar laua</b><span class="frm">BF₃</span></span><small>bikote askerik gabe</small></span><span class="ang">120°</span><span class="tg apo">Apolarra</span><span class="chev" aria-hidden="true"></span></summary><div class="subb"><h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs"><div class="cf"><div class="cf-l"><b>B (Z=5)</b><span>1s² 2s² 2p¹</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>2. periodoko elementua</div><div class="cf-t"><span>13. taldea (boroaren taldea)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>3 ē azken geruzan</div><div><b>3 ē partekatzeko joera</b></div></div></div></div></div><div class="cf"><div class="cf-l"><b>F (Z=9)</b><span>1s² 2s² 2p⁵</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>2. periodoko elementua</div><div class="cf-t"><span>17. taldea (halogenoak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>7 ē azken geruzan</div><div><b>1 ē partekatzeko joera</b></div></div></div></div></div></div><h4 class="st">Lewis-en egitura</h4><div class="figs"><figure class="fig2"><svg data-mol="bf3" data-mode="LG"></svg><figcaption>Garatua (× atomo zentralarenak, • besteenak)</figcaption></figure><figure class="fig2"><svg data-mol="bf3" data-mode="L"></svg><figcaption>Laburtua</figcaption></figure><figure class="fig2"><svg data-mol="bf3" data-mode="S"></svg><figcaption>Egitura</figcaption></figure></div><h4 class="st">Geometria</h4><p>Atomo zentralak ez duenez elektroi bikote ez-lotzailerik eta 3 lotura dituenez, <b>AB₃</b> motakoa da. Beraz, geometria <b>triangeluar laua</b> da (120°). <span class="hint">(Boroak 6 elektroi bakarrik ditu: zortzikotearen salbuespena.)</span></p><div class="figs one"><figure class="fig2"><svg data-mol="bf3" data-mode="T"></svg><figcaption>Geometria eta angelua</figcaption></figure></div><h4 class="st">Polaritatea</h4><p>χ<sub>F</sub> &gt; χ<sub>B</sub> denez, fluor atomoak indar handiagoz bereganatuko ditu partekatzen dituzten elektroiak. Beraz:</p><div class="figs one"><figure class="fig2"><svg data-mol="bf3" data-mode="G"></svg><figcaption>Poloak (δ+ / δ−) eta momentu dipolarrak</figcaption></figure></div><p class="concl">Hortaz, lotura polarrez osaturiko molekula izango da, baina momentu dipolar erresultantea nulua denez (μ<sub>r</sub> = 0), <b>molekula apolarra</b> izango da.</p><h4 class="st">Molekulen arteko indarrak</h4><p>Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo induzitua</b> eratuko da, izan ere, molekula apolarra da. Baina H atomoz osatua ez dagoenez, ez dira hidrogeno-loturak eratuko.</p></div></details></div><div class="abp" id="p-ab4" hidden><details class="sub"><summary><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><line x1="20" y1="21" x2="20" y2="5" stroke="currentColor" stroke-width="2"/><line x1="20" y1="21" x2="6" y2="28" stroke="currentColor" stroke-width="2"/><line x1="20" y1="21" x2="34" y2="28" stroke="currentColor" stroke-width="2"/><line x1="20" y1="21" x2="22" y2="36" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/><circle cx="20" cy="5" r="3.6" fill="currentColor"/><circle cx="6" cy="28" r="3.6" fill="currentColor"/><circle cx="34" cy="28" r="3.6" fill="currentColor"/><circle cx="22" cy="36" r="3" fill="currentColor"/><circle cx="20" cy="21" r="5.5" fill="var(--mag)"/></svg><span class="sm"><span class="sm1"><b>Tetraedrikoa</b><span class="frm">CCl₄</span></span><small>4 lotura</small></span><span class="ang">109,5°</span><span class="tg apo">Apolarra</span><span class="chev" aria-hidden="true"></span></summary><div class="subb"><h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs"><div class="cf"><div class="cf-l"><b>C (Z=6)</b><span>1s² 2s² 2p²</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>2. periodoko elementua</div><div class="cf-t"><span>14. taldea (karbonoideak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>4 ē azken geruzan</div><div><b>4 ē partekatzeko joera</b></div></div></div></div></div><div class="cf"><div class="cf-l"><b>Cl (Z=17)</b><span>1s² 2s² 2p⁶ 3s² 3p⁵</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>3. periodoko elementua</div><div class="cf-t"><span>17. taldea (halogenoak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>7 ē azken geruzan</div><div><b>1 ē partekatzeko joera</b></div></div></div></div></div></div><h4 class="st">Lewis-en egitura</h4><div class="figs"><figure class="fig2"><svg data-mol="ccl4" data-mode="LG"></svg><figcaption>Garatua (× atomo zentralarenak, • besteenak)</figcaption></figure><figure class="fig2"><svg data-mol="ccl4" data-mode="L"></svg><figcaption>Laburtua</figcaption></figure><figure class="fig2"><svg data-mol="ccl4" data-mode="S"></svg><figcaption>Egitura</figcaption></figure></div><h4 class="st">Geometria</h4><p>Atomo zentralak ez duenez elektroi bikote ez-lotzailerik eta 4 lotura dituenez, <b>AB₄</b> motakoa da. Beraz, geometria <b>tetraedrikoa</b> da (109,5°).</p><div class="figs one"><figure class="fig2"><svg data-mol="ccl4" data-mode="T"></svg><figcaption>Geometria eta angelua</figcaption></figure></div><h4 class="st">Polaritatea</h4><p>χ<sub>Cl</sub> &gt; χ<sub>C</sub> denez, kloro atomoak indar handiagoz bereganatuko ditu partekatzen dituzten elektroiak. Beraz:</p><div class="figs one"><figure class="fig2"><svg data-mol="ccl4" data-mode="G"></svg><figcaption>Poloak (δ+ / δ−) eta momentu dipolarrak</figcaption></figure></div><p class="concl">Hortaz, lotura polarrez osaturiko molekula izango da, baina momentu dipolar erresultantea nulua denez (μ<sub>r</sub> = 0), <b>molekula apolarra</b> izango da.</p><h4 class="st">Molekulen arteko indarrak</h4><p>Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo induzitua</b> eratuko da, izan ere, molekula apolarra da. Baina H atomoz osatua ez dagoenez, ez dira hidrogeno-loturak eratuko.</p></div></details><details class="sub"><summary><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="6" rx="3" ry="4.5" fill="none" stroke="var(--mag)" stroke-width="1.6" stroke-dasharray="2 2"/><line x1="20" y1="19" x2="7" y2="31" stroke="currentColor" stroke-width="2"/><line x1="20" y1="19" x2="33" y2="31" stroke="currentColor" stroke-width="2"/><line x1="20" y1="19" x2="20" y2="35" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="31" r="3.6" fill="currentColor"/><circle cx="33" cy="31" r="3.6" fill="currentColor"/><circle cx="20" cy="35" r="3.6" fill="currentColor"/><circle cx="20" cy="19" r="5.5" fill="var(--mag)"/></svg><span class="sm"><span class="sm1"><b>Piramidal trigonala</b><span class="frm">PCl₃</span></span><small>3 lotura + bikote aske 1</small></span><span class="ang">107,3°</span><span class="tg pol2">Polarra</span><span class="chev" aria-hidden="true"></span></summary><div class="subb"><h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs"><div class="cf"><div class="cf-l"><b>P (Z=15)</b><span>1s² 2s² 2p⁶ 3s² 3p³</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>3. periodoko elementua</div><div class="cf-t"><span>15. taldea (nitrogenoideak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>5 ē azken geruzan</div><div><b>3 ē partekatzeko joera</b></div></div></div></div></div><div class="cf"><div class="cf-l"><b>Cl (Z=17)</b><span>1s² 2s² 2p⁶ 3s² 3p⁵</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>3. periodoko elementua</div><div class="cf-t"><span>17. taldea (halogenoak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>7 ē azken geruzan</div><div><b>1 ē partekatzeko joera</b></div></div></div></div></div></div><h4 class="st">Lewis-en egitura</h4><div class="figs"><figure class="fig2"><svg data-mol="pcl3" data-mode="LG"></svg><figcaption>Garatua (× atomo zentralarenak, • besteenak)</figcaption></figure><figure class="fig2"><svg data-mol="pcl3" data-mode="L"></svg><figcaption>Laburtua</figcaption></figure><figure class="fig2"><svg data-mol="pcl3" data-mode="S"></svg><figcaption>Egitura</figcaption></figure></div><h4 class="st">Geometria</h4><p>Atomo zentralak 3 lotura eta elektroi bikote ez-lotzaile 1 dituenez, <b>AB₄</b> motakoa da. Bikote ez-lotzailea dela eta, geometria <b>piramidal trigonala</b> da (107,3°).</p><div class="figs one"><figure class="fig2"><svg data-mol="pcl3" data-mode="T"></svg><figcaption>Geometria eta angelua</figcaption></figure></div><h4 class="st">Polaritatea</h4><p>χ<sub>Cl</sub> &gt; χ<sub>P</sub> denez, kloro atomoak indar handiagoz bereganatuko ditu partekatzen dituzten elektroiak. Beraz:</p><div class="figs one"><figure class="fig2"><svg data-mol="pcl3" data-mode="G"></svg><figcaption>Poloak (δ+ / δ−) eta momentu dipolarrak</figcaption></figure></div><p class="concl">Hortaz, lotura polarrez osaturiko molekula izango da, eta momentu dipolar erresultantea ez denez nulua (μ<sub>r</sub> ≠ 0), <b>molekula polarra</b> izango da.</p><h4 class="st">Molekulen arteko indarrak</h4><p>Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo</b> indarrak eratuko ditu, izan ere, molekula polarra da. Baina H atomoz osatua ez dagoenez, ez dira hidrogeno-loturak eratuko.</p></div></details><details class="sub"><summary><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="6" rx="3" ry="4.5" fill="none" stroke="var(--mag)" stroke-width="1.6" stroke-dasharray="2 2"/><line x1="20" y1="19" x2="7" y2="31" stroke="currentColor" stroke-width="2"/><line x1="20" y1="19" x2="33" y2="31" stroke="currentColor" stroke-width="2"/><line x1="20" y1="19" x2="20" y2="35" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="31" r="3.6" fill="currentColor"/><circle cx="33" cy="31" r="3.6" fill="currentColor"/><circle cx="20" cy="35" r="3.6" fill="currentColor"/><circle cx="20" cy="19" r="5.5" fill="var(--mag)"/></svg><span class="sm"><span class="sm1"><b>Piramidal trigonala</b><span class="frm">NH₃</span></span><small>3 lotura + bikote aske 1</small></span><span class="ang">107,3°</span><span class="tg pol2">Polarra</span><span class="chev" aria-hidden="true"></span></summary><div class="subb"><h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs"><div class="cf"><div class="cf-l"><b>N (Z=7)</b><span>1s² 2s² 2p³</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>2. periodoko elementua</div><div class="cf-t"><span>15. taldea (nitrogenoideak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>5 ē azken geruzan</div><div><b>3 ē partekatzeko joera</b></div></div></div></div></div><div class="cf"><div class="cf-l"><b>H (Z=1)</b><span>1s¹</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>1. periodoko elementua</div><div class="cf-t"><span>1. taldea</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>1 ē azken geruzan</div><div><b>1 ē partekatzeko joera</b></div></div></div></div></div></div><h4 class="st">Lewis-en egitura</h4><div class="figs"><figure class="fig2"><svg data-mol="nh3" data-mode="LG"></svg><figcaption>Garatua (× atomo zentralarenak, • besteenak)</figcaption></figure><figure class="fig2"><svg data-mol="nh3" data-mode="L"></svg><figcaption>Laburtua</figcaption></figure><figure class="fig2"><svg data-mol="nh3" data-mode="S"></svg><figcaption>Egitura</figcaption></figure></div><h4 class="st">Geometria</h4><p>Atomo zentralak 3 lotura eta elektroi bikote ez-lotzaile 1 dituenez, <b>AB₄</b> motakoa da. Bikote ez-lotzailea dela eta, geometria <b>piramidal trigonala</b> da (107,3°).</p><div class="figs one"><figure class="fig2"><svg data-mol="nh3" data-mode="T"></svg><figcaption>Geometria eta angelua</figcaption></figure></div><h4 class="st">Polaritatea</h4><p>χ<sub>N</sub> &gt; χ<sub>H</sub> denez, nitrogeno atomoak indar handiagoz bereganatuko ditu partekatzen dituzten elektroiak. Beraz:</p><div class="figs one"><figure class="fig2"><svg data-mol="nh3" data-mode="G"></svg><figcaption>Poloak (δ+ / δ−) eta momentu dipolarrak</figcaption></figure></div><p class="concl">Hortaz, lotura polarrez osaturiko molekula izango da, eta momentu dipolar erresultantea ez denez nulua (μ<sub>r</sub> ≠ 0), <b>molekula polarra</b> izango da.</p><h4 class="st">Molekulen arteko indarrak</h4><p>Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo</b> indarrak eratuko ditu, izan ere, molekula polarra da. Horretaz gain, H eta N atomoz osaturik dagoenez, hidrogeno-loturak ere eratuko ditu.</p></div></details><details class="sub"><summary><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="13" cy="8" rx="3" ry="4.5" fill="none" stroke="var(--mag)" stroke-width="1.6" stroke-dasharray="2 2"/><ellipse cx="27" cy="8" rx="3" ry="4.5" fill="none" stroke="var(--mag)" stroke-width="1.6" stroke-dasharray="2 2"/><line x1="20" y1="20" x2="7" y2="33" stroke="currentColor" stroke-width="2"/><line x1="20" y1="20" x2="33" y2="33" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="33" r="3.6" fill="currentColor"/><circle cx="33" cy="33" r="3.6" fill="currentColor"/><circle cx="20" cy="20" r="5.5" fill="var(--mag)"/></svg><span class="sm"><span class="sm1"><b>Angeluarra</b><span class="frm">H₂O</span></span><small>2 lotura + 2 bikote aske</small></span><span class="ang">104,5°</span><span class="tg pol2">Polarra</span><span class="chev" aria-hidden="true"></span></summary><div class="subb"><h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs"><div class="cf"><div class="cf-l"><b>O (Z=8)</b><span>1s² 2s² 2p⁴</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>2. periodoko elementua</div><div class="cf-t"><span>16. taldea (kalkogenoak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>6 ē azken geruzan</div><div><b>2 ē partekatzeko joera</b></div></div></div></div></div><div class="cf"><div class="cf-l"><b>H (Z=1)</b><span>1s¹</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>1. periodoko elementua</div><div class="cf-t"><span>1. taldea</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>1 ē azken geruzan</div><div><b>1 ē partekatzeko joera</b></div></div></div></div></div></div><h4 class="st">Lewis-en egitura</h4><div class="figs"><figure class="fig2"><svg data-mol="h2o" data-mode="LG"></svg><figcaption>Garatua (× atomo zentralarenak, • besteenak)</figcaption></figure><figure class="fig2"><svg data-mol="h2o" data-mode="L"></svg><figcaption>Laburtua</figcaption></figure><figure class="fig2"><svg data-mol="h2o" data-mode="S"></svg><figcaption>Egitura</figcaption></figure></div><h4 class="st">Geometria</h4><p>Atomo zentralak 2 lotura eta 2 elektroi bikote ez-lotzaile dituenez, <b>AB₄</b> motakoa da. Bi bikote ez-lotzaileak direla eta, geometria <b>angeluarra</b> da (104,5°).</p><div class="figs one"><figure class="fig2"><svg data-mol="h2o" data-mode="T"></svg><figcaption>Geometria eta angelua</figcaption></figure></div><h4 class="st">Polaritatea</h4><p>χ<sub>O</sub> &gt; χ<sub>H</sub> denez, oxigeno atomoak indar handiagoz bereganatuko ditu partekatzen dituzten elektroiak. Beraz:</p><div class="figs one"><figure class="fig2"><svg data-mol="h2o" data-mode="G"></svg><figcaption>Poloak (δ+ / δ−) eta momentu dipolarrak</figcaption></figure></div><p class="concl">Hortaz, lotura polarrez osaturiko molekula izango da, eta momentu dipolar erresultantea ez denez nulua (μ<sub>r</sub> ≠ 0), <b>molekula polarra</b> izango da.</p><h4 class="st">Molekulen arteko indarrak</h4><p>Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo</b> indarrak eratuko ditu, izan ere, molekula polarra da. Horretaz gain, H eta O atomoz osaturik dagoenez, hidrogeno-loturak ere eratuko ditu.</p></div></details></div><div class="abp" id="p-ab" hidden><details class="sub"><summary><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><line x1="10" y1="15" x2="30" y2="15" stroke="currentColor" stroke-width="2"/><line x1="10" y1="20" x2="30" y2="20" stroke="currentColor" stroke-width="2"/><line x1="10" y1="25" x2="30" y2="25" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="20" r="6" fill="var(--mag)"/><circle cx="31" cy="20" r="6" fill="var(--mag)"/></svg><span class="sm"><span class="sm1"><b>Lineala</b><span class="frm">N₂</span></span><small>diatomiko homonuklearra · lotura hirukoitza</small></span><span class="tg apo">Apolarra</span><span class="chev" aria-hidden="true"></span></summary><div class="subb"><h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs"><div class="cf"><div class="cf-l"><b>N (Z=7)</b><span>1s² 2s² 2p³</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>2. periodoko elementua</div><div class="cf-t"><span>15. taldea (nitrogenoideak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>5 ē azken geruzan</div><div><b>3 ē partekatzeko joera</b></div></div></div></div></div></div><h4 class="st">Lewis-en egitura</h4><div class="figs"><figure class="fig2"><svg data-mol="n2" data-mode="LG"></svg><figcaption>Garatua</figcaption></figure><figure class="fig2"><svg data-mol="n2" data-mode="L"></svg><figcaption>Laburtua</figcaption></figure><figure class="fig2"><svg data-mol="n2" data-mode="S"></svg><figcaption>Egitura</figcaption></figure></div><h4 class="st">Geometria</h4><p>Beraz, geometria <b>lineala</b> da, hau da:</p><div class="figs one"><figure class="fig2"><svg data-mol="n2" data-mode="T"></svg><figcaption>Lineala, 180°</figcaption></figure></div><p class="concl">Beraz, lotura apolarrez osaturiko molekula apolarra da.</p><h4 class="st">Molekulen arteko indarrak</h4><p>Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo induzitua</b> eratuko da, izan ere, molekula apolarra da. Baina H atomoz osatua ez dagoenez, ez dira hidrogeno-loturak eratuko.</p></div></details><details class="sub"><summary><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><line x1="10" y1="17" x2="30" y2="17" stroke="currentColor" stroke-width="2"/><line x1="10" y1="23" x2="30" y2="23" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="20" r="6" fill="var(--mag)"/><circle cx="31" cy="20" r="6" fill="var(--mag)"/></svg><span class="sm"><span class="sm1"><b>Lineala</b><span class="frm">O₂</span></span><small>diatomiko homonuklearra · lotura bikoitza</small></span><span class="tg apo">Apolarra</span><span class="chev" aria-hidden="true"></span></summary><div class="subb"><h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs"><div class="cf"><div class="cf-l"><b>O (Z=8)</b><span>1s² 2s² 2p⁴</span></div><svg class="cf-f" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-r"><div>2. periodoko elementua</div><div class="cf-t"><span>16. taldea (kalkogenoak)</span><svg class="cf-f s" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg><div class="cf-o"><div>6 ē azken geruzan</div><div><b>2 ē partekatzeko joera</b></div></div></div></div></div></div><h4 class="st">Lewis-en egitura</h4><div class="figs"><figure class="fig2"><svg data-mol="o2" data-mode="LG"></svg><figcaption>Garatua</figcaption></figure><figure class="fig2"><svg data-mol="o2" data-mode="L"></svg><figcaption>Laburtua</figcaption></figure><figure class="fig2"><svg data-mol="o2" data-mode="S"></svg><figcaption>Egitura</figcaption></figure></div><h4 class="st">Geometria</h4><p>Beraz, geometria <b>lineala</b> da, hau da:</p><div class="figs one"><figure class="fig2"><svg data-mol="o2" data-mode="T"></svg><figcaption>Lineala, 180°</figcaption></figure></div><p class="concl">Beraz, lotura apolarrez osaturiko molekula apolarra da.</p><h4 class="st">Molekulen arteko indarrak</h4><p>Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo induzitua</b> eratuko da, izan ere, molekula apolarra da. Baina H atomoz osatua ez dagoenez, ez dira hidrogeno-loturak eratuko.</p></div></details></div>
+</div>
+
+<p>Atomo zentralaren inguruko elektroi bikote ez-lotzaileek (askeek) geometria aldatzen dute.</p>
+<div class="geo" id="geo"></div>
+
+<h3>Polaritatea</h3>
+<div class="grid">
+<div class="card"><b>Diatomiko homonuklearra</b> (H₂, N₂, O₂): bi atomo berdinak → lotura apolarra → molekula apolarra.</div>
+<div class="card"><b>Diatomiko heteronuklearra</b> (HCl): atomo desberdinak → lotura polarra → dipoloa → molekula polarra.</div>
+<div class="card"><b>Poliatomikoa</b>: lotura polarrak izan arren, geometriaren arabera μ<sub>r</sub> = 0 (apolarra: CO₂, CCl₄) edo μ<sub>r</sub> ≠ 0 (polarra: H₂O, NH₃).</div>
+</div>
+
+</div></section>
+
+<style>
+#bilatzailea{background:var(--mag)}
+#bilatzailea h2{color:#fff}#bilatzailea>.in>p{color:#fff;opacity:.95;max-width:70ch}
+.qbox{background:var(--bg);border-radius:24px;padding:clamp(16px,3vw,28px)}
+.qform{display:flex;gap:10px;flex-wrap:wrap}
+.qform input{flex:1 1 220px;font:700 22px Sora,sans-serif;min-height:56px;border:2px solid var(--line);border-radius:16px;padding:0 18px}
+.qform input:focus{border-color:var(--mag);outline:none}
+.qform button{min-height:56px;border-radius:16px;font-size:17px;padding:0 24px}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.qchip{min-height:36px;padding:0 12px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:14px}
+.qchip:hover{border-color:var(--mag);color:var(--mag)}
+#mout{margin-top:16px}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 16px;background:var(--mag2);border-radius:18px}
+.qf{font:800 clamp(34px,6vw,48px)/1 Sora,sans-serif;color:var(--mag)}
+.qtags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tg2{font-size:14px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px}.tg2.ang{color:#2a6fdb}
+.qerr{background:#fff3f5;border-left:4px solid var(--bad);padding:12px 16px;border-radius:0 12px 12px 0;color:var(--ink)}
+#mout .subb{padding-top:4px}
+</style>
+<section id="bilatzailea" class="band"><div class="in">
+<h2>Molekula-bilatzailea</h2>
+<p>Idatzi edozein formula (molekula kobalentea edo konposatu ionikoa) eta azterketako pausoak automatikoki egingo dira: konfigurazioak, Lewis-en egitura, AB mota, geometria, angelua, polaritatea eta indarrak.</p>
+<div class="qbox">
+<form class="qform" id="mform" autocomplete="off"><label for="mq" class="hint" style="flex-basis:100%">Formula</label><input id="mq" type="text" value="H2O" placeholder="Adib.: NH3, CO2, NaCl" spellcheck="false" autocapitalize="off"><button type="submit">Aztertu</button></form>
+<div class="qchips"><span class="hint" style="align-self:center">Probatu:</span>
+<button class="qchip" type="button">CH₄</button><button class="qchip" type="button">NH₃</button><button class="qchip" type="button">H₂O</button><button class="qchip" type="button">CO₂</button><button class="qchip" type="button">SO₂</button><button class="qchip" type="button">BF₃</button><button class="qchip" type="button">PCl₃</button><button class="qchip" type="button">CCl₄</button><button class="qchip" type="button">HF</button><button class="qchip" type="button">N₂</button><button class="qchip" type="button">NaCl</button><button class="qchip" type="button">MgO</button><button class="qchip" type="button">CaCl₂</button><button class="qchip" type="button">PCl₅</button>
+</div>
+<div id="mout" aria-live="polite"></div>
+<p class="hint" style="margin-bottom:0">Bilatzaileak bi elementu desberdin gehienez eta atomo zentral bakarra onartzen ditu (Z ≤ 54). Kasu bereziak (CO, NO, C₂H₆…) ez dira aztertzen.</p>
+</div>
+</div></section>
+
+<style>
+#indarrak{background:var(--mag2)}
+.ladder{display:grid;gap:10px;margin-top:16px}
+.rung{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.rung .lvl{border-radius:12px;padding:12px 16px;background:var(--mag);color:#fff;font-weight:600}
+.rung .lvl small{display:block;font-weight:400;opacity:.9}
+</style>
+<section id="indarrak" class="band"><div class="in">
+<h2>Molekulen arteko indarrak → irakite eta fusio puntuak</h2>
+<p>Indarrak zenbat eta sendoagoak, orduan eta energia gehiago behar da apurtzeko → irakite/fusio tenperatura altuagoa.</p>
+<p class="note">Irakite-tenperatura zuzenki erlazionatuta dago molekulen arteko indarrekin: lotura zenbat eta sendoagoa, hura apurtzeko energia gehiago behar da → irakite-tenperatura handiagoa.</p>
+<div class="fz">
+<div class="fzc s1"><div class="fzt"><span class="n">1</span><div><h3>Hidrogeno-loturak</h3><div class="fzb"><i style="width:100%"></i></div><small>Sendoenak · I.T altuena</small></div></div>
+<p>Molekula <b>H atomoz</b> osatua egoteaz gain, <b>F, O edo N</b> atomoz osatuta badago.</p>
+<div class="fzx"><span>H₂O</span><span>NH₃</span><span>HF</span></div>
+<figure class="fig2"><svg viewBox="0 0 240 130" role="img" aria-label="Hidrogeno-lotura bi ur molekulen artean"><g font-weight="700" font-size="18" fill="currentColor" text-anchor="middle" dominant-baseline="central"><text x="55" y="55">O</text><text x="22" y="95">H</text><text x="105" y="85">H</text><text x="175" y="90">O</text><text x="215" y="58">H</text><text x="200" y="120">H</text></g><g stroke="currentColor" stroke-width="3"><line x1="47" y1="65" x2="30" y2="85"/><line x1="66" y1="62" x2="94" y2="79"/><line x1="185" y1="83" x2="206" y2="65"/><line x1="181" y1="100" x2="193" y2="112"/></g><line x1="116" y1="86" x2="162" y2="89" stroke="var(--mag)" stroke-width="3" stroke-dasharray="3 4"/><text x="138" y="70" text-anchor="middle" font-size="12" fill="var(--mag)" font-weight="700">H-lotura</text><g font-size="12" font-weight="700"><text x="105" y="106" text-anchor="middle" class="dp">δ+</text><text x="160" y="112" text-anchor="middle" class="dn">δ−</text></g></svg><figcaption>H (O-ri lotuta) ⋯ beste molekulako O</figcaption></figure></div>
+<div class="fzc s2"><div class="fzt"><span class="n">2</span><div><h3>Dipolo-dipolo indarrak</h3><div class="fzb"><i style="width:62%"></i></div><small>Van der Waals · ertainak</small></div></div>
+<p>Erakarpen-indarrak dira; <b>molekula polarretan</b> ematen dira (δ− eta δ+ erakartzen dira). Momentu dipolarra ↑ → indarra ↑.</p>
+<div class="fzx"><span>HCl</span><span>PCl₃</span><span>PH₃</span></div>
+<figure class="fig2"><svg viewBox="0 0 240 130" role="img" aria-label="Dipolo-dipolo indarrak HCl molekulen artean"><g font-weight="700" font-size="18" fill="currentColor" text-anchor="middle"><text x="40" y="50">H</text><text x="85" y="50">Cl</text><text x="155" y="50">H</text><text x="200" y="50">Cl</text><text x="40" y="110">H</text><text x="85" y="110">Cl</text></g><g stroke="currentColor" stroke-width="3"><line x1="50" y1="44" x2="72" y2="44"/><line x1="165" y1="44" x2="187" y2="44"/><line x1="50" y1="104" x2="72" y2="104"/></g><g font-size="12"><text x="40" y="26" text-anchor="middle" class="dp">δ+</text><text x="85" y="26" text-anchor="middle" class="dn">δ−</text><text x="155" y="26" text-anchor="middle" class="dp">δ+</text><text x="200" y="26" text-anchor="middle" class="dn">δ−</text><text x="40" y="86" text-anchor="middle" class="dp">δ+</text><text x="85" y="86" text-anchor="middle" class="dn">δ−</text></g><line x1="100" y1="44" x2="142" y2="44" stroke="var(--mag)" stroke-width="2.5" stroke-dasharray="4 4"/><line x1="90" y1="95" x2="150" y2="56" stroke="var(--mag)" stroke-width="2.5" stroke-dasharray="4 4"/></svg><figcaption>HCl molekulen artean</figcaption></figure></div>
+<div class="fzc s3"><div class="fzt"><span class="n">3</span><div><h3>Dipolo-dipolo induzituak</h3><div class="fzb"><i style="width:28%"></i></div><small>Van der Waals · ahulenak · I.T baxuena</small></div></div>
+<p><b>Molekula apolarretan</b> ematen dira: molekula batek ondokoaren karga desplazatzen du (sakabanatze-indarrak).</p>
+<div class="fzx"><span>CH₄</span><span>CO₂</span><span>N₂</span><span>O₂</span></div>
+<figure class="fig2"><svg viewBox="0 0 240 130" role="img" aria-label="Dipolo-dipolo induzitua: molekula polar batek ondoko molekula apolarra polarizatzen du"><ellipse cx="65" cy="65" rx="45" ry="26" fill="var(--mag2)" stroke="var(--mag)" stroke-width="2"/><text x="38" y="71" font-size="16" font-weight="700" class="dp">δ+</text><text x="78" y="71" font-size="16" font-weight="700" class="dn">δ−</text><ellipse cx="175" cy="65" rx="40" ry="30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><text x="150" y="71" font-size="14" font-weight="700" class="dp">δ+</text><text x="185" y="71" font-size="14" font-weight="700" class="dn">δ−</text><text x="175" y="114" text-anchor="middle" font-size="12" fill="currentColor">apolarra → polarizatua</text></svg><figcaption>Apolarra → polarizatua</figcaption></figure></div>
+</div>
+<div class="model" id="ibil"><b>Bilatzailea · Molekulen arteko indarrak → irakite eta fusio puntuak</b>
+<p class="enun">Idatzi substantziak komaz bereizita eta ordenatu egingo dira, eredu-erantzun osoarekin.</p>
+<form class="qform" id="iform" autocomplete="off"><label for="iin" class="hint" style="flex-basis:100%">Substantziak (adib. CH4, H2O, PH3)</label><input id="iin" type="text" value="CH4, H2O, PH3" spellcheck="false" style="font-size:18px"><select id="imode" style="flex:0 1 210px;min-height:56px;border-radius:16px"><option value="I">Irakite-tenperatura (I.T)</option><option value="F">Fusio-tenperatura (F.T)</option></select><button type="submit">Aztertu</button></form>
+<div class="qchips"><span class="hint" style="align-self:center">Probatu:</span><button class="ichip qchip" type="button">CH4, H2O, PH3</button><button class="ichip qchip" type="button">CO2, PCl3, H2O</button><button class="ichip qchip" type="button">NH3, HCl</button><button class="ichip qchip" type="button">HF, NH3, PBr3</button><button class="ichip qchip" type="button">N2, HF, NaCl</button></div>
+<div id="iout" aria-live="polite"></div>
+</div>
+
+
+</div></section>
+
+
+
+
+
+
+
+<style>
+#propietateak{background:var(--card)}
+.pcs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:18px}
+.pc{background:var(--bg);border-radius:18px;padding:18px 20px;border-top:6px solid var(--pc)}
+.pc h3{margin:0 0 8px;color:var(--pc)}.pc ul{margin:0;padding-left:18px}.pc li{margin:5px 0}
+.ptab{background:var(--bg);border-radius:18px;padding:6px 10px;margin-top:18px}
+.ptab th{font-size:14px;vertical-align:bottom}.ptab td{font-size:15px}.ptab td.na{color:var(--mut)}
+.pdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+</style>
+<section id="propietateak" class="band"><div class="in">
+<h2>Substantzien propietateak, lotura motaren arabera</h2>
+<p>Lotura motak erabakitzen ditu substantziaren propietateak. Substantzia kobalenteak bi azpitaldetan banatzen dira: <b>molekularrak</b> (benetako molekulez osatuak) eta <b>atomikoak</b> (molekularik eratzen ez duten atomo-sarez osatuak).</p>
+<div class="pcs"><div class="pc" style="--pc:#2a6fdb"><h3>Substantzia ionikoak</h3><ul><li><b>Egonkortasun termikoa</b>: giro-tenperaturan solidoak; ioien arteko erakarpen-indarrak handiak direnez, irakite- eta fusio-puntu altuak.</li><li><b>Disolbagarritasuna</b>: asko uretan disolbagarriak (disolbatzaile polarretan).</li><li><b>Eroankortasun elektrikoa</b>: solidoan ez dira eroaleak; fundituta edo disolbaturik badaude, elektrizitatea garraiatzen dute.</li></ul></div><div class="pc" style="--pc:var(--mag)"><h3>Kobalente molekularrak</h3><ul><li>Benetako molekulez osatuak.</li><li>Giro-tenperaturan solido, likido edo gas.</li><li>Oro har ez dira eroaleak.</li><li>Oso bigunak.</li></ul></div><div class="pc" style="--pc:#7a3cff"><h3>Kobalente atomikoak</h3><ul><li>Molekularik eratzen ez duten atomo-sarez osatuak.</li><li>Giro-tenperaturan solidoak.</li><li>Oso gogorrak.</li><li>Ez dira eroaleak.</li><li>Fusio-puntu oso altua.</li></ul></div><div class="pc" style="--pc:#c77700"><h3>Metalak</h3><ul><li>Lotura berezia (hodei elektronikoa) → konposatu ionikoek eta kobalenteek ez dituzten propietateak.</li><li>Giro-tenperaturan solidoak.</li><li>Fusio- eta irakite-puntu altuak oro har: trantsizio metaletan altuagoak; alkalino eta lurralkalinoetan baxuagoak.</li><li>Ez dira disolbagarriak.</li><li>Eroankortasun elektriko altua solidoan, eta termiko altua.</li><li>Propietate mekaniko onak: xaflakortasuna, harikortasuna.</li><li>Dentsitate altua, bereziki trantsizio metaletan.</li></ul></div></div>
+<div class="model" id="sbil" style="margin-top:22px"><b>Bilatzailea · Substantzien propietateak, lotura motaren arabera</b>
+<p class="enun">Idatzi substantzia bat (formula edo izena) eta lotura mota eta propietateak emango dira.</p>
+<form class="qform" id="sform" autocomplete="off"><label for="sin" class="hint" style="flex-basis:100%">Substantzia (adib. NaCl, H2O, Fe, diamantea, SiO2)</label><input id="sin" type="text" value="NaCl" spellcheck="false" style="font-size:18px"><button type="submit">Aztertu</button></form>
+<div class="qchips"><span class="hint" style="align-self:center">Probatu:</span><button class="schip qchip" type="button">NaCl</button><button class="schip qchip" type="button">H2O</button><button class="schip qchip" type="button">CO2</button><button class="schip qchip" type="button">Fe</button><button class="schip qchip" type="button">Cu</button><button class="schip qchip" type="button">diamantea</button><button class="schip qchip" type="button">SiO2</button><button class="schip qchip" type="button">CaCl2</button><button class="schip qchip" type="button">N2</button></div>
+<div id="sout" aria-live="polite"></div>
+</div>
+<h3>Laburpen-taula</h3>
+<div class="ptab scroll"><table class="stack"><thead><tr><th>Propietatea</th><th><span class="pdot" style="background:#2a6fdb"></span>Ionikoak</th><th><span class="pdot" style="background:var(--mag)"></span>Kobalente molekularrak</th><th><span class="pdot" style="background:#7a3cff"></span>Kobalente atomikoak</th><th><span class="pdot" style="background:#c77700"></span>Metalak</th></tr></thead><tbody><tr><td><b>Giro-tenperaturan</b></td><td>Solidoak (sare kristalinoa)</td><td>Solido, likido edo gas</td><td>Solidoak</td><td>Solidoak</td></tr><tr><td><b>Fusio- eta irakite-puntuak</b></td><td>Altuak (ioien arteko erakarpen-indar handiak)</td><td>Baxuak (molekulen arteko indarren araberakoak)</td><td>Oso altuak</td><td>Altuak oro har: trantsizio metaletan altuagoak, alkalino eta lurralkalinoetan baxuagoak</td></tr><tr><td><b>Gogortasuna</b></td><td class="na">—</td><td>Oso bigunak</td><td>Oso gogorrak</td><td>Propietate mekaniko onak: xaflakorrak eta harikorrak</td></tr><tr><td><b>Disolbagarritasuna</b></td><td>Asko uretan disolbagarriak (disolbatzaile polarretan)</td><td class="na">—</td><td class="na">—</td><td>Ez dira disolbagarriak</td></tr><tr><td><b>Eroankortasun elektrikoa</b></td><td>Solidoan ez dira eroaleak; fundituta edo disolbaturik bai</td><td>Oro har ez dira eroaleak</td><td>Ez dira eroaleak</td><td>Eroankortasun elektriko altua solidoan (eta termiko altua)</td></tr><tr><td><b>Bestelakoak</b></td><td class="na">—</td><td>Benetako molekulez osatuak</td><td>Molekularik ez: atomo-sareak</td><td>Hodei elektronikoa; dentsitate altua, bereziki trantsizio metaletan</td></tr><tr><td><b>Adibideak</b></td><td>NaCl, CaCl₂</td><td>H₂O, CO₂, CH₄</td><td>Diamantea (C), SiO₂</td><td>Fe, Cu, Na</td></tr></tbody></table></div>
+</div></section>
+<footer class="band hint"><div class="in">Edukia: Elementuen sistema periodikoa eta Lotura kimikoak (1. Batxilergoa) apunteak eta globaleko txantiloia. Erradio ionikoa eta elektronegatibotasuna kanpoan utzi dira.</div></footer>
+
+<script>
+{
+const S="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe".split(" ");
+const N="Hidrogenoa Helioa Litioa Berilioa Boroa Karbonoa Nitrogenoa Oxigenoa Fluorra Neoia Sodioa Magnesioa Aluminioa Silizioa Fosforoa Sufrea Kloroa Argoia Potasioa Kaltzioa Eskandioa Titanioa Banadioa Kromoa Manganesoa Burdina Kobaltoa Nikela Kobrea Zinka Galioa Germanioa Artsenikoa Selenioa Bromoa Kriptoia Rubidioa Estrontzioa Itrioa Zirkonioa Niobioa Molibdenoa Teknezioa Rutenioa Rodioa Paladioa Zilarra Kadmioa Indioa Eztainua Antimonioa Telurioa Iodoa Xenoia".split(" ");
+const ORD=[[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1]];
+const L="spdf";
+const sup=n=>String(n).split("").map(d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("");
+const GN={1:"alkalinoak",2:"lurralkalinoak",13:"boroaren taldea, lurrak",14:"karbonoideak",15:"nitrogenoideak",16:"kalkogenoak edo anfigenoak",17:"halogenoak",18:"gas nobleak"};
+function info(Z){
+  let left=Z,sub=[];
+  for(const [n,l] of ORD){if(!left)break;const k=Math.min(left,2*(2*l+1));sub.push({n,l,k});left-=k}
+  const per=Math.max(...sub.map(s=>s.n));
+  const last=sub[sub.length-1];
+  const ns=sub.filter(s=>s.n===per&&s.l===0).reduce((a,s)=>a+s.k,0);
+  const np=sub.filter(s=>s.n===per&&s.l===1).reduce((a,s)=>a+s.k,0);
+  let g;
+  if(Z===2)g=18;else if(last.l===0)g=ns;else g=ns+last.k;
+  if(last.l===1)g=10+ns+np;
+  const a=sub.filter(s=>s.n!==per).reduce((x,s)=>x+s.k,0);
+  const m=2*last.l+1;let ml,ms;
+  if(last.k<=m){ml=-last.l+last.k-1;ms="+½"}else{ml=-last.l+last.k-m-1;ms="−½"}
+  const cfg=sub.map(s=>s.n+L[s.l]+sup(s.k)).join(" ");
+  let gname=Z===1?"hidrogenoa (bere kabuz)":GN[g]||"trantsizio metalak";
+  let ion;
+  if(Z===1)ion="1 elektroi partekatu";
+  else if(g===18)ion="Ez du elektroirik irabazi edo galtzeko joerarik (gas noblea)";
+  else if(g===1||g===2)ion=g+" elektroi galdu → katioia +"+g;
+  else if(g===13)ion="3 elektroi galdu → +3";
+  else if(g>=3&&g<=12)ion="Elektroiak galdu → katioiak (+2, +3…)";
+  else{const e=18-g;ion=e+" elektroi irabazi (anioia −"+e+") edo "+e+" partekatu (kobalentea)"}
+  return{sub,per,g,a,zs:Z-a,last,ml,ms,cfg,gname,ion}
+}
+const cls=Z=>{const i=info(Z);if(Z===1)return"c-h";if(i.g===1)return"c-alk";if(i.g===2)return"c-lur";if(i.g>=3&&i.g<=12)return"c-tr";if(i.g===17)return"c-hal";if(i.g===18)return"c-gas";if(i.g>=13&&i.g<=16)return"c-"+i.g;return"c-p"};
+const pt=document.getElementById("pt"),det=document.getElementById("det");
+let cells="";
+for(let Z=1;Z<=36;Z++){const i=info(Z);cells+=`<button class="el ${cls(Z)}" style="grid-row:${i.per};grid-column:${i.g}" data-z="${Z}" aria-pressed="false" aria-label="${N[Z-1]}"><small>${Z}</small>${S[Z-1]}</button>`}
+pt.innerHTML=cells;
+function show(Z){
+  const i=info(Z);
+  pt.querySelectorAll(".el").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z==Z));
+  det.innerHTML=`<div class="big"><div class="sym">${S[Z-1]}</div><div><b style="font:800 22px Sora,sans-serif">${N[Z-1]}</b><br>Z = ${Z}</div></div>
+  <p class="cfg" style="margin:12px 0 0">${i.cfg}</p>
+  <dl><dt>Periodoa</dt><dd>${i.per}.</dd><dt>Taldea</dt><dd>${i.g}. (${i.gname})</dd><dt>Pantailatzailea</dt><dd>a = ${i.a}</dd><dt>Z*</dt><dd>Z − a = ${Z} − ${i.a} = ${i.zs}</dd><dt>Azken ē</dt><dd>(${i.last.n}, ${i.last.l}, ${i.ml}, ${i.ms})</dd><dt>Joera</dt><dd>${i.ion}</dd></dl>`;
+}
+pt.addEventListener("click",e=>{const b=e.target.closest(".el");if(b)show(+b.dataset.z)});
+show(17);
+
+function arcSVG(cx,cy,p,q,r,label,lr,fs){
+  const a1=Math.atan2(p[1]-cy,p[0]-cx),a2=Math.atan2(q[1]-cy,q[0]-cx);
+  let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;
+  const x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2),am=a1+d/2;
+  return `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0 ${d>0?1:0} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="#2a6fdb" stroke-width="2"/><text x="${(cx+lr*Math.cos(am)).toFixed(1)}" y="${(cy+lr*Math.sin(am)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${fs||12}" font-weight="700" fill="#2a6fdb">${label}</text>`;
+}
+const MOL={
+cl2:{w:200,a:[["Cl",70,70,[90,180,270]],["Cl",130,70,[90,0,270]]],b:[[0,1,1]],c:-1,xi:1},
+co2:{a:[["O",45,75,[135,225],"−",[0,-24]],["C",120,75,[],"+",[0,-24]],["O",195,75,[45,315],"−",[0,-24]]],b:[[0,1,2],[1,2,2]],c:1,ar:[[1,0,[0,16]],[1,2,[0,16]]],mu:null,lin:"180°"},
+pcl3:{a:[["P",110,52,[90],"+",[-26,-8]],["Cl",50,98,[126,216,306],"−",[-24,-12]],["Cl",170,98,[234,324,54],"−",[24,-12]],["Cl",110,130,[180,270,0],"−",[-24,4]]],b:[[0,1,1],[0,2,1,"w"],[0,3,1,"d"]],c:0,h:160,ar:[[0,1,[-8,-10]],[0,2,[8,-10]],[0,3,[15,0]]],mu:[222,55,222,120],ang:[1,0,3,"107,3°",40]},
+h2o:{a:[["O",110,55,[60,120],"−",[0,-36]],["H",55,102,[],"+",[-16,12]],["H",165,102,[],"+",[16,12]]],b:[[0,1,1],[0,2,1]],c:0,ar:[[1,0,[-8,-9]],[2,0,[8,-9]]],mu:[222,120,222,55],ang:[1,0,2,"104,5°",40]},
+nh3:{a:[["N",110,52,[90],"−",[-26,-8]],["H",55,98,[],"+",[-16,4]],["H",165,98,[],"+",[16,4]],["H",110,130,[],"+",[-18,6]]],b:[[0,1,1],[0,2,1,"w"],[0,3,1,"d"]],c:0,h:160,ar:[[1,0,[-8,-10]],[2,0,[8,-10]],[3,0,[15,0]]],mu:[222,120,222,55],ang:[1,0,3,"107,3°",40]},
+bf3:{h:190,s:18,a:[["B",110,92,[],"+",[-26,-14]],["F",110,32,[0,90,180],"−",[24,0]],["F",52,126,[120,210,300],"−",[-22,-16]],["F",168,126,[60,240,330],"−",[22,-16]]],b:[[0,1,1],[0,2,1],[0,3,1]],c:0,ar:[[0,1,[-14,0]],[0,2,[-6,-10]],[0,3,[6,-10]]],mu:null,ang:[2,0,3,"120°",36]},
+ccl4:{h:200,a:[["C",120,95,[],"+",[-22,-14]],["Cl",120,32,[0,90,180],"−",[-26,0]],["Cl",52,95,[90,180,270],"−",[-22,-16]],["Cl",188,95,[90,0,270],"−",[22,-16]],["Cl",120,158,[0,180,270],"−",[26,6]]],
+  t:[[120,92],[120,30],[55,122],[188,122,22,-16],[132,165,26,4]],th:205,b:[[0,1,1],[0,2,1],[0,3,1,"w"],[0,4,1,"d"]],c:0,ar:[[0,1,[14,0]],[0,2,[-5,-12]],[0,3,[5,-12]],[0,4,[-14,0]]],mu:null,ang:[1,0,2,"109,5°",46]},
+o2:{a:[["O",92,70,[135,225]],["O",148,70,[45,315]]],b:[[0,1,2]],c:-1,xi:1,ar:[],mu:null,lin:"180°",note:"Lotura apolarra · μᵣ = 0"},
+n2:{a:[["N",92,70,[180]],["N",148,70,[0]]],b:[[0,1,3]],c:-1,xi:1,ar:[],mu:null,lin:"180°",note:"Lotura apolarra · μᵣ = 0"},
+hcl:{a:[["H",75,70,[],"+",[0,-24]],["Cl",155,70,[90,0,270],"−",[0,-34]]],b:[[0,1,1]],c:-1,xi:1,ar:[[0,1,[0,-14]]],mu:[75,122,155,122]}};
+let mid=0;
+function drawMol(svg){
+  const m=MOL[svg.dataset.mol],md=svg.dataset.mode,G=md==="G",T=md==="T"||G,W=m.w||240,H=(T&&m.th)||m.h||150,id="ah"+(mid++);
+  const A=T&&m.t?m.a.map((a,k)=>[a[0],m.t[k][0],m.t[k][1],a[3],a[4],m.t[k][2]!=null?[m.t[k][2],m.t[k][3]]:a[5]]):m.a;
+  const xi=m.xi!=null?m.xi:m.c;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("role","img");
+  const mk=(x,y,cr)=>cr?`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#2a6fdb">×</text>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="var(--mag)"/>`;
+  let h=`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--mag)"/></marker><marker id="${id}b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a6fdb"/></marker></defs>`;
+  for(const [i,j,o,st] of m.b){const P=A[i],Q=A[j],dx=Q[1]-P[1],dy=Q[2]-P[2],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,px=-uy,py=ux,sh=13;
+    const x1=P[1]+ux*sh,y1=P[2]+uy*sh,x2=Q[1]-ux*sh,y2=Q[2]-uy*sh;
+    if(md==="LG"){const offs=o===1?[0]:o===2?[-6,6]:[-9,0,9],mx=(P[1]+Q[1])/2,my=(P[2]+Q[2])/2;
+      for(const f of offs)h+=mk(mx-ux*5+px*f,my-uy*5+py*f,i===xi)+mk(mx+ux*5+px*f,my+uy*5+py*f,j===xi);continue}
+    if(T&&st==="w"){h+=`<polygon points="${x1},${y1} ${x2+px*5},${y2+py*5} ${x2-px*5},${y2-py*5}" fill="currentColor"/>`;continue}
+    if(T&&st==="d"){for(let k=0;k<7;k++){const t=k/6,cx=x1+(x2-x1)*t,cy=y1+(y2-y1)*t,w=1+4*t;h+=`<line x1="${cx+px*w}" y1="${cy+py*w}" x2="${cx-px*w}" y2="${cy-py*w}" stroke="currentColor" stroke-width="2"/>`}continue}
+    const offs=o===1?[0]:o===2?[-3.5,3.5]:[-5,0,5];
+    for(const f of offs)h+=`<line x1="${x1+px*f}" y1="${y1+py*f}" x2="${x2+px*f}" y2="${y2+py*f}" stroke="currentColor" stroke-width="2.5"/>`}
+  A.forEach((a,k)=>{
+    h+=`<text x="${a[1]}" y="${a[2]}" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="700" fill="currentColor" font-family="Sora,sans-serif">${a[0]}</text>`;
+    const R=a[0].length>1?21:17;
+    if(G&&a[4])h+=`<text x="${a[1]+a[5][0]}" y="${a[2]+a[5][1]}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" class="${a[4]==="+"?"dp":"dn"}">δ${a[4]}</text>`;
+    if(md==="S")return;
+    if(T&&k!==m.c)return;
+    for(const t of a[3]){const r=t*Math.PI/180,cx=a[1]+Math.cos(r)*R,cy=a[2]-Math.sin(r)*R,qx=-Math.sin(r)*4.5,qy=-Math.cos(r)*4.5;
+      if(md==="L")h+=`<line x1="${cx+qx*1.4}" y1="${cy+qy*1.4}" x2="${cx-qx*1.4}" y2="${cy-qy*1.4}" stroke="currentColor" stroke-width="2.5"/>`;
+      else h+=mk(cx+qx,cy+qy,md==="LG"&&k===xi)+mk(cx-qx,cy-qy,md==="LG"&&k===xi)}
+  });
+  if(md==="T"){if(m.ang){const [i,j,k,lab,lr]=m.ang,J=A[j];h+=arcSVG(J[1],J[2],[A[i][1],A[i][2]],[A[k][1],A[k][2]],24,lab,lr)}
+    if(m.lin)h+=`<text x="${W/2}" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#2a6fdb">${m.lin}</text>`;
+    if(!m.ang&&!m.lin)h+=`<text x="${W/2}" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#2a6fdb">Lineala</text>`}
+  if(G){
+    for(const [i,j,[ox,oy]] of m.ar){const P=A[i],Q=A[j],dx=Q[1]-P[1],dy=Q[2]-P[2],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,s=m.s||20;
+      const x1=P[1]+ux*s+ox,y1=P[2]+uy*s+oy,x2=Q[1]-ux*s+ox,y2=Q[2]-uy*s+oy;
+      h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--mag)" stroke-width="2" marker-end="url(#${id})"/><line x1="${x1+ux*5-uy*5}" y1="${y1+uy*5+ux*5}" x2="${x1+ux*5+uy*5}" y2="${y1+uy*5-ux*5}" stroke="var(--mag)" stroke-width="2"/>`}
+    if(m.mu){const [a,b,c,d]=m.mu;h+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#2a6fdb" stroke-width="3.5" marker-end="url(#${id}b)"/>`;
+      const hz=b===d;h+=`<text x="${hz?(a+c)/2:a}" y="${hz?b+18:Math.max(b,d)+18}" text-anchor="middle" font-size="13" font-weight="700" fill="#2a6fdb">μᵣ ≠ 0</text>`}
+    else h+=`<text x="${W/2}" y="${H-12}" text-anchor="middle" font-size="14" font-weight="700" fill="#2a6fdb">${m.note||"μᵣ = 0 (elkar ezeztatu)"}</text>`;
+  }
+  svg.innerHTML=h;
+}
+document.querySelectorAll("svg[data-mol]").forEach(drawMol);
+document.querySelectorAll(".abt").forEach(bt=>bt.addEventListener("click",()=>{const open=bt.getAttribute("aria-expanded")==="true";
+  document.querySelectorAll(".abt").forEach(x=>{x.setAttribute("aria-expanded","false");document.getElementById(x.dataset.p).hidden=true});
+  if(!open){bt.setAttribute("aria-expanded","true");document.getElementById(bt.dataset.p).hidden=false}}));
+
+
+
+const zin=document.getElementById("zin"),zout=document.getElementById("zout");
+function boxes(l,k){const m=2*l+1;let h="";for(let j=0;j<m;j++){const up=k>j,dn=k>m+j;const hit=(k<=m?j===k-1:j===k-m-1);h+=`<div class="box${hit?" hit":""}">${up?"↑":""}${dn?"↓":""}</div>`}return`<div class="boxes">${h}</div>`}
+function doZ(){const Z=Math.round(+zin.value);if(!(Z>=1&&Z<=54)){zout.innerHTML='<span class="bad">Idatzi 1 eta 54 arteko zenbaki bat.</span>';return}
+  const i=info(Z);zout.innerHTML=`<div class="cfg">${S[Z-1]} · ${i.cfg}</div><p style="margin:6px 0">${i.per}. periodoa · ${i.g}. taldea · a = ${i.a} · Z* = ${i.zs}</p><div class="lab">Azken azpimaila: ${i.last.n}${L[i.last.l]}${sup(i.last.k)}</div>${boxes(i.last.l,i.last.k)}<p style="margin:4px 0">Azken elektroia: <b>(${i.last.n}, ${i.last.l}, ${i.ml}, ${i.ms})</b></p>`}
+
+
+const qi=["qn","ql","qm","qs"].map(id=>document.getElementById(id)),qout=document.getElementById("qout");
+function doQ(){const[n,l,ml]=qi.slice(0,3).map(x=>Math.round(+x.value)),ms=+qi[3].value;
+  const why=[];
+  if(!(n>=1&&n<=7))why.push("n 1 eta 7 artean egon behar da");
+  if(!(l>=0&&l<=n-1))why.push(`l 0 eta n−1 (${n-1}) artean egon behar da`);
+  else if(!(ml>=-l&&ml<=l))why.push(`m<sub>l</sub> −${l} eta +${l} artean egon behar da`);
+  if(why.length){qout.innerHTML=`<span class="bad">Ez da posible.</span> ${why.join("; ")}.`;return}
+  const idx=ORD.findIndex(o=>o[0]===n&&o[1]===l);
+  const m=2*l+1;const k=ms>0?ml+l+1:m+ml+l+1;
+  let msg=`<span class="ok">Posible da.</span> ${n}. energia-maila, ${L[l]} orbitala.`;
+  if(idx<0){qout.innerHTML=msg+" (Azpimaila hau tresna honen tartetik kanpo dago.)";return}
+  const before=ORD.slice(0,idx).reduce((a,[,ll])=>a+2*(2*ll+1),0);const Z=before+k;
+  msg+=` Azken elektroia bada: ${n}${L[l]}${sup(k)}`+boxes(l,k);
+  msg+=Z<=54?`→ Z = ${Z}: <b>${N[Z-1]} (${S[Z-1]})</b>, ${info(Z).per}. periodoa, ${info(Z).g}. taldea.`:` → Z = ${Z}`;
+  qout.innerHTML=msg}
+
+
+const svgs={
+lin:'<svg viewBox="0 0 170 110"><line x1="25" y1="55" x2="145" y2="55" stroke="currentColor" stroke-width="4"/><circle cx="85" cy="55" r="16" fill="var(--mag)"/><circle cx="25" cy="55" r="12" fill="var(--line)" stroke="currentColor"/><circle cx="145" cy="55" r="12" fill="var(--line)" stroke="currentColor"/><text x="85" y="100" text-anchor="middle" fill="currentColor" font-size="13">180°</text></svg>',
+tri:'<svg viewBox="0 0 170 110"><g stroke="currentColor" stroke-width="4"><line x1="85" y1="60" x2="85" y2="14"/><line x1="85" y1="60" x2="40" y2="88"/><line x1="85" y1="60" x2="130" y2="88"/></g><circle cx="85" cy="60" r="15" fill="var(--mag)"/><circle cx="85" cy="14" r="11" fill="var(--line)" stroke="currentColor"/><circle cx="40" cy="88" r="11" fill="var(--line)" stroke="currentColor"/><circle cx="130" cy="88" r="11" fill="var(--line)" stroke="currentColor"/></svg>',
+tet:'<svg viewBox="0 0 170 110"><g stroke="currentColor" stroke-width="4"><line x1="85" y1="58" x2="85" y2="12"/><line x1="85" y1="58" x2="38" y2="82"/><line x1="85" y1="58" x2="132" y2="82"/><line x1="85" y1="58" x2="100" y2="98" stroke-dasharray="5 4"/></g><circle cx="85" cy="58" r="15" fill="var(--mag)"/><circle cx="85" cy="12" r="10" fill="var(--line)" stroke="currentColor"/><circle cx="38" cy="82" r="10" fill="var(--line)" stroke="currentColor"/><circle cx="132" cy="82" r="10" fill="var(--line)" stroke="currentColor"/><circle cx="100" cy="98" r="9" fill="var(--line)" stroke="currentColor"/></svg>',
+pir:'<svg viewBox="0 0 170 110"><ellipse cx="85" cy="18" rx="12" ry="16" fill="none" stroke="var(--mag)" stroke-width="3" stroke-dasharray="4 3"/><g stroke="currentColor" stroke-width="4"><line x1="85" y1="50" x2="38" y2="84"/><line x1="85" y1="50" x2="132" y2="84"/><line x1="85" y1="50" x2="85" y2="98"/></g><circle cx="85" cy="50" r="15" fill="var(--mag)"/><circle cx="38" cy="84" r="10" fill="var(--line)" stroke="currentColor"/><circle cx="132" cy="84" r="10" fill="var(--line)" stroke="currentColor"/><circle cx="85" cy="98" r="9" fill="var(--line)" stroke="currentColor"/></svg>',
+ang:'<svg viewBox="0 0 170 110"><ellipse cx="62" cy="20" rx="10" ry="14" fill="none" stroke="var(--mag)" stroke-width="3" stroke-dasharray="4 3"/><ellipse cx="108" cy="20" rx="10" ry="14" fill="none" stroke="var(--mag)" stroke-width="3" stroke-dasharray="4 3"/><g stroke="currentColor" stroke-width="4"><line x1="85" y1="50" x2="38" y2="88"/><line x1="85" y1="50" x2="132" y2="88"/></g><circle cx="85" cy="50" r="15" fill="var(--mag)"/><circle cx="38" cy="88" r="11" fill="var(--line)" stroke="currentColor"/><circle cx="132" cy="88" r="11" fill="var(--line)" stroke="currentColor"/></svg>'};
+svgs.tri=svgs.tri.replace("</svg>",arcSVG(85,60,[40,88],[130,88],26,"120°",38,11)+"</svg>");
+svgs.tet=svgs.tet.replace("</svg>",arcSVG(85,58,[85,12],[38,82],26,"109,5°",44,11)+"</svg>");
+svgs.pir=svgs.pir.replace("</svg>",arcSVG(85,50,[38,84],[85,98],26,"107°",42,11)+"</svg>");
+svgs.ang=svgs.ang.replace("</svg>",arcSVG(85,50,[38,88],[132,88],26,"104,5°",39,11)+"</svg>");
+const GEO=[["lin","Lineala","AB₂ · 2 lotzaile · 0 aske","180°","CO₂, BeCl₂ (eta diatomikoak: HCl)",0],["tri","Triangeluar laua","AB₃ · 3 lotzaile · 0 aske","120°","BF₃",0],["tet","Tetraedrikoa","AB₄ · 4 lotzaile · 0 aske","109,5°","CH₄, CCl₄",0],["pir","Piramidal trigonala","AB₄ · 3 lotzaile · 1 aske","≈107°","NH₃, PCl₃",1],["ang","Angeluarra","AB₄ · 2 lotzaile · 2 aske","104,5°","H₂O",1]];
+document.getElementById("geo").innerHTML=GEO.map(g=>`<div class="card">${svgs[g[0]]}<b>${g[1]}</b><div class="hint">${g[2]} · ${g[3]}</div><div>${g[4]}</div><span class="tag ${g[5]?"pol":"apol"}">${g[5]?"Polarra (μᵣ ≠ 0)":"Apolarra (μᵣ = 0) lotura polarrekin"}</span></div>`).join("");
+
+
+
+
+
+
+/* ---------- Molekula-bilatzailea ---------- */
+const CHI={H:2.18,Li:.98,Be:1.57,B:2.04,C:2.55,N:3.04,O:3.44,F:3.98,Na:.93,Mg:1.31,Al:1.61,Si:1.9,P:2.19,S:2.58,Cl:3.16,K:.82,Ca:1,Sc:1.36,Ti:1.54,V:1.63,Cr:1.66,Mn:1.55,Fe:1.83,Co:1.88,Ni:1.91,Cu:1.9,Zn:1.65,Ga:1.81,Ge:2.01,As:2.18,Se:2.55,Br:2.96,Kr:3,Rb:.82,Sr:.95,Y:1.22,Zr:1.33,Ag:1.93,Cd:1.69,In:1.78,Sn:1.96,Sb:2.05,Te:2.1,I:2.66,Xe:2.6};
+const NOBLE=[2,10,18,36,54];
+const zOf=s=>S.indexOf(s)+1;
+const val=Z=>{const g=info(Z).g;return Z===1?1:g<=2?g:g>=13?g-10:2};
+const need=Z=>{if(Z===1)return 1;const v=val(Z);return v<4?v:Math.max(0,8-v)};
+const isMetal=Z=>{const g=info(Z).g;return Z!==1&&!NOBLE.includes(Z)&&(g<=12||(g===13&&Z>5)||(g===14&&Z>=50)||(g===15&&Z>=83))};
+const sub=n=>n>1?String(n).replace(/\d/g,d=>"₀₁₂₃₄₅₆₇₈₉"[d]):"";
+const supN=n=>String(n).replace(/\d/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+const gname=Z=>{const g=info(Z).g;return Z===1?"1. taldea":`${g}. taldea (${GN[g]||"trantsizio metalak"})`};
+const FK=c=>`<svg class="cf-f${c}" viewBox="0 0 30 64" aria-hidden="true"><path d="M2 32 L24 10 M2 32 L24 54" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 8 L26 8 L26 16 M18 56 L26 56 L26 48" stroke="currentColor" stroke-width="2" fill="none"/></svg>`;
+function cfH(Z,last2){const i=info(Z);return `<div class="cf"><div class="cf-l"><b>${S[Z-1]} (Z=${Z})</b><span>${i.cfg}</span></div>${FK("")}<div class="cf-r"><div>${i.per}. periodoko elementua</div><div class="cf-t"><span>${gname(Z)}</span>${FK(" s")}<div class="cf-o"><div>${val(Z)} ē azken geruzan</div><div>${last2}</div></div></div></div></div>`}
+function parse(t){
+  t=t.replace(/[₀-₉]/g,c=>"₀₁₂₃₄₅₆₇₈₉".indexOf(c)).replace(/\s+/g,"");
+  if(!t)return null;
+  if(!/^([A-Z][a-z]?\d*)+$/.test(t))return{err:"Formula ez da zuzena. Idatzi ikurrak letra larriz hasita, adibidez H2O, CO2 edo NaCl."};
+  const o=[];
+  for(const x of t.matchAll(/([A-Z][a-z]?)(\d*)/g)){const Z=zOf(x[1]);if(Z<1)return{err:`"${x[1]}" ez da elementu ezaguna (Z ≤ 54).`};
+    const n=x[2]?+x[2]:1;if(n<1)return{err:"Zenbakiak 1 edo handiagoak izan behar dira."};const e=o.find(y=>y.Z===Z);if(e)e.n+=n;else o.push({sym:x[1],Z,n})}
+  return o}
+const GEOM={"2,0":["lineala","180°"],"3,0":["triangeluar laua","120°"],"3,1":["angeluarra","119,5°"],"4,0":["tetraedrikoa","109,5°"],"4,1":["piramidal trigonala","107,3°"],"4,2":["angeluarra","104,5°"],"5,0":["bipiramide trigonala","90° eta 120°"],"5,1":["balantza","<90° eta <120°"],"5,2":["T forma","≈90°"],"5,3":["lineala","180°"],"6,0":["oktaedrikoa","90°"],"6,1":["piramide karratua","≈90°"],"6,2":["karratu laua","90°"]};
+const SLOTS={"2,0":[[],[180,0]],"3,0":[[],[90,210,330]],"3,1":[[90],[210,330]],"4,0":[[],[90,180,0,270]],"4,1":[[90],[210,330,270]],"4,2":[[60,120],[210,330]],"5,0":[[],[90,270,0,150,210]],"5,1":[[0],[90,270,150,210]],"5,2":[[150,210],[90,270,0]],"5,3":[[0,150,210],[90,270]],"6,0":[[],[90,270,0,180,40,220]],"6,1":[[90],[270,0,180,40,220]],"6,2":[[90,270],[0,180,40,220]]};
+const angD=(a,b)=>{let d=Math.abs(a-b)%360;return d>180?360-d:d};
+const PROPS_ION='<ul><li>Ioi positibo eta negatiboek lotura sendoak eratzen dituztenez (sare kristalinoa), <b>solidoak</b> dira giro-tenperaturan, fusio- eta irakite-puntu altuekin.</li><li>Disolbatzaile polarretan (uretan, adibidez) <b>disolbagarriak</b> dira.</li><li>Solido egoeran <b>ez dira eroaleak</b>, baina fundituta edo disolbaturik daudenean bai.</li></ul>';
+const fig=(k,md,cap)=>`<figure class="fig2"><svg data-mol="${k}" data-mode="${md}"></svg><figcaption>${cap}</figcaption></figure>`;
+let qid=0;
+function lpAround(th,k){return k===0?[]:k===1?[th]:k===2?[th+60,th-60]:[th+90,th,th-90]}
+function deltaSigns(A,B){const d=(CHI[B.sym]??2)-(CHI[A.sym]??2);if(Math.abs(d)<0.005)return[null,null];return d>0?["+","−"]:["−","+"]}
+function forces(pol,A,B){const hb=(A.Z===1&&[7,8,9].includes(B.Z))||(B.Z===1&&[7,8,9].includes(A.Z)),hasH=A.Z===1||B.Z===1;
+  let f=`Beraz, Van der Waals-en indarrei erreparatuz, ${pol?"<b>dipolo-dipolo</b> indarrak eratuko ditu, izan ere, molekula polarra da":"<b>dipolo-dipolo induzitua</b> eratuko da, izan ere, molekula apolarra da"}`;
+  if(hb)f+=`. Horretaz gain, H eta ${A.Z===1?B.sym:A.sym} atomoz osaturik dagoenez, hidrogeno-loturak ere eratuko ditu`;
+  else if(hasH)f+=`. Baina H atomoz osatua egon arren, ez ditu hidrogeno-loturak eratuko, ez baitago F, O edota N atomoz osaturik`;
+  else f+=`. Baina H atomoz osatua ez dagoenez, ez dira hidrogeno-loturak eratuko`;
+  return f}
+
+function molecule(A,B){
+  const n=B.n,vA=val(A.Z),vB=val(B.Z);
+  let ord=B.Z===1?1:Math.min(need(B.Z),3);
+  if(vA-n*ord<0)ord=1;
+  if(vA-n*ord<0)return err(`${A.sym}-k ez ditu nahikoa elektroi ${n} ${B.sym} atomorekin lotzeko. Egiaztatu formula.`);
+  const rest=vA-n*ord;if(rest%2)return err(`${A.sym}${B.sym}${sub(n)}: atomo zentralari elektroi bakoiti bat geratzen zaio (molekula erradikala). Kasu berezia da, ez da azterketako eredua.`);
+  const l=rest/2,R=n+l,key=R+","+l;if(!GEOM[key])return err("Geometria hau ez dago bilatzailean.");
+  const lpB=B.Z===1?0:(vB-ord)/2;if(!Number.isInteger(lpB))return err("Alboko atomoen elektroiak ez datoz bat. Kasu berezia da.");
+  const [geo,ang]=GEOM[key],[lpS,bS]=SLOTS[key],cx=115,L=60,W=260;let cy=97,H=205;
+  const [sA,sB]=deltaSigns(A,B);
+  const atoms=[[A.sym,cx,cy,lpS,sA,[0,0]]];
+  bS.forEach(t=>{const r=t*Math.PI/180,x=Math.round(cx+L*Math.cos(r)),y=Math.round(cy-L*Math.sin(r)),lps=lpAround(t,lpB);
+    const cand=[t+45,t-45].map(p=>[p,Math.min(...lps.map(q=>angD(p,q)),999)]).sort((a,b)=>b[1]-a[1])[0][0],pr=cand*Math.PI/180;
+    atoms.push([B.sym,x,y,lps,sB,[Math.round(Math.cos(pr)*27),Math.round(-Math.sin(pr)*27)]])});
+  const used=[...lpS,...bS],cc=[45,135,225,315,0,180,90,270].map(p=>[p,Math.min(...used.map(q=>angD(p,q)))]).sort((a,b)=>b[1]-a[1])[0][0];
+  atoms[0][5]=[Math.round(Math.cos(cc*Math.PI/180)*28),Math.round(-Math.sin(cc*Math.PI/180)*28)];
+  {const ys=atoms.map(a=>a[2]),top=Math.min(...ys)-42,bot=Math.max(...ys)+42;atoms.forEach(a=>a[2]-=top);cy-=top;H=Math.max(140,bot-top+30)}
+  const b=bS.map((t,i)=>{let st;if(R===4&&l<2){if(t===270)st="d";else if(t===0||t===330)st="w"}return[0,i+1,ord,st]});
+  const ar=[];let sx=0,sy=0;
+  if(sA){bS.forEach((t,i)=>{const [p,q]=sA==="+"?[0,i+1]:[i+1,0],P=atoms[p],Q=atoms[q],dx=Q[1]-P[1],dy=Q[2]-P[2],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;ar.push([p,q,[Math.round(-uy*13),Math.round(ux*13)]]);sx+=ux;sy+=uy});
+    lpS.forEach(t=>{sx+=Math.cos(t*Math.PI/180)*.5;sy-=Math.sin(t*Math.PI/180)*.5})}
+  const sym=l===0||key==="5,3"||key==="6,2";
+  const polar=!!sA&&!sym;if(polar&&Math.hypot(sx,sy)<.05){sx=0;sy=-1}
+  let mu=null;if(polar){const d=Math.hypot(sx,sy),ux=sx/d,uy=sy/d;mu=Math.abs(ux)>Math.abs(uy)*1.5?[Math.round(cx-35*Math.sign(ux)),H-30,Math.round(cx+35*Math.sign(ux)),H-30]:[W-22,Math.round(cy-32*Math.sign(uy)),W-22,Math.round(cy+32*Math.sign(uy))]}
+  let angSpec=null,lin=null;
+  if(bS.length===2&&angD(bS[0],bS[1])===180)lin="180°";
+  else{let best=null;for(let i=0;i<bS.length;i++)for(let j=i+1;j<bS.length;j++){const d=angD(bS[i],bS[j]);if(!best||d<best[0])best=[d,i,j]}angSpec=[best[1]+1,0,best[2]+1,ang,44]}
+  const k="q"+(qid++);
+  MOL[k]={w:W,h:H,a:atoms,b,c:0,ar,mu,ang:angSpec,lin,note:sA?null:"Lotura apolarrak · μᵣ = 0"};
+  const fA=`${A.sym}${B.sym}${sub(n)}`,elec=2*n*ord+2*l;
+  const tend=Z=>`<b>${need(Z)} ē partekatzeko joera</b>`;
+  let h=`<div class="qhead"><div class="qf">${A.Z===1?fA:(B.Z===1&&[8,9,16,17,34,35,52,53].includes(A.Z)?B.sym+sub(n)+A.sym:fA)}</div><div class="qtags"><span class="tg2">AB${sub(R)}</span><span class="tg2">${geo}</span><span class="tg2 ang">${ang}</span><span class="tg ${polar?"pol2":"apo"}">${polar?"Polarra":"Apolarra"}</span></div></div><div class="subb">`;
+  h+=`<h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs">${cfH(A.Z,tend(A.Z))}${cfH(B.Z,tend(B.Z))}</div>`;
+  h+=`<p>${A.sym} atomo zentrala da eta ${n} ${B.sym} atomorekin lotzen da (${ord===1?"lotura bakunak":ord===2?"lotura bikoitzak":"lotura hirukoitzak"}). Elektroi bikoteak partekatzen dituztenez, <b>lotura kobalentea</b> da.${elec!==8?` <span class="hint">(${A.sym}-k ${elec} elektroi ditu inguruan: zortzikotearen salbuespena.)</span>`:""}</p>`;
+  if(A.sym==="Si"&&B.sym==="O")h+=`<p class="note">Kontuz: errealitatean SiO₂ <b>substantzia kobalente atomikoa</b> da (atomo-sarea, oso gogorra), ez molekula bakarra. Hemen molekula balitz bezala aztertu da.</p>`;
+  h+=`<h4 class="st">Lewis-en egitura</h4><div class="figs">${fig(k,"LG","Garatua (× atomo zentralarenak, • besteenak)")}${fig(k,"L","Laburtua")}${fig(k,"S","Egitura")}</div>`;
+  h+=`<h4 class="st">Geometria</h4><p>${l===0?`Atomo zentralak ez duenez elektroi bikote ez-lotzailerik eta ${n} lotura dituenez, <b>AB${sub(R)}</b> motakoa da. Beraz, geometria <b>${geo}</b> da (${ang}).`:`Atomo zentralak ${n} lotura eta ${l} elektroi bikote ez-lotzaile dituenez, <b>AB${sub(R)}</b> motakoa da. Bikote ez-lotzaile${l>1?"ak":"a"} d${l>1?"ir":""}ela eta, geometria <b>${geo}</b> da (${ang}).`}</p><div class="figs one">${fig(k,"T","Geometria eta angelua")}</div>`;
+  h+=`<h4 class="st">Polaritatea</h4>`;
+  if(sA){const hi=sA==="+"?B:A,lo=sA==="+"?A:B;h+=`<p>χ<sub>${hi.sym}</sub> &gt; χ<sub>${lo.sym}</sub> denez, ${hi.sym} atomoak indar handiagoz bereganatuko ditu partekatzen dituzten elektroiak. Beraz:</p>`}
+  else h+=`<p>${A.sym} eta ${B.sym} atomoek elektroiak erakartzeko joera ia berdina dute; beraz, loturak apolarrak dira.</p>`;
+  h+=`<div class="figs one">${fig(k,"G","Poloak eta momentu dipolarrak")}</div>`;
+  h+=`<p class="concl">${!sA?"Hortaz, lotura apolarrez osaturiko molekula izango da, eta <b>molekula apolarra</b> izango da.":polar?"Hortaz, lotura polarrez osaturiko molekula izango da, eta momentu dipolar erresultantea ez denez nulua (μ<sub>r</sub> ≠ 0), <b>molekula polarra</b> izango da.":"Hortaz, lotura polarrez osaturiko molekula izango da, baina momentu dipolar erresultantea nulua denez (μ<sub>r</sub> = 0), <b>molekula apolarra</b> izango da."}</p>`;
+  h+=`<h4 class="st">Molekulen arteko indarrak</h4><p>${forces(polar,A,B)}.</p></div>`;
+  return h}
+
+function diatomic(a,b){
+  const same=a.Z===b.Z;
+  let ord=Math.min(need(a.Z),need(b.Z),3);if(ord<1)return err("Gas nobleek ez dute loturarik eratzen.");
+  const la=(val(a.Z)-ord)/2,lb=(val(b.Z)-ord)/2;
+  if(!Number.isInteger(la)||!Number.isInteger(lb))return err(`${a.sym}${b.sym}: kasu berezia da (adib. CO edo NO), ez da azterketako eredua.`);
+  for(const [e,lp] of [[a,la],[b,lb]])if(e.Z!==1&&2*ord+2*lp!==8)return err(`${a.sym}${b.sym}: Lewis-en egitura berezia du (zortzikotea ez da betetzen modu arruntean). Ez da azterketako eredua.`);
+  const [sA,sB]=same?[null,null]:deltaSigns(a,b),k="q"+(qid++);
+  const atoms=[[a.sym,92,72,lpAround(180,la),sA,[0,-26]],[b.sym,152,72,lpAround(0,lb),sB,[0,-26-(lb?8:0)]]];
+  const ar=sA?[sA==="+"?[0,1,[0,16]]:[1,0,[0,16]]]:[],mu=sA?(sA==="+"?[92,128,152,128]:[152,128,92,128]):null;
+  MOL[k]={w:244,h:160,a:atoms,b:[[0,1,ord]],c:-1,xi:1,ar,mu,lin:"180°",note:"Lotura apolarra · μᵣ = 0"};
+  const f=same?a.sym+"₂":(a.Z===1?a.sym+b.sym:(b.Z===1?b.sym+a.sym:a.sym+b.sym));
+  const tend=Z=>`<b>${need(Z)} ē partekatzeko joera</b>`;
+  let h=`<div class="qhead"><div class="qf">${f}</div><div class="qtags"><span class="tg2">AB</span><span class="tg2">lineala</span><span class="tg2 ang">180°</span><span class="tg ${sA?"pol2":"apo"}">${sA?"Polarra":"Apolarra"}</span></div></div><div class="subb">`;
+  h+=`<h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs">${cfH(a.Z,tend(a.Z))}${same?"":cfH(b.Z,tend(b.Z))}</div>`;
+  h+=`<p>${same?`Bi ${a.sym} atomoek`:`${a.sym} eta ${b.sym} atomoek`} ${ord} elektroi bikote partekatuko dituzte: <b>lotura ${ord===1?"bakuna":ord===2?"bikoitza":"hirukoitza"}</b> (kobalentea).</p>`;
+  h+=`<h4 class="st">Lewis-en egitura</h4><div class="figs">${fig(k,"LG","Garatua")}${fig(k,"L","Laburtua")}${fig(k,"S","Egitura")}</div>`;
+  h+=`<h4 class="st">Geometria</h4><p>Bi atomo bakarrik daudenez (atomo zentralik ez), <b>AB</b> motakoa da. Beraz, geometria <b>lineala</b> da, hau da:</p><div class="figs one">${fig(k,"T","Lineala, 180°")}</div>`;
+  if(same)h+=`<p class="concl">Beraz, lotura apolarrez osaturiko molekula apolarra da.</p>`;
+  else{const hi=sA==="+"?b:a,lo=sA==="+"?a:b;
+    h+=`<h4 class="st">Polaritatea</h4><p>χ<sub>${hi.sym}</sub> &gt; χ<sub>${lo.sym}</sub> denez, ${hi.sym} atomoak indar handiagoz bereganatuko ditu partekatzen dituzten elektroiak. Beraz:</p><div class="figs one">${fig(k,"G","Poloak eta momentu dipolarra")}</div><p class="concl">Hortaz, lotura polarreko molekula da, eta momentu dipolarra ez denez nulua (μ<sub>r</sub> ≠ 0), <b>molekula polarra</b> izango da.</p>`}
+  h+=`<h4 class="st">Molekulen arteko indarrak</h4><p>${forces(!!sA,a,b)}.</p></div>`;
+  return h}
+
+function ionic(M,X){
+  const gX=info(X.Z).g;
+  if(X.Z===1||gX<15||gX>17)return err(`${M.sym} metala da, baina ${X.sym} ez da anioi arrunta eratzen duen ez-metala (15–17 taldeak).`);
+  const tr=info(M.Z).g>=3&&info(M.Z).g<=12,q=val(M.Z),kk=need(X.Z);
+  const gcd=(x,y)=>y?gcd(y,x%y):x,g=gcd(q,kk),na=kk/g,nb=q/g;
+  const f=M.sym+sub(na)+X.sym+sub(nb),inF=M.sym+sub(M.n)+X.sym+sub(X.n);
+  const cat=`${M.sym}${supN(q)==="¹"?"":supN(q)}⁺`,an=`${X.sym}${kk===1?"":supN(kk)}⁻`;
+  // Lewis svg
+  const T=(x,y,t,fs=20,fill="currentColor")=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="700" fill="${fill}" font-family="Sora,sans-serif">${t}</text>`;
+  const dots=(x,y,R)=>[90,180,270,0].map(t=>{const r=t*Math.PI/180,cx=x+Math.cos(r)*R,cy=y-Math.sin(r)*R,qx=-Math.sin(r)*4.5,qy=-Math.cos(r)*4.5;return t===180?`<text x="${(cx+qx).toFixed(1)}" y="${(cy+qy).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="#2a6fdb">×</text><circle cx="${(cx-qx).toFixed(1)}" cy="${(cy-qy).toFixed(1)}" r="2.4" fill="var(--mag)"/>`:`<circle cx="${(cx+qx).toFixed(1)}" cy="${(cy+qy).toFixed(1)}" r="2.4" fill="var(--mag)"/><circle cx="${(cx-qx).toFixed(1)}" cy="${(cy-qy).toFixed(1)}" r="2.4" fill="var(--mag)"/>`}).join("");
+  const R=X.sym.length>1?21:17;
+  let sv=`${na>1?T(26,70,na,18,"var(--mut)"):""}${T(62,70,M.sym)}${T(62+M.sym.length*7+8,52,supN(q)==="¹"?"+":supN(q)+"+",13,"#2a6fdb")}`;
+  sv+=`${nb>1?T(110,70,nb,18,"var(--mut)"):""}<text x="124" y="70" font-size="46" fill="currentColor" dominant-baseline="central" font-weight="300">[</text>${T(165,70,X.sym)}${dots(165,70,R)}<text x="192" y="70" font-size="46" fill="currentColor" dominant-baseline="central" font-weight="300">]</text>${T(220,46,(kk===1?"":supN(kk))+"−",14,"var(--mag)")}`;
+  const lew=`<svg viewBox="0 0 240 130" role="img" aria-label="Ioien Lewis-en egitura">${sv}</svg>`;
+  const cube=document.querySelector('svg[aria-label="Sare kristalino ionikoa kubo batean"]')?.outerHTML||"";
+  let h=`<div class="qhead"><div class="qf">${f}</div><div class="qtags"><span class="tg2">${na>1?na+" ":""}${cat} + ${nb>1?nb+" ":""}${an}</span><span class="tg ioni">Ionikoa</span></div></div><div class="subb">`;
+  if(f!==inF)h+=`<p class="note">Kargak orekatzeko, formula zuzena <b>${f}</b> da (ez ${inF}).</p>`;
+  h+=`<h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs">${cfH(M.Z,`<b>${q} ē galtzeko joera</b> <i>⟶</i> <b>${cat} katioia</b> <i>⟶</i> metala`)}${cfH(X.Z,`<b>${kk} ē irabazteko joera</b> <i>⟶</i> <b>${an} anioia</b> <i>⟶</i> ez-metala`)}</div>`;
+  if(tr)h+=`<p class="hint">${M.sym} trantsizio metala da: karga bat baino gehiago izan ditzake; hemen +2 hartu da.</p>`;
+  h+=`<p>Kontuan izanik ${M.sym} elementuak (metala) elektroiak galtzeko joera duela eta ${X.sym} elementuak (ez-metala) elektroiak irabazteko joera duela, ${cat} katioiak eta ${an} anioiak eratuko dira. Ioi positibo (katioi) eta negatiboen (anioi) arteko indar elektrostatikoen ondorioz, <b>lotura ionikoa</b> eratuko da. Kargak orekatzeko, <b>${f}</b> konposatu ionikoa eratuko dute.</p>`;
+  h+=`<h4 class="st">Lewis-en egitura</h4><div class="figs one"><figure class="fig2">${lew}<figcaption>${M.sym}-k ${q} ē ematen ditu (×) eta ${X.sym} bakoitzak ${kk} hartzen ${kk>1?"ditu":"du"}</figcaption></figure></div>`;
+  h+=`<h4 class="st">Sare kristalinoa eta propietateak</h4><p>Konposatu ionikoek ez dute molekula bakarrik eratzen: ioiak sare kristalino batean antolatzen dira.</p>${cube?`<div class="figs one"><figure class="fig2">${cube}<figcaption>Sare kristalinoa</figcaption></figure></div>`:""}${PROPS_ION}</div>`;
+  return h}
+
+function err(m){return `<p class="qerr">${m}</p>`}
+function analyze(t){
+  if(/0/.test(t)){const t2=t.replace(/0/g,"O");return `<p class="note">“${t.replace(/[^A-Za-z0-9₀-₉ ]/g,"")}” idatzi duzu <b>0 zeroarekin</b>. Oxigenoa <b>O letra larria</b> da: ${t2.replace(/[^A-Za-z0-9₀-₉ ]/g,"")} aztertu dut.</p>`+analyze2(t2)}
+  return analyze2(t)}
+function analyze2(t){
+  const p=parse(t);if(!p)return `<p class="hint">Idatzi formula bat goiko laukian.</p>`;if(p.err)return err(p.err);
+  if(p.some(e=>NOBLE.includes(e.Z)))return err("Gas nobleek ez dute loturarik eratzen.");
+  if(p.length===1){const e=p[0];if(e.n===2)return diatomic(e,{...e});return err(isMetal(e.Z)?`${e.sym}: metal hutsa da (lotura metalikoa, hodei elektronikoa).`:"Elementu bakarra: idatzi molekula diatomikoa (adib. O2, N2, Cl2) edo konposatu bat.")}
+  if(p.length>2)return err("Bi elementu desberdin gehienez (adib. CH₄, NH₃, SO₂, NaCl).");
+  const [a,b]=p,ma=isMetal(a.Z),mb=isMetal(b.Z);
+  if(ma&&mb)return err("Bi metal: aleazioa da (lotura metalikoa), ez molekula bat.");
+  if(ma!==mb&&Math.abs((CHI[a.sym]??2)-(CHI[b.sym]??2))>=1.7)return ionic(ma?a:b,ma?b:a);
+  if(a.n===1&&b.n===1)return diatomic(a,b);
+  let A,B;if(a.n===1){A=a;B=b}else if(b.n===1){A=b;B=a}else return err("Atomo zentral bakarra behar da (adib. CH₄ bai, C₂H₆ edo H₂O₂ ez).");
+  if(A.Z===1)return err("H ezin da atomo zentrala izan.");
+  return molecule(A,B)}
+const mq=document.getElementById("mq"),mo=document.getElementById("mout");let mqT;
+function runQ(){Object.keys(MOL).filter(x=>/^q\d+$/.test(x)).forEach(x=>delete MOL[x]);mo.innerHTML=analyze(mq.value);mo.querySelectorAll("svg[data-mol]").forEach(drawMol)}
+mq.addEventListener("input",()=>{clearTimeout(mqT);mqT=setTimeout(runQ,250)});
+document.querySelectorAll(".qchip").forEach(c=>c.addEventListener("click",()=>{mq.value=c.textContent.replace(/[₀-₉]/g,d=>"₀₁₂₃₄₅₆₇₈₉".indexOf(d));runQ()}));
+document.getElementById("mform").addEventListener("submit",e=>{e.preventDefault();runQ()});
+runQ();
+
+
+/* ---------- Zenbaki kuantikoen bilatzailea ---------- */
+const MLN=["s","p","d","f"],FRm=x=>x>0?"+½":"−½";
+function bxL(l,k){const m=2*l+1;let lab='<div class="lab2">';for(let j=-l;j<=l;j++)lab+=`<span>${j>0?"+"+j:j}</span>`;return boxes(l,k)+lab+"</div>"}
+function doZ(){
+  const raw=zin.value.trim();let Z=/^\d+$/.test(raw)?+raw:zOf(raw.charAt(0).toUpperCase()+raw.slice(1).toLowerCase());
+  if(!(Z>=1&&Z<=54)){zout.innerHTML='<p class="qerr">Idatzi 1 eta 54 arteko zenbaki bat edo elementu baten ikurra (adib. 16, S, Fe).</p>';return}
+  const i=info(Z),ls=i.last,last=`${ls.n}${L[ls.l]}${sup(ls.k)}`,ms=i.ms==="+½"?"gora":"behera";
+  const tend=Z===1?"1 ē partekatzeko joera":NOBLE.includes(Z)?"zortzikotea beteta (gas noblea)":isMetal(Z)?`${val(Z)} ē galtzeko joera`:`${need(Z)} ē irabazteko/partekatzeko joera`;
+  let h=`<p>Zenbaki atomikoak elementuaren protoi kopurua zehazten du, eta elementu neutroa izanik protoi eta elektroi kopurua berdina da: <b>Z = p = e = ${Z}</b> (${N[Z-1]}, ${S[Z-1]}).</p>`;
+  h+=`<div class="cfs">${cfH(Z,`<b>${tend}</b>`)}</div>`;
+  h+=`<p>Azken elektroia <b>${last}</b> azpimailan dago. Kutxa-diagrama (m<sub>l</sub> = [−${ls.l}, ${ls.l}]):</p>${bxL(ls.l,ls.k)}`;
+  h+=`<p>Kontuan izanik zenbaki kuantikoen honako segida dela (n, l, m<sub>l</sub>, m<sub>s</sub>), non:</p><ul>`;
+  h+=`<li><b>n = ${ls.n}</b>: zenbaki kuantiko nagusia, energia-maila zehazten duena → ${ls.n}. energia-maila.</li>`;
+  h+=`<li><b>l = ${ls.l}</b>: momentu angeluarra, orbitalaren forma zehazten duena → <b>${MLN[ls.l]}</b> orbital mota (l = [0, n−1] = [0, ${ls.n-1}]).</li>`;
+  h+=`<li><b>m<sub>l</sub> = ${i.ml}</b>: zenbaki kuantiko magnetikoa, orbitalaren orientazioa zehazten duena (m<sub>l</sub> = [−${ls.l}, ${ls.l}]) → azken elektroia (magentaz) m<sub>l</sub> = ${i.ml} kutxan dago.</li>`;
+  h+=`<li><b>m<sub>s</sub> = ${i.ms}</b>: spina → azken gezia ${ms}.</li></ul>`;
+  h+=`<p class="concl">Beraz, azken elektroiaren zenbaki kuantikoak: <b>(${ls.n}, ${ls.l}, ${i.ml}, ${i.ms})</b>.</p>`;
+  h+=`<p class="hint">Pantailatzailea a = ${i.a} · karga nuklear eraginkorra Z* = Z − a = ${Z} − ${i.a} = ${i.zs}.${[24,29,41,42,46,47].includes(Z)?" Kontuz: elementu honek salbuespen-konfigurazioa du errealitatean.":""}</p>`;
+  zout.innerHTML=h}
+function doQ(){
+  const [n,l,ml]=qi.slice(0,3).map(x=>Math.round(+x.value)),ms=+qi[3].value,t=`(${n}, ${l}, ${ml}, ${FRm(ms)})`;
+  const okN=n>=1&&n<=7,okL=okN&&l>=0&&l<=n-1,okM=okL&&ml>=-l&&ml<=l;
+  const P=b=>b?"posible da":"<b>ez da posible</b>";
+  let h=`<p>Kontuan izanik zenbaki kuantikoen honako segida dela (n, l, m<sub>l</sub>, m<sub>s</sub>), non:</p><ul>`;
+  h+=`<li><b>n</b>: energia-maila izanik, eta bere balio posibleak [1, 7] direnez, n = ${n} ${P(okN)}.</li>`;
+  if(okN)h+=`<li><b>l</b>: momentu angeluarra, hau da, orbitalaren forma zehazten duena. Bere balio posibleak l = [0, n−1] direnez, kasu honetarako l = [0, ${n-1}]. Beraz, l = ${l} ${P(okL)}.</li>`;
+  if(okL)h+=`<li><b>m<sub>l</sub></b>: zenbaki kuantiko magnetikoa, hau da, orbitalaren orientazioa zehazten duena. Bere balio posibleak m<sub>l</sub> = [−l, l] direnez, kasu honetarako m<sub>l</sub> = [−${l}, ${l}]. Beraz, m<sub>l</sub> = ${ml} ${P(okM)}.</li>`;
+  if(okM)h+=`<li><b>m<sub>s</sub></b>: spina izanik, eta bere balio posibleak +½ eta −½ direnez, posible da.</li>`;
+  h+=`</ul>`;
+  if(!okM){h+=`<p class="concl">Beraz, <b>${t}</b> sekuentzia <b>ez da existitzen</b>.</p>`;qout.innerHTML=h;return}
+  h+=`<p>Hortaz, <b>${t}</b> sekuentzia posible izango da. Horretaz gain (azken elektroia bada):</p>`;
+  const idx=ORD.findIndex(o=>o[0]===n&&o[1]===l);
+  if(idx<0){h+=`<p class="hint">${n}${L[l]} azpimaila bilatzaile honen tartetik kanpo dago (Z ≤ 54).</p>`;qout.innerHTML=h;return}
+  const m=2*l+1,k=ms>0?ml+l+1:m+ml+l+1,Z=ORD.slice(0,idx).reduce((a,[,ll])=>a+2*(2*ll+1),0)+k;
+  h+=`<ul><li>n = ${n} izanik, ${n}. energia-mailan dago.</li><li>l = ${l} izanik, <b>${MLN[l]}</b> orbital mota izango da.</li>`;
+  h+=`<li>m<sub>l</sub> = ${ml} eta m<sub>s</sub> = ${FRm(ms)} (${ms>0?"gora":"buruz behera"}) → kutxa-diagrama; kutxako azken elektroia adierazi (guztira ${k} elektroi, <b>${n}${L[l]}${sup(k)}</b>):${bxL(l,k)}</li>`;
+  if(Z<=54){const i=info(Z);h+=`<li>Konfigurazio elektronikoa: ${i.cfg} → ${i.per}. periodoko eta ${i.g}. taldeko ${GN[i.g]?"("+GN[i.g]+") ":""}elementua.</li><li>Zenbaki atomikoak elementuaren protoi kopurua zehazten du, eta elementu neutroa izanik protoi eta elektroi kopurua berdina da. Beraz, <b>Z = ${Z}</b>.</li></ul><p class="concl">Elementua: <b>${N[Z-1]} (${S[Z-1]}), Z = ${Z}</b>.</p>`}
+  else h+=`</ul><p class="hint">Z = ${Z} (bilatzailearen tartetik kanpo).</p>`;
+  qout.innerHTML=h}
+zin.addEventListener("input",doZ);doZ();
+qi.forEach(x=>x.addEventListener("input",doQ));doQ();
+
+
+/* ---------- Propietate periodikoen bilatzailea ---------- */
+const pin=document.getElementById("pin"),pout=document.getElementById("pout");let pT;
+const sb=x=>`<sub>${x}</sub>`;
+function pparse(t){
+  const toks=t.split(/[,;\s]+/).filter(Boolean),out=[];let auto=0,allNum=true;
+  for(const tk of toks){let lab=null,v=tk;const m=tk.match(/^([A-Za-z])\s*[=:]\s*(.+)$/);if(m){lab=m[1].toUpperCase();v=m[2]}
+    let Z=/^\d+$/.test(v)?+v:zOf(v.charAt(0).toUpperCase()+v.slice(1).toLowerCase());
+    if(!(Z>=1&&Z<=54))return{err:`"${v.replace(/[^A-Za-z0-9]/g,"")}" ez da elementu ezaguna (Z ≤ 54 edo ikurra).`};
+    if(!/^\d+$/.test(v))allNum=false;out.push({lab,Z})}
+  if(out.length<2)return{err:"Gutxienez bi elementu idatzi."};
+  if(new Set(out.map(o=>o.Z)).size!==out.length)return{err:"Elementu bera bi aldiz idatzi duzu."};
+  const L0="ABCDEFGHIJ";out.forEach((o,i)=>{if(!o.lab)o.lab=allNum?L0[i]:S[o.Z-1]});
+  return out}
+function pAnalyze(){
+  const r=pparse(pin.value);if(r.err){pout.innerHTML=`<p class="qerr">${r.err}</p>`;return}
+  const el=r.map(o=>({...o,i:info(o.Z)}));
+  if(el.some(x=>NOBLE.includes(x.Z))){pout.innerHTML='<p class="qerr">Gas nobleak ez dira sartzen (ez dute A.E-rik ezta lotura-joerarik).</p>';return}
+  const L=x=>x.lab, EA=x=>`E.A${sb(L(x))}`, IE=x=>`I.E${sb(L(x))}`, AE=x=>`A.E${sb(L(x))}`, ZZ=x=>`Z${sb(L(x))}`, ZS=x=>`Z*${sb(L(x))}`;
+  const RAD=[31,28,128,96,84,76,71,66,57,58,166,141,121,111,107,105,102,106,203,176,170,160,153,139,139,132,126,124,132,122,122,120,119,120,120,116,220,195,190,175,164,154,147,146,142,139,145,144,142,139,139,138,139,140],warn=el.some(x=>el.some(y=>x.i.per<y.i.per&&x.i.g<y.i.g));
+  const asc=warn?[...el].sort((p,q)=>RAD[p.Z-1]-RAD[q.Z-1]):[...el].sort((p,q)=>p.i.per-q.i.per||q.Z-p.Z); // erradio txikienetik handienera
+  const per={};el.forEach(x=>(per[x.i.per]=per[x.i.per]||[]).push(x));
+  const pers=Object.keys(per).map(Number).sort((a,b)=>b-a),maxP=pers[0];
+  const tend=x=>{const v=val(x.Z);return isMetal(x.Z)||v<=3?`${v} ē galtzeko joera`:`${8-v} ē irabazteko joera`};
+  let h=`<h4 class="st">Konfigurazio elektronikoa</h4><div class="cfs">${el.map(x=>cfH(x.Z,`<b>Z* = ${x.Z} − ${x.i.a} = ${x.i.zs}</b>`).replace(`<b>${S[x.Z-1]} (Z=${x.Z})</b>`,`<b>${L(x)}${L(x)!==S[x.Z-1]?" ("+S[x.Z-1]+")":""} (Z=${x.Z})</b>`)).join("")}</div>`;
+  // a) E.A
+  const pAsc=[...pers].reverse(),multi=pers.length>1;
+  const nmJ=nm=>nm.length>1?nm.slice(0,-1).join(", ")+" eta "+nm.at(-1):nm[0];
+  const layerTxt=(P,g)=>{const pl=g.length>1,lo=pAsc[0],hi=pAsc.at(-1),others=pAsc.filter(q=>q!==P);
+    if(P===lo)return `${P} geruza ${pl?"dituzte":"ditu"} (beste elementuek ${others.join(" edo ")}); geruza kopuru <b>txikiena</b> ${pl?"dutenez":"duenez"}, erradio atomiko <b>txikiena</b> izango ${pl?"dute":"du"}`;
+    if(P===hi)return `${P} geruza ${pl?"dituzte":"ditu"}; geruza kopuru <b>handiena</b> ${pl?"dutenez":"duenez"} (nukleoaren inguruan geruza gehiago), erradio atomiko <b>handiena</b> izango ${pl?"dute":"du"}`;
+    return `${P} geruza ${pl?"dituzte":"ditu"}: ${pAsc.filter(q=>q<P).join(", ")}. periodokoek baino gehiago eta ${pAsc.filter(q=>q>P).join(", ")}. periodokoek baino gutxiago; beraz, haien arteko erradio atomikoa izango ${pl?"dute":"du"}`};
+  h+=`<h4 class="st">a) Erradio atomikoa (E.A)</h4><p>Jakinda erradio atomikoa (E.A) elkarri lotuta dauden bi atomo berdinen nukleoen arteko distantziaren erdia dela${multi&&!warn?"":""}:</p><ul>`;
+  const expl=[...pers].filter(P=>per[P].length>1).sort((x,y)=>per[y].length-per[x].length||x-y),singles=pAsc.filter(P=>per[P].length===1);
+  const othersTxt=P=>pAsc.filter(q=>q!==P).map(q=>`${nmJ([...per[q]].sort((p,r)=>p.Z-r.Z).map(L))}-k ${q} geruza`).join(", ");
+  for(const P of expl){const z=[...per[P]].sort((p,q)=>p.Z-q.Z),nm=z.map(L);
+    h+=`<li><b>Periodoan zehar</b> (${nmJ(nm)} ${P}. periodokoak dira): pantailatzailea (a) konstante mantentzen denez, eta karga nuklear eraginkorra Z* = Z − a izanik, zenbaki atomikoa (Z) handiagoa den heinean karga nuklear eraginkorra ere handiagotu egiten da. Ondorioz, nukleoaren eta elektroi kanpokoenaren arteko erakarpen intentsitatea handiagotu egiten da bien distantzia txikiagotuz, hau da, erradio atomikoa (E.A) txikiagotuz.<br>Beraz, ${z.map(ZZ).join(" &lt; ")} → ${z.map(ZS).join(" &lt; ")} → <b>${[...z].reverse().map(EA).join(" &lt; ")}</b></li>`}
+  if(multi&&!warn){
+    for(const P of singles){const x=per[P][0],lo=P===pAsc[0],hi=P===pAsc.at(-1);
+      h+=`<li><b>${L(x)} elementua</b>: kontuan izanik ${L(x)} ${P}. periodoko elementua dela, ${P} geruza ditu (${othersTxt(P)}). ${lo?`Geruza kopuru txikiena duenez, erradio atomiko <b>txikiena</b> izango duela ondoriozta daiteke`:hi?`Geruza kopuru handiena duenez (nukleoaren inguruan geruza gehiago), erradio atomiko <b>handiena</b> izango duela ondoriozta daiteke`:`${pAsc.filter(q=>q<P).join(", ")}. periodokoek baino geruza gehiago eta ${pAsc.filter(q=>q>P).join(", ")}. periodokoek baino gutxiago dituenez, haien arteko erradio atomikoa izango du`}.</li>`}
+    if(!singles.length)h+=`<li><b>Periodo desberdinak</b>: ${pAsc.map(q=>`${nmJ([...per[q]].sort((p,r)=>p.Z-r.Z).map(L))} ${q}. periodokoak (${q} geruza)`).join("; ")}. Geruza kopurua handiagotu ahala erradio atomikoa handiagotu egiten da, nukleoaren inguruan geruza gehiago daudelako.</li>`}
+  h+=`</ul><p>Aurreko justifikazio guztiak baliatuz: <b>${asc.map(EA).join(" &lt; ")}</b></p>`;
+  if(warn)h+=`<p class="note">Kontuz: periodo <b>eta</b> talde desberdinetako elementuak daude (adib. ezkerrean goian eta eskuinean behean). Kasu horietan geruza kopuruaren arauak ez du beti balio, eta ordena erradio atomikoen datu errealekin egin da. Azterketan normalean periodo bereko edo talde bereko elementuak jartzen dira.</p>`;
+  // b) I.E
+  const ieAsc=[...asc].reverse();
+  h+=`<h4 class="st">b) Ionizazio-energia (I.E)</h4><p>Kontuan izanik ionizazio-energia (I.E) funtsezko egoeran dagoen X elementu baten atomo neutro bati elektroi bat galtzeko eman beharreko energia dela, hau da, ioi monopositibo bilakatzeko eman beharreko energia. Aurreko ataleko ondorioztapena baliatuz, erradio atomiko handiagoa duen elementuak azken geruzako elektroia urrutiago izango duenez, hau erauzteko energia txikiagoa eman beharko zaio.</p><p>Beraz: <b>${ieAsc.map(IE).join(" &lt; ")}</b></p><p class="concl"><b>${L(ieAsc[0])}</b> elementuak izango du I.E txikiena eta <b>${L(ieAsc.at(-1))}</b> elementuak handiena.</p>`;
+  // c) A.E
+  h+=`<h4 class="st">c) Afinitate elektronikoa (A.E)</h4><p>Kontuan izanik afinitate elektronikoa (A.E) funtsezko egoeran dagoen X elementu batek elektroi bat irabazteko duen joera dela, ioi mononegatibo bilakatuz:</p><ul>`;
+  for(const P of expl){const z=[...per[P]].sort((p,q)=>p.Z-q.Z),nm=z.map(L);
+    h+=`<li><b>Periodoan zehar</b> (${nmJ(nm)} ${P}. periodokoak dira): zortzikotearen araua betetzeko, ${z.map(x=>`${L(x)}-k ${tend(x)}`).join(", ")}. Hau da, Z handiagotuz doan heinean, elektroiak bereganatzeko joera gero eta handiagoa da, eta ondorioz A.E handiagoa.<br>Beraz, <b>${z.map(AE).join(" &lt; ")}</b></li>`}
+  if(multi&&!warn){
+    for(const P of singles){const x=per[P][0],lo=P===pAsc[0],hi=P===pAsc.at(-1);
+      h+=`<li><b>${L(x)} elementua</b>: kontuan izanik ${P}. periodoko elementua dela, ${lo?`geruza kopuru txikiena du (${P} geruza) eta erradio atomiko txikiena. Ondorioz, elektroi bat bereganatzeko erakarpen-indar <b>handiena</b> egingo du`:hi?`geruza kopuru handiena du (${P} geruza) eta erradio atomiko handiena. Ondorioz, elektroi bat bereganatzeko erakarpen-indar <b>txikiena</b> egingo du`:`erdiko geruza kopurua du (${P} geruza); beraz, haien arteko A.E izango du`}.</li>`}
+    if(!singles.length)h+=`<li><b>Periodo desberdinak</b>: geruza kopuru txikiagoa duten elementuek (${pAsc[0]}. periodoa) erradio atomiko txikiagoa dute eta, ondorioz, elektroi bat bereganatzeko erakarpen-indar handiagoa.</li>`}
+  h+=`</ul><p>Aurreko justifikazio guztiak baliatuz: <b>${ieAsc.map(AE).join(" &lt; ")}</b></p>`;
+  pout.innerHTML=h}
+pin.addEventListener("input",()=>{clearTimeout(pT);pT=setTimeout(pAnalyze,300)});
+document.getElementById("pform").addEventListener("submit",e=>{e.preventDefault();pAnalyze()});
+document.querySelectorAll(".pchip").forEach(c=>c.addEventListener("click",()=>{pin.value=c.textContent;pAnalyze()}));
+pAnalyze();
+
+
+/* ---------- Indarren bilatzailea ---------- */
+const MASS=[1,4,7,9,11,12,14,16,19,20,23,24,27,28,31,32,35.5,40,39,40,45,48,51,52,55,56,59,59,63.5,65,70,73,75,79,80,84,85.5,88,89,91,93,96,98,101,103,106,108,112,115,119,122,128,127,131];
+const iin=document.getElementById("iin"),iout=document.getElementById("iout"),imode=document.getElementById("imode");let iT;
+const HBY=x=>`Horretaz gain, H eta ${x} atomoz osaturik dagoenez, hidrogeno-loturak ere eratuko ditu.`,HBH="Baina H atomoz osatua egon arren, ez ditu hidrogeno-loturak eratuko, ez baitago F, O edota N atomoz osaturik.",HBN="Baina H atomoz osatua ez dagoenez, ez dira hidrogeno-loturak eratuko.";
+function fname(p){const [a,b]=p;if(!b)return a.sym+sub(a.n);if(a.Z===1&&[8,9,16,17,34,35,52,53].includes(b.Z))return a.sym+sub(a.n)+b.sym+sub(b.n);if(b.Z===1&&[8,9,16,17,34,35,52,53].includes(a.Z))return b.sym+sub(b.n)+a.sym+sub(a.n);
+  if(a.Z===1)return b.sym+sub(b.n)+a.sym+sub(a.n);return a.sym+sub(a.n)+b.sym+sub(b.n)}
+function mInfo(t){
+  const p=parse(t.replace(/0/g,"O"));if(!p)return null;if(p.err)return{err:p.err};
+  if(p.some(e=>NOBLE.includes(e.Z)))return{err:`${t}: gas nobleak ez dira sartzen.`};
+  if(p.length>2)return{err:`${t}: bi elementu desberdin gehienez.`};
+  const M=p.reduce((x,e)=>x+MASS[e.Z-1]*e.n,0),f=fname(p);
+  if(p.length===1){const e=p[0];if(e.n!==2)return{err:`${t}: idatzi molekula diatomikoa (adib. N2) edo konposatu bat.`};return{f,M,polar:false,geo:"lineala",hb:false,hasH:e.Z===1,X:null}}
+  const [a,b]=p,ma=isMetal(a.Z),mb=isMetal(b.Z);
+  if(ma!==mb&&Math.abs((CHI[a.sym]??2)-(CHI[b.sym]??2))>=1.7)return{f,M,ion:true};
+  if(ma&&mb)return{err:`${t}: bi metal (aleazioa).`};
+  const hasH=a.Z===1||b.Z===1,o=a.Z===1?b:a,hb=hasH&&[7,8,9].includes(o.Z);
+  if(a.n===1&&b.n===1){const pol=Math.abs((CHI[a.sym]??2)-(CHI[b.sym]??2))>=.005;return{f,M,polar:pol,geo:"lineala",hb,hasH,X:o.sym}}
+  let A,B;if(a.n===1){A=a;B=b}else if(b.n===1){A=b;B=a}else return{err:`${t}: atomo zentral bakarra behar da.`};
+  if(A.Z===1)return{err:`${t}: H ezin da atomo zentrala izan.`};
+  const vA=val(A.Z);let ord=B.Z===1?1:Math.min(need(B.Z),3);if(vA-B.n*ord<0)ord=1;const rest=vA-B.n*ord;
+  if(rest<0||rest%2)return{err:`${t}: kasu berezia (elektroi bakoitiak).`};
+  const l=rest/2,R=B.n+l,key=R+","+l;if(!GEOM[key])return{err:`${t}: geometria ez dago bilatzailean.`};
+  const sA=Math.abs((CHI[A.sym]??2)-(CHI[B.sym]??2))>=.005,sym=l===0||key==="5,3"||key==="6,2";
+  return{f,M,polar:sA&&!sym,geo:GEOM[key][0],hb,hasH,X:o.sym,bonds:sA}}
+function iAnalyze(){
+  const toks=iin.value.split(/[,;\s]+/).filter(Boolean),md=imode.value,TT=md==="I"?"I.T":"F.T",TN=md==="I"?"irakite-tenperatura":"fusio-tenperatura";
+  if(toks.length<2){iout.innerHTML='<p class="qerr">Gutxienez bi substantzia idatzi.</p>';return}
+  const L=[];for(const t of toks){const r=mInfo(t);if(!r||r.err){iout.innerHTML=`<p class="qerr">${r?r.err:"Formula ez da zuzena."}</p>`;return}L.push(r)}
+  const rank=x=>x.ion?4:x.hb?3:x.polar?2:1;
+  let h=`<div class="subb" style="padding-left:46px"><h4 class="st">Arrazoibidea</h4><p>Kontuan izanik molekulen arteko indarrak geroz eta sendoagoak izan, lotura horiek apurtzeko eman beharreko energia ere handiagoa izango dela, ondoriozta daiteke molekulen arteko indarrak ${TN}rekin erlazionaturik daudela. Beraz, dipolo-dipolo induzitu indarrak eratuko dituzten molekulen ${TN} baxuenak izango dira, eta hidrogeno-loturak eratzen dituzten molekulenak, aldiz, altuenak. Hortaz:</p><ul>`;
+  for(const x of L){
+    if(x.ion){h+=`<li><b>${x.f}</b>: konposatu ionikoa da (metala + ez-metala). Ioi positibo eta negatiboen arteko indar elektrostatikoak oso sendoak direnez (sare kristalinoa), giro-tenperaturan solidoa da eta ${TN} oso altua du.</li>`;continue}
+    const pol=x.polar?`molekula polarra da (${x.geo}, μ<sub>r</sub> ≠ 0). Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo</b> indarrak eratuko ditu.`:`molekula apolarra da (${x.geo}, μ<sub>r</sub> = 0). Beraz, Van der Waals-en indarrei erreparatuz, <b>dipolo-dipolo induzitua</b> eratuko da.`;
+    h+=`<li><b>${x.f}</b>: ${pol} ${x.hb?HBY(x.X):x.hasH?HBH:HBN}</li>`}
+  h+=`</ul>`;
+  const ord=[...L].sort((p,q)=>rank(p)-rank(q)||p.M-q.M);
+  const ties=ord.some((x,i)=>i&&rank(x)===rank(ord[i-1]));
+  h+=`<p>Beraz, kontuan izanik ${L.some(x=>x.ion)?"lotura ionikoak sendoenak direla, ":""}hidrogeno-loturak molekulen arteko indarretan sendoenak direla eta dipolo-dipolo induzituak ahulenak, honako ordena ondoriozta daiteke:</p>`;
+  if(ties)h+=`<p class="hint">Indar mota bera duten substantzien artean, masa molekular handiagoa duenak (molekula handiagoa) ${TT} handiagoa izan ohi du.</p>`;
+  h+=`<p class="concl"><b>${ord.map(x=>`${TT}(${x.f})`).join(" &lt; ")}</b></p></div>`;
+  iout.innerHTML=h}
+iin.addEventListener("input",()=>{clearTimeout(iT);iT=setTimeout(iAnalyze,300)});imode.addEventListener("change",iAnalyze);
+document.getElementById("iform").addEventListener("submit",e=>{e.preventDefault();iAnalyze()});
+document.querySelectorAll(".ichip").forEach(c=>c.addEventListener("click",()=>{iin.value=c.textContent;iAnalyze()}));
+iAnalyze();
+
+
+/* nav */
+{const nb=document.getElementById("nbtn"),np=document.getElementById("npanel");
+nb.addEventListener("click",()=>{const o=nb.getAttribute("aria-expanded")==="true";nb.setAttribute("aria-expanded",!o);np.hidden=o});
+np.addEventListener("click",e=>{if(e.target.closest("a")){nb.setAttribute("aria-expanded","false");np.hidden=true}});
+document.addEventListener("click",e=>{if(!e.target.closest("nav")){nb.setAttribute("aria-expanded","false");np.hidden=true}});
+const links=[...document.querySelectorAll("nav .in a")],secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const spy=()=>{let cur=null;for(const sc of secs){if(sc.getBoundingClientRect().top<120)cur=sc}links.forEach(a=>{const on=cur&&a.getAttribute("href")==="#"+cur.id;a.classList.toggle("on",on);if(on&&!a.classList.contains("was")){const box=a.parentElement,l=a.offsetLeft,r=l+a.offsetWidth;if(l<box.scrollLeft||r>box.scrollLeft+box.clientWidth)box.scrollLeft=l-16}a.classList.toggle("was",on)})};
+addEventListener("scroll",spy,{passive:true});spy();}
+
+
+/* ---------- Substantzien propietateen bilatzailea ---------- */
+{const sin=document.getElementById("sin"),sout=document.getElementById("sout");let sT;
+const NAMES={ura:"H2O",amoniakoa:"NH3",metanoa:"CH4",gatza:"NaCl","sodio kloruroa":"NaCl",diamantea:"C",grafitoa:"C",kuartzoa:"SiO2",silizea:"SiO2",burdina:"Fe",kobrea:"Cu",urrea:"Au",zilarra:"Ag",aluminioa:"Al",oxigenoa:"O2",nitrogenoa:"N2",kloroa:"Cl2",hidrogenoa:"H2","karbono dioxidoa":"CO2",silizioa:"Si"};
+const ATOM={C:"diamantea / grafitoa",Si:"silizioa",Ge:"germanioa",B:"boroa",SiO2:"kuartzoa (silizea)",SiC:"silizio karburoa"};
+const TYPE={
+ ion:["Substantzia ionikoa","#2a6fdb",["Giro-tenperaturan <b>solidoak</b> (sare kristalinoa).","Ioien arteko erakarpen-indarrak handiak direnez, <b>irakite- eta fusio-puntu altuak</b>.","Asko <b>uretan disolbagarriak</b> (disolbatzaile polarretan).","<b>Solidoan ez dira eroaleak</b>; fundituta edo disolbaturik daudenean, bai."]],
+ mol:["Substantzia kobalente molekularra","var(--mag)",["Benetako <b>molekulez</b> osatuak.","Giro-tenperaturan <b>solido, likido edo gas</b>.","Fusio- eta irakite-puntu <b>baxuak</b> (molekulen arteko indarren araberakoak).","Oro har <b>ez dira eroaleak</b>.","<b>Oso bigunak</b>."]],
+ ato:["Substantzia kobalente atomikoa","#7a3cff",["Molekularik eratzen ez duten <b>atomo-sarez</b> osatuak.","Giro-tenperaturan <b>solidoak</b>.","<b>Oso gogorrak</b>.","<b>Ez dira eroaleak</b>.","<b>Fusio-puntu oso altua</b>."]],
+ met:["Metala","#c77700",["Lotura metalikoa: <b>hodei elektronikoa</b>.","Giro-tenperaturan <b>solidoak</b> (Hg izan ezik).","Fusio- eta irakite-puntu <b>altuak</b> oro har: trantsizio metaletan altuagoak; alkalino eta lurralkalinoetan baxuagoak.","<b>Ez dira disolbagarriak</b>.","<b>Eroankortasun elektriko altua</b> solidoan, eta termiko altua.","Propietate mekaniko onak: <b>xaflakortasuna, harikortasuna</b>.","<b>Dentsitate altua</b>, bereziki trantsizio metaletan."]]};
+function sAnalyze(){
+  let raw=sin.value.trim(),t=raw.toLowerCase(),f=NAMES[t]||null;
+  if(!f){const k=N.findIndex(n=>n.toLowerCase()===t);f=k>=0?S[k]:raw.replace(/\s+/g,"").replace(/0/g,"O")}
+  const p=parse(f);if(!p||p.err){sout.innerHTML=`<p class="qerr">${p&&p.err?p.err:"Idatzi formula edo izen bat (adib. NaCl, ura, burdina)."}</p>`;return}
+  if(p.length>2){sout.innerHTML='<p class="qerr">Bi elementu desberdin gehienez.</p>';return}
+  const key=p.map(e=>e.sym+(e.n>1?e.n:"")).join(""),fm=p.map(e=>e.sym+sub(e.n)).join("");
+  let ty,why;
+  if(p.length===1&&NOBLE.includes(p[0].Z)){ty="mol";why=`${fm} gas noblea da: atomo isolatuak, eta haien artean sakabanatze-indarrak (dipolo-dipolo induzituak) baino ez daude.`}
+  else if(ATOM[key]){ty="ato";why=`${fm} (${ATOM[key]}) ez du molekularik eratzen: atomoak lotura kobalenteen bidez sare erraldoi batean lotuta daude.`}
+  else if(p.length===1&&isMetal(p[0].Z)){ty="met";const i=info(p[0].Z);why=`${fm} (Z=${p[0].Z}) metala da (${i.per}. periodoa, ${i.g}. taldea${GN[i.g]?", "+GN[i.g]:i.g>=3&&i.g<=12?", trantsizio metala":""}). Metal-atomoen artean <b>lotura metalikoa</b> dago.`}
+  else if(p.length===1){ty="mol";why=p[0].n===1?`${fm} ez-metala da; molekula gisa idatzi (adib. ${fm}₂). Ez-metal atomoek elektroiak partekatzen dituzte: <b>lotura kobalentea</b>, molekulak eratuz.`:`${fm}: ez-metal atomo berdinek elektroiak partekatzen dituzte → <b>lotura kobalentea</b>, molekulak eratuz.`}
+  else{const [a,b]=p,ma=isMetal(a.Z),mb=isMetal(b.Z);
+    if(ma&&mb){ty="met";why=`${fm}: bi metal → aleazioa (lotura metalikoa).`}
+    else if(ma!==mb&&Math.abs((CHI[a.sym]??2)-(CHI[b.sym]??2))>=1.7){const M=ma?a:b,X=ma?b:a;ty="ion";why=`${M.sym} metala da (elektroiak galtzeko joera) eta ${X.sym} ez-metala (elektroiak irabazteko joera). Katioi eta anioien arteko indar elektrostatikoen ondorioz, <b>lotura ionikoa</b> eratzen da.`}
+    else{ty="mol";why=`${a.sym} eta ${b.sym} ez-metalak dira (edo elektroiak partekatzeko joera dute): elektroi bikoteak partekatzen dituzte → <b>lotura kobalentea</b>, molekulak eratuz.`}}
+  const [nm,col,props]=TYPE[ty];
+  let h=`<div class="qhead" style="border-left:6px solid ${col}"><div class="qf" style="color:${col}">${fm}</div><div class="qtags"><span class="tg" style="background:${col};color:#fff">${nm}</span></div></div><div class="subb" style="padding-left:46px"><h4 class="st">Lotura mota</h4><p>${why}</p><h4 class="st">Propietateak</h4><ul>${props.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  if(ty==="mol"&&!(p.length===1&&p[0].n===1)){const m=mInfo(f);if(m&&!m.err&&!m.ion){
+    h+=`<h4 class="st">Molekulen arteko indarrak</h4><p>Molekula ${m.polar?"polarra":"apolarra"} da (${m.geo}). Beraz, Van der Waals-en indarrei erreparatuz, ${m.polar?"<b>dipolo-dipolo</b> indarrak eratuko ditu":"<b>dipolo-dipolo induzitua</b> eratuko da"}. ${m.hb?`Horretaz gain, H eta ${m.X} atomoz osaturik dagoenez, hidrogeno-loturak ere eratuko ditu.`:m.hasH?"Baina H atomoz osatua egon arren, ez ditu hidrogeno-loturak eratuko, ez baitago F, O edota N atomoz osaturik.":"Baina H atomoz osatua ez dagoenez, ez dira hidrogeno-loturak eratuko."}</p>`}}
+  if(ty==="ion"){const cube=document.querySelector('svg[aria-label="Sare kristalino ionikoa kubo batean"]');if(cube)h+=`<div class="figs one"><figure class="fig2">${cube.outerHTML}<figcaption>Sare kristalino ionikoa</figcaption></figure></div>`}
+  if(ty==="met"){const mc=document.querySelector('svg[aria-label^="Hodei elektronikoaren eredua"]');if(mc)h+=`<div class="figs one"><figure class="fig2">${mc.outerHTML}<figcaption>Hodei elektronikoaren eredua</figcaption></figure></div>`}
+  sout.innerHTML=h+"</div>"}
+sin.addEventListener("input",()=>{clearTimeout(sT);sT=setTimeout(sAnalyze,300)});
+document.getElementById("sform").addEventListener("submit",e=>{e.preventDefault();sAnalyze()});
+document.querySelectorAll(".schip").forEach(c=>c.addEventListener("click",()=>{sin.value=c.textContent;sAnalyze()}));
+sAnalyze();}
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
