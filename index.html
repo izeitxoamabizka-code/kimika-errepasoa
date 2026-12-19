@@ -504,7 +504,7 @@ th{font-family:Sora,sans-serif;font-size:15px}
 .abtns button{border:0;border-radius:999px;padding:11px 20px;font:700 15px Sora,sans-serif;cursor:pointer;background:var(--mag);color:#fff}
 .abtns button.sec{background:var(--mag2);color:var(--mag)}
 .ascore{margin-top:14px;font-weight:700}
-.astreak{float:right;font:700 14px Sora,sans-serif;color:var(--mag);background:var(--mag2);padding:6px 12px;border-radius:999px}
+.astreak{display:inline-block;margin-bottom:10px;font:700 14px Sora,sans-serif;color:var(--mag);background:var(--mag2);padding:6px 12px;border-radius:999px}
 </style>
 <section id="ariketak" class="band"><div class="in">
 <h2>Ariketak</h2>
@@ -515,8 +515,8 @@ th{font-family:Sora,sans-serif;font-size:15px}
 <button class="atab" type="button" data-t="mol" aria-pressed="false">Molekulak (AB, geometria, angelua)</button>
 <button class="atab" type="button" data-t="per" aria-pressed="false">E.A · I.E · A.E</button>
 </div>
-<div class="abox"><span class="astreak" id="astreak">0 / 0</span><div id="aq"></div>
-<div class="abtns"><button type="button" id="acheck">Zuzendu</button><button type="button" class="sec" id="anew">Ariketa berria</button><button type="button" class="sec" id="ashow">Erantzunak ikusi</button></div>
+<div class="abox"><div class="astreak" id="astreak"></div><div id="aq"></div>
+<div class="abtns"><button type="button" id="acheck">Zuzendu</button><button type="button" class="sec" id="anew">Ariketa berria</button><button type="button" class="sec" id="ashow">Erantzunak ikusi</button><button type="button" class="sec" id="areset">Kontagailua hutsik</button></div>
 <div class="ascore" id="ascore" aria-live="polite"></div></div>
 </div></section>
 
@@ -1051,7 +1051,8 @@ sAnalyze();}
 /* ---------- Ariketak ---------- */
 {
 const aq=document.getElementById("aq"),ascore=document.getElementById("ascore"),astreak=document.getElementById("astreak");
-let T="el",cur=null,tot=0,good=0;
+let T="el",cur=null,tot=0,good=0,fOk=0,fAll=0;
+const upd=()=>{astreak.innerHTML=`Ariketak: <b>${good}</b> zuzen / ${tot} · Hutsuneak: <b>${fOk}</b> / ${fAll}`};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const MAIN=[...Array(54)].map((_,i)=>i+1).filter(Z=>{const g=info(Z).g;return(g<=2||g>=13)});
 const MAINNN=MAIN.filter(Z=>!NOBLE.includes(Z));
@@ -1108,12 +1109,17 @@ function check(show){
     f.classList.toggle("ok",r);f.classList.toggle("no",!r&&(!show||el.value!==""));
     const disp=k==="ang"?String(ans).replace(".",",")+"°":k==="ab"?ans.replace(/\d/,d=>"₀₁₂₃₄₅₆₇₈₉"[d]):ans;
     f.querySelector(".sol").textContent=r?"✓ Zuzena":(el.value?"✗ Erantzuna: "+disp:show?"Erantzuna: "+disp:"✗ Hutsik")});
-  if(!show&&!cur.done){tot++;if(ok===all)good++;cur.done=1;astreak.textContent=`${good} / ${tot}`}
+  if(!cur.done){tot++;cur.done=1;if(!show){fOk+=ok;fAll+=all}else fAll+=all}
+  if(!show&&ok===all&&!cur.won){cur.won=1;good++}
+  if(show)cur.won=1;
+  upd();
   ascore.textContent=show?"":(ok===all?"Primeran! Dena zuzen 🎉":`${ok} / ${all} zuzen.`)}
 document.querySelectorAll("#ariketak .atab").forEach(b=>b.addEventListener("click",()=>{T=b.dataset.t;document.querySelectorAll("#ariketak .atab").forEach(x=>x.setAttribute("aria-pressed",x===b));gen()}));
 document.getElementById("anew").addEventListener("click",gen);
 document.getElementById("acheck").addEventListener("click",()=>check(false));
-document.getElementById("ashow").addEventListener("click",()=>{if(cur)cur.done=cur.done||1;check(true)});
+document.getElementById("ashow").addEventListener("click",()=>check(true));
+document.getElementById("areset").addEventListener("click",()=>{tot=good=fOk=fAll=0;upd()});
+upd();
 gen();
 }
 
