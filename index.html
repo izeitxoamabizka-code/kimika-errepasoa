@@ -63,7 +63,7 @@ nav button.nb svg{width:16px;height:16px}
 .npanel a i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--mag);color:#fff;display:grid;place-items:center;font:800 15px Sora,sans-serif;font-style:normal}
 .npanel a b{display:block;font-family:Sora,sans-serif;font-size:15px}.npanel a small{color:var(--mut);font-size:13px}
 </style>
-<nav><div class="in"><b class="logo">Kimika</b><a href="#taula">Taula</a><a href="#periodikoa">Sistema periodikoa</a><a href="#kuantikoak">Zenbaki kuantikoak</a><a href="#loturak">Loturak</a><a href="#indarrak">Indarrak</a><a href="#propietateak">Propietateak</a><button class="nb" type="button" id="nbtn" aria-expanded="false" aria-controls="npanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Bilatzaileak</button></div>
+<nav><div class="in"><b class="logo">Kimika</b><a href="#taula">Taula</a><a href="#periodikoa">Sistema periodikoa</a><a href="#kuantikoak">Zenbaki kuantikoak</a><a href="#loturak">Loturak</a><a href="#indarrak">Indarrak</a><a href="#propietateak">Propietateak</a><a href="#ariketak">Ariketak</a><button class="nb" type="button" id="nbtn" aria-expanded="false" aria-controls="npanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Bilatzaileak</button></div>
 <div class="npanel" id="npanel" hidden><div class="g">
 <a href="#bilatzailea"><i>AB</i><span><b>Molekulak</b><small>Lewis, geometria, polaritatea</small></span></a>
 <a href="#qtools"><i>n,l</i><span><b>Zenbaki kuantikoak</b><small>Z → (n,l,mₗ,mₛ) eta alderantziz</small></span></a>
@@ -485,6 +485,41 @@ th{font-family:Sora,sans-serif;font-size:15px}
 <h3>Laburpen-taula</h3>
 <div class="ptab scroll"><table class="stack"><thead><tr><th>Propietatea</th><th><span class="pdot" style="background:#2a6fdb"></span>Ionikoak</th><th><span class="pdot" style="background:var(--mag)"></span>Kobalente molekularrak</th><th><span class="pdot" style="background:#7a3cff"></span>Kobalente atomikoak</th><th><span class="pdot" style="background:#c77700"></span>Metalak</th></tr></thead><tbody><tr><td><b>Giro-tenperaturan</b></td><td>Solidoak (sare kristalinoa)</td><td>Solido, likido edo gas</td><td>Solidoak</td><td>Solidoak</td></tr><tr><td><b>Fusio- eta irakite-puntuak</b></td><td>Altuak (ioien arteko erakarpen-indar handiak)</td><td>Baxuak (molekulen arteko indarren araberakoak)</td><td>Oso altuak</td><td>Altuak oro har: trantsizio metaletan altuagoak, alkalino eta lurralkalinoetan baxuagoak</td></tr><tr><td><b>Gogortasuna</b></td><td class="na">—</td><td>Oso bigunak</td><td>Oso gogorrak</td><td>Propietate mekaniko onak: xaflakorrak eta harikorrak</td></tr><tr><td><b>Disolbagarritasuna</b></td><td>Asko uretan disolbagarriak (disolbatzaile polarretan)</td><td class="na">—</td><td class="na">—</td><td>Ez dira disolbagarriak</td></tr><tr><td><b>Eroankortasun elektrikoa</b></td><td>Solidoan ez dira eroaleak; fundituta edo disolbaturik bai</td><td>Oro har ez dira eroaleak</td><td>Ez dira eroaleak</td><td>Eroankortasun elektriko altua solidoan (eta termiko altua)</td></tr><tr><td><b>Bestelakoak</b></td><td class="na">—</td><td>Benetako molekulez osatuak</td><td>Molekularik ez: atomo-sareak</td><td>Hodei elektronikoa; dentsitate altua, bereziki trantsizio metaletan</td></tr><tr><td><b>Adibideak</b></td><td>NaCl, CaCl₂</td><td>H₂O, CO₂, CH₄</td><td>Diamantea (C), SiO₂</td><td>Fe, Cu, Na</td></tr></tbody></table></div>
 </div></section>
+
+<style>
+#ariketak .atabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#ariketak .atab{border:1.5px solid var(--mag);background:var(--card);color:var(--mag);border-radius:999px;padding:8px 16px;font:600 15px Sora,sans-serif;cursor:pointer}
+#ariketak .atab[aria-pressed="true"]{background:var(--mag);color:#fff}
+.abox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.aq{font:800 clamp(28px,5vw,42px)/1.1 Sora,sans-serif;color:var(--mag);margin:0 0 4px}
+.aqs{color:var(--mut);margin:0 0 14px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.af{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.af input,.af select{font:500 16px Inter,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.af.ok input,.af.ok select{border-color:#1a9c5b;background:#effaf3}
+.af.no input,.af.no select{border-color:var(--bad);background:#fff3f5}
+.af .sol{font-size:13px;font-weight:600;color:var(--bad);min-height:1em}
+.af.ok .sol{color:#1a9c5b}
+.abtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.abtns button{border:0;border-radius:999px;padding:11px 20px;font:700 15px Sora,sans-serif;cursor:pointer;background:var(--mag);color:#fff}
+.abtns button.sec{background:var(--mag2);color:var(--mag)}
+.ascore{margin-top:14px;font-weight:700}
+.astreak{float:right;font:700 14px Sora,sans-serif;color:var(--mag);background:var(--mag2);padding:6px 12px;border-radius:999px}
+</style>
+<section id="ariketak" class="band"><div class="in">
+<h2>Ariketak</h2>
+<p>Ariketa bat sortzen da; bete hutsuneak (zenbakiak eta aukerak, marrazkirik gabe) eta sakatu <b>Zuzendu</b>.</p>
+<div class="atabs" role="group" aria-label="Ariketa mota">
+<button class="atab" type="button" data-t="el" aria-pressed="true">Elementuak</button>
+<button class="atab" type="button" data-t="qn" aria-pressed="false">Zenbaki kuantikoak</button>
+<button class="atab" type="button" data-t="mol" aria-pressed="false">Molekulak (AB, geometria, angelua)</button>
+<button class="atab" type="button" data-t="per" aria-pressed="false">E.A · I.E · A.E</button>
+</div>
+<div class="abox"><span class="astreak" id="astreak">0 / 0</span><div id="aq"></div>
+<div class="abtns"><button type="button" id="acheck">Zuzendu</button><button type="button" class="sec" id="anew">Ariketa berria</button><button type="button" class="sec" id="ashow">Erantzunak ikusi</button></div>
+<div class="ascore" id="ascore" aria-live="polite"></div></div>
+</div></section>
+
 <script>
 {
 const S="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe".split(" ");
@@ -1012,6 +1047,75 @@ sin.addEventListener("input",()=>{clearTimeout(sT);sT=setTimeout(sAnalyze,300)})
 document.getElementById("sform").addEventListener("submit",e=>{e.preventDefault();sAnalyze()});
 document.querySelectorAll(".schip").forEach(c=>c.addEventListener("click",()=>{sin.value=c.textContent;sAnalyze()}));
 sAnalyze();}
+
+/* ---------- Ariketak ---------- */
+{
+const aq=document.getElementById("aq"),ascore=document.getElementById("ascore"),astreak=document.getElementById("astreak");
+let T="el",cur=null,tot=0,good=0;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const MAIN=[...Array(54)].map((_,i)=>i+1).filter(Z=>{const g=info(Z).g;return(g<=2||g>=13)});
+const MAINNN=MAIN.filter(Z=>!NOBLE.includes(Z));
+const num=v=>parseFloat(String(v).replace(",",".").replace("−","-").replace("½",".5"));
+const GEOS=["lineala","triangeluar laua","angeluarra","tetraedrikoa","piramidal trigonala"];
+const sel=(id,lab,opts)=>`<label class="af" data-f="${id}">${lab}<select id="a_${id}"><option value="">—</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select><span class="sol"></span></label>`;
+const inp=(id,lab,ph="")=>`<label class="af" data-f="${id}">${lab}<input id="a_${id}" type="text" inputmode="decimal" placeholder="${ph}" autocomplete="off"><span class="sol"></span></label>`;
+const MOLS=["CH4","NH3","H2O","CO2","BF3","SO2","CCl4","PCl3","HCl","H2S","SiH4","BeCl2","PH3","HF","CS2","OF2","NF3","SiCl4","BCl3","H2Se","CF4","N2","O2","Cl2","HBr","SiF4","AsH3","SCl2"];
+const pretty=f=>f.replace(/\d/g,d=>"₀₁₂₃₄₅₆₇₈₉"[d]);
+function gen(){
+  ascore.textContent="";
+  if(T==="el"){
+    const Z=pick(MAINNN),i=info(Z),v=val(Z),ten=Z===1?"partekatu":isMetal(Z)||v<=3?"galdu":"irabazi",n=Z===1?1:ten==="galdu"?v:8-v;
+    cur={a:{per:i.per,g:i.g,v,ten,n},ex:{}};
+    aq.innerHTML=`<p class="aq">Z = ${Z}</p><p class="aqs">Idatzi periodoa, taldea, azken geruzako elektroiak eta joera.</p><div class="agrid">${inp("per","Periodoa","adib. 3")}${inp("g","Taldea (1–18)","adib. 17")}${inp("v","ē azken geruzan","adib. 7")}${sel("ten","Joera",["galdu","irabazi","partekatu"])}${inp("n","Zenbat ē?","adib. 1")}</div>`;
+  }else if(T==="qn"){
+    const Z=pick([...Array(54)].map((_,i)=>i+1).filter(z=>![24,29,41,42,46,47].includes(z))),i=info(Z),ls=i.last;
+    cur={a:{n:ls.n,l:ls.l,ml:i.ml,ms:i.ms==="+½"?"+½":"−½"},ex:{}};
+    aq.innerHTML=`<p class="aq">Z = ${Z}</p><p class="aqs">Azken elektroiaren zenbaki kuantikoak (n, l, m<sub>l</sub>, m<sub>s</sub>).</p><div class="agrid">${inp("n","n","")}${inp("l","l","")}${inp("ml","mₗ","")}${sel("ms","mₛ",["+½","−½"])}</div>`;
+  }else if(T==="mol"){
+    let h,f,m,tries=0;
+    do{f=pick(MOLS);h=analyze(f);m=h.match(/<div class="qtags">([\s\S]*?)<\/div>/);tries++}while((!m||/Ionikoa/.test(m[1]))&&tries<20);
+    const tags=[...m[1].matchAll(/<span class="tg2[^"]*">([^<]*)<\/span>/g)].map(x=>x[1].replace(/<[^>]+>/g,""));
+    const ab=tags[0].replace(/[₀-₉]/g,c=>"0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(c)]),geo=tags[1],ang=num(tags[2]);
+    const polar=/pol2/.test(m[1]);
+    const atoms=f.match(/[A-Z][a-z]?/g),hb=atoms.includes("H")&&atoms.some(x=>["F","O","N"].includes(x));
+    cur={a:{ab,geo,ang,pol:polar?"polarra":"apolarra",ind:polar?"dipolo-dipolo":"dipolo-dipolo induzitua",hb:hb?"bai":"ez"},ex:{}};
+    aq.innerHTML=`<p class="aq">${pretty(f)}</p><p class="aqs">AB mota, geometria, angelua, polaritatea eta indarrak.</p><div class="agrid">${sel("ab","AB mota",["AB","AB2","AB3","AB4"])}${sel("geo","Geometria",GEOS)}${inp("ang","Angelua (°)","adib. 109,5")}${sel("pol","Polaritatea",["polarra","apolarra"])}${sel("ind","Van der Waals-en indarrak",["dipolo-dipolo","dipolo-dipolo induzitua"])}${sel("hb","Hidrogeno-loturak?",["bai","ez"])}</div>`;
+  }else{
+    let Zs,mode;
+    for(let k=0;k<50;k++){
+      mode=pick(["per","grp"]);
+      if(mode==="per"){const p=pick([2,3,4,5]);const c=MAINNN.filter(z=>info(z).per===p&&z!==1);Zs=[...c].sort(()=>Math.random()-.5).slice(0,3)}
+      else{const g=pick([1,2,13,14,15,16,17]);const c=MAINNN.filter(z=>info(z).g===g&&z!==1);Zs=[...c].sort(()=>Math.random()-.5).slice(0,3)}
+      if(Zs.length===3)break}
+    // E.A: per → smaller Z bigger; grp → larger Z bigger. I.E and A.E opposite
+    const byEA=[...Zs].sort((x,y)=>mode==="per"?x-y:y-x); // biggest first
+    const L3=Zs.map(z=>`${S[z-1]} (Z=${z})`);
+    cur={a:{ea:S[byEA[0]-1],ie:S[byEA[2]-1],ae:S[byEA[2]-1],eamin:S[byEA[2]-1]},ex:{}};
+    const opts=Zs.map(z=>S[z-1]);
+    aq.innerHTML=`<p class="aq">${L3.join(" · ")}</p><p class="aqs">${mode==="per"?"Periodo berekoak dira.":"Talde berekoak dira (periodo desberdinak)."} Aukeratu elementua.</p><div class="agrid">${sel("ea","E.A handiena",opts)}${sel("eamin","E.A txikiena",opts)}${sel("ie","I.E handiena",opts)}${sel("ae","A.E handiena",opts)}</div>`;
+  }
+  aq.querySelectorAll(".af").forEach(x=>x.classList.remove("ok","no"));
+}
+function same(k,v,ans){
+  if(v==="")return false;
+  if(["per","g","v","n","l","ml"].includes(k))return num(v)===ans;
+  if(k==="ang")return Math.abs(num(v)-ans)<0.11;
+  return v.toLowerCase()===String(ans).toLowerCase()}
+function check(show){
+  if(!cur)return;let ok=0,all=0;
+  aq.querySelectorAll(".af").forEach(f=>{const k=f.dataset.f,el=f.querySelector("input,select"),ans=cur.a[k];all++;
+    const r=same(k,el.value.trim(),ans);if(r)ok++;
+    f.classList.toggle("ok",r);f.classList.toggle("no",!r&&(!show||el.value!==""));
+    const disp=k==="ang"?String(ans).replace(".",",")+"°":k==="ab"?ans.replace(/\d/,d=>"₀₁₂₃₄₅₆₇₈₉"[d]):ans;
+    f.querySelector(".sol").textContent=r?"✓ Zuzena":(el.value?"✗ Erantzuna: "+disp:show?"Erantzuna: "+disp:"✗ Hutsik")});
+  if(!show&&!cur.done){tot++;if(ok===all)good++;cur.done=1;astreak.textContent=`${good} / ${tot}`}
+  ascore.textContent=show?"":(ok===all?"Primeran! Dena zuzen 🎉":`${ok} / ${all} zuzen.`)}
+document.querySelectorAll("#ariketak .atab").forEach(b=>b.addEventListener("click",()=>{T=b.dataset.t;document.querySelectorAll("#ariketak .atab").forEach(x=>x.setAttribute("aria-pressed",x===b));gen()}));
+document.getElementById("anew").addEventListener("click",gen);
+document.getElementById("acheck").addEventListener("click",()=>check(false));
+document.getElementById("ashow").addEventListener("click",()=>{if(cur)cur.done=cur.done||1;check(true)});
+gen();
+}
 
 }
 </script>
