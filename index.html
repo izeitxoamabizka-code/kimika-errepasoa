@@ -40,7 +40,7 @@ sup{font-size:.72em}
 .fig2 figcaption{font-size:14px;color:var(--mut);margin-top:4px}
 .dp{fill:#2a6fdb}.dn{fill:var(--mag)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+.geoh{grid-column:1/-1;margin:6px 0 -4px;font-family:Sora,sans-serif;color:var(--mag);font-size:15px}</style>
 </head>
 <body>
 
@@ -632,7 +632,7 @@ svgs.tet=svgs.tet.replace("</svg>",arcSVG(85,58,[85,12],[38,82],26,"109,5°",44,
 svgs.pir=svgs.pir.replace("</svg>",arcSVG(85,50,[38,84],[85,98],26,"107,3°",42,11)+"</svg>");
 svgs.ang=svgs.ang.replace("</svg>",arcSVG(85,50,[38,88],[132,88],26,"104,5°",39,11)+"</svg>");
 const GEO=[["lin","Lineala","AB₂ · 2 lotzaile · 0 aske","180°","CO₂, BeCl₂ (eta diatomikoak: HCl)",0],["tri","Triangeluar laua","AB₃ · 3 lotzaile · 0 aske","120°","BF₃",0],["ang3","Angeluarra","AB₃ · 2 lotzaile · 1 aske","119,5°","SO₂",1],["tet","Tetraedrikoa","AB₄ · 4 lotzaile · 0 aske","109,5°","CH₄, CCl₄",0],["pir","Piramidal trigonala","AB₄ · 3 lotzaile · 1 aske","107,3°","NH₃",1],["ang","Angeluarra","AB₄ · 2 lotzaile · 2 aske","104,5°","H₂O",1]];
-document.getElementById("geo").innerHTML=GEO.map(g=>`<div class="card">${svgs[g[0]]}<b>${g[1]}</b><div class="hint">${g[2]} · ${g[3]}</div><div>${g[4]}</div><span class="tag ${g[5]?"pol":"apol"}">${g[5]?"Polarra (μᵣ ≠ 0)":"Apolarra (μᵣ = 0) lotura polarrekin"}</span></div>`).join("");
+{const C=g=>`<div class="card">${svgs[g[0]]}<b>${g[1]}</b><div class="hint">${g[2]} · ${g[3]}</div><div>${g[4]}</div><span class="tag ${g[5]?"pol":"apol"}">${g[5]?"Polarra (μᵣ ≠ 0)":"Apolarra (μᵣ = 0) lotura polarrekin"}</span></div>`,A=GEO.filter(g=>/· 0 aske/.test(g[2])),B=GEO.filter(g=>!/· 0 aske/.test(g[2]));document.getElementById("geo").innerHTML=`<h4 class="geoh">Bikote askerik gabe (0 aske)</h4>${A.map(C).join("")}<h4 class="geoh">Bikote askeekin</h4>${B.map(C).join("")}`}
 
 
 
