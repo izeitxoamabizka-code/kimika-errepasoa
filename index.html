@@ -504,6 +504,7 @@ th{font-family:Sora,sans-serif;font-size:15px}
 .abtns button{border:0;border-radius:999px;padding:11px 20px;font:700 15px Sora,sans-serif;cursor:pointer;background:var(--mag);color:#fff}
 .abtns button.sec{background:var(--mag2);color:var(--mag)}
 .ascore{margin-top:14px;font-weight:700}
+.acfgt{display:inline-flex;align-items:center;gap:8px;font-weight:600;margin:0 0 12px;cursor:pointer}.acfgt input{width:18px;height:18px;accent-color:var(--mag)}.acfg{margin-bottom:14px}.acfg[hidden]{display:none}
 .astreak{display:inline-block;margin-bottom:10px;font:700 14px Sora,sans-serif;color:var(--mag);background:var(--mag2);padding:6px 12px;border-radius:999px}
 </style>
 <section id="ariketak" class="band"><div class="in">
@@ -1051,6 +1052,8 @@ sAnalyze();}
 /* ---------- Ariketak ---------- */
 {
 const aq=document.getElementById("aq"),ascore=document.getElementById("ascore"),astreak=document.getElementById("astreak");
+let showCfg=false;
+aq.addEventListener("change",e=>{if(e.target.id==="acfgc"){showCfg=e.target.checked;aq.querySelector(".acfg").hidden=!showCfg}});
 let T="el",cur=null,tot=0,good=0,fOk=0,fAll=0;
 const upd=()=>{astreak.innerHTML=`Ariketak: <b>${good}</b> zuzen / ${tot} · Hutsuneak: <b>${fOk}</b> / ${fAll}`};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1080,7 +1083,8 @@ function gen(){
     const polar=/pol2/.test(m[1]);
     const atoms=f.match(/[A-Z][a-z]?/g),hb=atoms.includes("H")&&atoms.some(x=>["F","O","N"].includes(x));
     cur={a:{ab,geo,ang,pol:polar?"polarra":"apolarra",ind:polar?"dipolo-dipolo":"dipolo-dipolo induzitua",hb:hb?"bai":"ez"},ex:{}};
-    aq.innerHTML=`<p class="aq">${pretty(f)}</p><p class="aqs">AB mota, geometria, angelua, polaritatea eta indarrak.</p><div class="agrid">${sel("ab","AB mota",["AB","AB2","AB3","AB4"])}${sel("geo","Geometria",GEOS)}${inp("ang","Angelua (°)","adib. 109,5")}${sel("pol","Polaritatea",["polarra","apolarra"])}${sel("ind","Van der Waals-en indarrak",["dipolo-dipolo","dipolo-dipolo induzitua"])}${sel("hb","Hidrogeno-loturak?",["bai","ez"])}</div>`;
+    const els=[...new Set(atoms)],cfgs=els.map(x=>{const Z=zOf(x);return cfH(Z,`<b>${need(Z)} ē partekatzeko joera</b>`)}).join("");
+    aq.innerHTML=`<p class="aq">${pretty(f)}</p><p class="aqs">AB mota, geometria, angelua, polaritatea eta indarrak.</p><label class="acfgt"><input type="checkbox" id="acfgc" ${showCfg?"checked":""}> Konfigurazio elektronikoak erakutsi</label><div class="cfs acfg" ${showCfg?"":"hidden"}>${cfgs}</div><div class="agrid">${sel("ab","AB mota",["AB","AB2","AB3","AB4"])}${sel("geo","Geometria",GEOS)}${inp("ang","Angelua (°)","adib. 109,5")}${sel("pol","Polaritatea",["polarra","apolarra"])}${sel("ind","Van der Waals-en indarrak",["dipolo-dipolo","dipolo-dipolo induzitua"])}${sel("hb","Hidrogeno-loturak?",["bai","ez"])}</div>`;
   }else{
     let Zs,mode;
     for(let k=0;k<50;k++){
