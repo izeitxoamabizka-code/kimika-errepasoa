@@ -1097,7 +1097,8 @@ function gen(){
     const L3=Zs.map(z=>`${S[z-1]} (Z=${z})`);
     cur={a:{ea:S[byEA[0]-1],ie:S[byEA[2]-1],ae:S[byEA[2]-1],eamin:S[byEA[2]-1]},ex:{}};
     const opts=Zs.map(z=>S[z-1]);
-    aq.innerHTML=`<p class="aq">${L3.join(" · ")}</p><p class="aqs">${mode==="per"?"Periodo berekoak dira.":"Talde berekoak dira (periodo desberdinak)."} Aukeratu elementua.</p><div class="agrid">${sel("ea","E.A handiena",opts)}${sel("eamin","E.A txikiena",opts)}${sel("ie","I.E handiena",opts)}${sel("ae","A.E handiena",opts)}</div>`;
+    const cfgs=Zs.map(Z=>cfH(Z,`<b>${isMetal(Z)?val(Z)+" ē galtzeko joera":need(Z)+" ē bereganatzeko/partekatzeko joera"}</b>`)).join("");
+    aq.innerHTML=`<p class="aq">${L3.join(" · ")}</p><p class="aqs">${mode==="per"?"Periodo berekoak dira.":"Talde berekoak dira (periodo desberdinak)."} Aukeratu elementua.</p><label class="acfgt"><input type="checkbox" id="acfgc" ${showCfg?"checked":""}> Konfigurazio elektronikoak erakutsi</label><div class="cfs acfg" ${showCfg?"":"hidden"}>${cfgs}</div><div class="agrid">${sel("ea","E.A handiena",opts)}${sel("eamin","E.A txikiena",opts)}${sel("ie","I.E handiena",opts)}${sel("ae","A.E handiena",opts)}</div>`;
   }
   aq.querySelectorAll(".af").forEach(x=>x.classList.remove("ok","no"));
 }
